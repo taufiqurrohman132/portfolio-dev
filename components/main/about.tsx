@@ -366,12 +366,20 @@ export const About = () => {
 
                     {/* CTA Button */}
                     <div className="flex items-center">
-                      <MagicButton
-                        title="Download CV"
-                        icon={<FaDownload />}
-                        position="right"
-                        otherClasses="!mt-0 text-sm"
-                      />
+                      <a
+                        href="/cv-taufiqurrohman.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block"
+                      >
+                        <MagicButton
+                          title="Download CV"
+                          icon={<FaDownload />}
+                          position="right"
+                          otherClasses="!mt-0 text-sm"
+                          asChild
+                        />
+                      </a>
                     </div>
                   </motion.div>
                 </div>

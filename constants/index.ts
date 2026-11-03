@@ -48,19 +48,19 @@ export const EXPERIENCES = [
 
 export const SOCIALS = [
   {
+    name: "GitHub",
+    icon: RxGithubLogo,
+    link: "https://github.com/taufiqurrohman132",
+  },
+  {
+    name: "LinkedIn",
+    icon: RxLinkedinLogo,
+    link: "https://linkedin.com/in/taufiqurrohman132",
+  },
+  {
     name: "Instagram",
     icon: RxInstagramLogo,
     link: "https://instagram.com/taufiqurrohman.tr",
-  },
-  {
-    name: "Facebook",
-    icon: FaFacebook,
-    link: "https://facebook.com",
-  },
-  {
-    name: "Twitter",
-    icon: RxTwitterLogo,
-    link: "https://twitter.com",
   },
 ] as const;
 export const SKILL_DATA = [

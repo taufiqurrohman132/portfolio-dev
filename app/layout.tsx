@@ -7,6 +7,7 @@ import { Navbar } from "@/components/main/navbar";
 import { Stars } from "@/components/main/stars";
 import { siteConfig } from "@/config";
 import { cn } from "@/lib/utils";
+import { RecruiterModalProvider } from "@/context/recruiter-modal-context";
 
 import "./globals.css";
 
@@ -35,10 +36,12 @@ export default function RootLayout({ children }: PropsWithChildren) {
           cedarville.variable
         )}
       >
-        <Stars />
-        <Navbar />
-        {children}
-        <Footer />
+        <RecruiterModalProvider>
+          <Stars />
+          <Navbar />
+          {children}
+          <Footer />
+        </RecruiterModalProvider>
       </body>
     </html>
   );
