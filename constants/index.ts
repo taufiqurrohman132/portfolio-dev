@@ -369,6 +369,52 @@ export const RECENT_PROJECTS: Project[] = [
     ],
     tags: ["nextjs", "tailwind", "pos", "web-app"],
   },
+  {
+    id: 6,
+    title: "NexCash – Personal Finance Tracker",
+    des: "A modern personal finance management Android app built with Jetpack Compose and Material 3 for tracking expenses, recurring budgets, multi-account assets, and financial insights.",
+    img: "/projects/monic-app/iMockup - iPhone 15 Pro Max (11).png",
+    iconLists: [
+      "/skills/mobile/kotlin.svg",
+      "/skills/mobile/jetpack-compose-logo.svg",
+      "/skills/mobile/Material_Design.svg",
+      "/skills/mobile/android.svg",
+      "/skills/mobile/JUnit.svg",
+    ],
+    link: "https://github.com/taufiqurrohman132/nexcash-tracker-android",
+    sourceCode: "https://github.com/taufiqurrohman132/nexcash-tracker-android",
+    platform: "mobile",
+    role: "Android Developer",
+    year: "2026",
+    overview:
+      "NexCash is a personal finance management Android application built with Kotlin, Jetpack Compose, and Material 3 following MVVM + Clean Architecture (UI → Domain → Data). It helps users track daily income and expenses, manage multiple accounts (cash, bank, e-wallet), organize hierarchical categories, monitor recurring budgets, and visualize spending patterns through interactive charts.",
+    highlights: [
+      "Clean Architecture + MVVM with feature-first modules, Hilt DI, Room (SQLite), and StateFlow",
+      "Interactive dashboard, Vico charts, and donut breakdown for income vs. expense analytics",
+      "Multi-account & asset tracking (bank, e-wallet, cash) with hierarchical categories and sub-categories",
+      "Recurring budgets with lazy period generation and configurable threshold notifications (80% / 100%)",
+      "Customizable theme & color palette, multi-currency formatting, and unit tests (JUnit 4, Mockito, Coroutines Test)",
+    ],
+    screenshots: [
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (11).png",
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (5).png",
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (6).png",
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (7).png",
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (8).png",
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (9).png",
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (10) - Copy.png",
+    ],
+    tags: [
+      "android",
+      "kotlin",
+      "jetpack-compose",
+      "material-3",
+      "mvvm",
+      "clean-architecture",
+      "room",
+      "hilt",
+    ],
+  },
 ];
 
 export const getProjectById = (
