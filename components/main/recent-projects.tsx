@@ -2,60 +2,99 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaLocationArrow } from "react-icons/fa6";
 
+import { InDevProjectCard } from "@/components/sub/in-dev-project-card";
 import { PinContainer } from "@/components/ui/3d-pin";
 import { RECENT_PROJECTS } from "@/constants";
 
 export const RecentProjects = () => {
+  const deployedProjects = RECENT_PROJECTS.filter(
+    (project) => project.status !== "in-development"
+  );
+  const inDevProjects = RECENT_PROJECTS.filter(
+    (project) => project.status === "in-development"
+  );
+
   return (
     <section id="projects" className="py-20">
       <h1 className="heading text-white">
-        A small selection of{" "}
-        <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500"> recent projects</span>
+        Kumpulan{" "}
+        <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">projek pilihan</span>
       </h1>
 
       {/* gap-y-2 + wrapper setinggi card (calc vh + konten) supaya jarak antar card rapat & konstan di semua ukuran layar */}
       <div className=" flex flex-wrap items-center justify-center gap-x-24 gap-y-2 p-4 ">
-        {RECENT_PROJECTS.map(({ id, des, iconLists, img, title }) => (
+        {deployedProjects.map(({ id, des, iconLists, img, title, thumbnailPhones }) => (
             <div
               key={id}
               className="flex h-[calc(30vh_+_14rem)] w-[90vw] items-center justify-center sm:h-[calc(40vh_+_14rem)] sm:w-[570px] lg:h-[calc(40vh_+_19rem)]"
             >
               <PinContainer
-                title="View Details"
+                title="Lihat Detail"
                 href={`/projects/${id}`}
                 external={false}
               >
                 <Link
                   href={`/projects/${id}`}
                   className="block"
-                  aria-label={`View details of ${title}`}
+                  aria-label={`Lihat detail ${title}`}
                 >
-                  <div className="relative mb-10 flex h-[30vh] w-[80vw] items-center justify-center overflow-hidden sm:h-[40vh] sm:w-[570px] ">
-                    <div className="relative h-full w-full overflow-hidden bg-[#13162d] lg:rounded-3xl">
-                      <Image
-                        height={330}
-                        width={552}
-                        src="/bg.png"
-                        alt="bg-img"
-                      />
-                    </div>
-
+                  <div className="relative mb-10 flex h-[30vh] w-[80vw] items-center justify-center overflow-hidden rounded-2xl bg-[#070a1c] sm:h-[40vh] sm:w-[570px] lg:rounded-3xl">
+                    {/* Shared project thumbnail background */}
                     <Image
-                      height={300}
-                      width={464}
-                      src={img}
-                      alt={title}
-                      className="absolute bottom-0 z-10"
+                      src="/projects/background-thumbnail/Blue Background.jpg"
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 80vw, 570px"
+                      className="object-cover"
                     />
+
+                    {/* Centered dual phone mockups when provided, otherwise a centered tilted preview */}
+                    {thumbnailPhones && thumbnailPhones.length > 0 ? (
+                      <div className="relative z-10 flex h-full w-full items-end justify-center px-4">
+                        {thumbnailPhones[0] && (
+                          <div className="relative -mr-10 h-[94%] w-[46%] sm:-mr-14 sm:w-[44%]">
+                            <Image
+                              src={thumbnailPhones[0]}
+                              alt={`${title} preview 1`}
+                              fill
+                              sizes="(max-width: 640px) 180px, 260px"
+                              className="object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.75)]"
+                            />
+                          </div>
+                        )}
+                        {thumbnailPhones[1] && (
+                          <div className="relative z-10 h-[98%] w-[48%] sm:w-[46%]">
+                            <Image
+                              src={thumbnailPhones[1]}
+                              alt={`${title} preview 2`}
+                              fill
+                              sizes="(max-width: 640px) 190px, 280px"
+                              className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]"
+                            />
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="relative z-10 flex h-full w-full items-center justify-center px-6 sm:px-10">
+                        <div className="relative aspect-[16/10] w-[84%] -rotate-2 overflow-hidden rounded-xl border border-white/20 bg-[#0c0a1f] shadow-[0_20px_45px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover/pin:rotate-0">
+                          <Image
+                            src={img}
+                            alt={title}
+                            fill
+                            sizes="(max-width: 640px) 260px, 460px"
+                            className="object-cover object-top"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
 
-                  <div className=" text-white">
-
-                    <h1 className="line-clamp-1 text-base font-bold md:text-xl lg:text-2xl">
+                  <div>
+                    <h1 className="line-clamp-1 text-base font-bold text-white md:text-xl lg:text-2xl">
                       {title}
                     </h1>
 
-                    <p className="line-clamp-2 text-sm font-light lg:text-xl lg:font-normal">
+                    <p className="mt-1.5 line-clamp-2 text-sm font-light text-[#BEC1DD] lg:text-xl lg:font-normal">
                       {des}
                     </p>
                   </div>
@@ -87,7 +126,7 @@ export const RecentProjects = () => {
                       href={`/projects/${id}`}
                       className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 md:text-xs lg:text-xl"
                     >
-                      View Details
+                      Lihat Detail
                     </Link>
 
                     <FaLocationArrow className="ms-3 " color="hsl(264, 100%, 50%)" />
@@ -97,6 +136,29 @@ export const RecentProjects = () => {
             </div>
           ))}
       </div>
+
+      {/* Currently in Development — dashed-border cards matching the purple/cyan theme */}
+      {inDevProjects.length > 0 && (
+        <div className="mx-auto mt-20 max-w-6xl px-4 md:px-10">
+          <div className="mb-10 flex flex-col items-center text-center">
+            <h2 className="text-2xl font-bold text-white md:text-3xl">
+              Sedang dalam{" "}
+              <span className="bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent">
+                Pengembangan
+              </span>
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-white/55">
+              Projek yang sedang dibangun dan disempurnakan sebelum rilis.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {inDevProjects.map((project) => (
+              <InDevProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 };

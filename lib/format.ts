@@ -7,7 +7,7 @@ export function formatCount(value?: number | null): string {
   return String(value);
 }
 
-/** Human readable relative time, e.g. "3 days ago", "5 months ago" */
+/** Human readable relative time in Indonesian, e.g. "2 hari lalu", "5 bulan lalu" */
 export function timeAgo(iso?: string | null): string {
   if (!iso) return "—";
 
@@ -15,22 +15,22 @@ export function timeAgo(iso?: string | null): string {
   if (Number.isNaN(timestamp)) return "—";
 
   const seconds = Math.floor((Date.now() - timestamp) / 1000);
-  if (seconds < 60) return "just now";
+  if (seconds < 60) return "baru saja";
 
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 60) return `${minutes} menit lalu`;
 
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
+  if (hours < 24) return `${hours} jam lalu`;
 
   const days = Math.floor(hours / 24);
-  if (days < 30) return `${days}d ago`;
+  if (days < 30) return `${days} hari lalu`;
 
   const months = Math.floor(days / 30);
-  if (months < 12) return `${months}mo ago`;
+  if (months < 12) return `${months} bulan lalu`;
 
   const years = Math.floor(days / 365);
-  return `${years}y ago`;
+  return `${years} tahun lalu`;
 }
 
 /** Repo size from GitHub (in KB) to a readable label */

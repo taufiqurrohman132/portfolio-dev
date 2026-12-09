@@ -130,8 +130,8 @@ export const Experience = () => {
         {/* Title */}
         <motion.div variants={textVariant()}>
           <h1 className="heading text-white mb-20">
-            What I have done so far{" "}
-            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">Work Experience</span>
+            Perjalanan &amp;{" "}
+            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">Pengalaman Kerja</span>
           </h1>
         </motion.div>
 

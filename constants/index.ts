@@ -18,29 +18,27 @@ import tsd from "@/public/company/tsd.jpg";
 // Experiences
 export const EXPERIENCES = [
   {
-    title: "Android Developer Intern",
+    title: "Android Developer Magang",
     company_name: "PT Teknologi Sunan Drajat",
-    icon: tsd, // Menggunakan icon android sebagai placeholder profesional
+    icon: tsd,
     iconBg: "#E6DEDD",
     date: "Jan 2026 – Mar 2026",
     points: [
-      "Built a real-time network latency monitoring system (update every 5s) to improve network diagnostics.",
-      "Designed local persistence using Room Database, supporting dynamic CRUD of monitored endpoints.",
-      "Refactored the application using MVVM architecture, significantly improving scalability and code maintainability.",
-      "Implemented Firebase Remote Config, FCM, and SSL Pinning to increase app security and configuration flexibility.",
+      "Membangun aplikasi monitoring latensi jaringan menggunakan Kotlin dengan Room Database (CRUD), arsitektur MVVM, dan Repository pattern yang menampilkan waktu respons beberapa URL setiap 5 detik.",
+      "Mengintegrasikan Firebase Remote Config dan FCM untuk konfigurasi dinamis serta push notification.",
+      "Mempelajari WebView SSL Pinning, penanganan mode offline, dan pengisian form otomatis berbasis NFC melalui tugas pelatihan internal.",
     ],
   },
   {
-    title: "Android Developer (Scholarship Recipient)",
-    company_name: "IDCamp by Dicoding Indonesia",
-    icon: idcamp, // Menggunakan icon kotlin
+    title: "Awardee Beasiswa Android Developer (Level Menengah & Mahir)",
+    company_name: "IDCamp (Indosat × Dicoding)",
+    icon: idcamp,
     iconBg: "#383E56",
-    date: "Sep 2024 – Sep 2025",
+    date: "Okt 2024 – Sep 2025",
     points: [
-      "Developed a full-featured Social Story app implementing 10+ core requirements, earning a perfect 5-star rating.",
-      "Architected an offline-first story feed using Paging 3 with RemoteMediator and Room database cache.",
-      "Optimized event discovery application data retrieval by 52% through efficient Retrofit integration and local caching.",
-      "Implemented comprehensive testing including Unit Tests and UI Testing (Espresso) to ensure high-quality code delivery.",
+      "Meraih beasiswa IDCamp Android Developer Awardee level Menengah (Jan 2025) dan level Mahir (Mei 2025), serta menyelesaikan sertifikasi Dicoding (Dasar Android, Menengah, SOLID, dan SQL).",
+      "Mengembangkan Social Story App dengan feed cerita offline-first (Paging 3 + RemoteMediator + Room sebagai single source of truth), autentikasi berbasis token, upload gambar CameraX, peta Google Maps SDK, serta unit test JUnit dan UI test Espresso.",
+      "Membangun Event Discovery App dengan fitur pencarian, favorit, notifikasi harian WorkManager, dan caching Retrofit + Room agar event yang sudah dimuat tetap dapat dibuka tanpa jaringan.",
     ],
   },
 ] as const;
@@ -209,6 +207,8 @@ export const gridItems = [
   },
 ] as const;
 
+export type ProjectStatus = "deployed" | "in-development";
+
 export type Project = {
   id: number;
   title: string;
@@ -225,6 +225,16 @@ export type Project = {
    * Defaults to "mobile".
    */
   platform?: "web" | "mobile";
+  /** Optional explicit platform label shown in metadata (e.g., "Android (Kotlin)"). */
+  platformLabel?: string;
+  /** Lifecycle status used to separate completed/deployed projects from active WIP builds. */
+  status?: ProjectStatus;
+  /** Completion percentage (0-100) for in-development projects. */
+  progress?: number;
+  /** Short note describing what is currently being built. */
+  currentFocus?: string;
+  /** Estimated release window (e.g., "Q1 2027"). */
+  targetRelease?: string;
   role?: string;
   year?: string;
   overview?: string;
@@ -233,14 +243,58 @@ export type Project = {
   screenshots?: string[];
   /** Fallback tech topics shown when GitHub live data is unavailable. */
   tags?: string[];
+  /** Optional pair of phone mockup images rendered on the right side of the card thumbnail. */
+  thumbnailPhones?: string[];
+  /** Optional Play Store / App Store URL. */
+  storeUrl?: string | null;
+  /** Optional direct APK / TestFlight download URL. */
+  apkUrl?: string | null;
+  /** Optional short demo video/GIF path (5-10s) rendered inside a device frame. */
+  demoVideo?: string | null;
+  /** Problem solving bisnis & aplikasi (2 kartu perbandingan Masalah vs Solusi). */
+  problemSolving?: {
+    icon?: "wallet" | "chart" | "clock" | "shield";
+    title: string;
+    problem: string;
+    solution: string;
+  }[];
+  /** 3. Masalah & Solusi (STAR Method). */
+  star?: {
+    goal: string;
+    technicalProblem: string;
+  };
+  /** 4. Pendekatan Teknis & Arsitektur. */
+  architecture?: {
+    codePattern: string;
+    localStorage: string;
+    networking: string;
+    optimization: string;
+  };
+  /** 5. Tantangan Terbesar & Cara Mengatasinya. */
+  biggestChallenge?: {
+    problem: string;
+    cause?: string;
+    solution: string;
+    codeSnippet?: string;
+  };
+  /** 6. Hasil & Metrik Performa. */
+  results?: {
+    stability: string;
+    appSize: string;
+    learnings: string;
+    stabilityTag?: string;
+    sizeBeforeLabel?: string;
+    sizeAfterLabel?: string;
+    sizeRatioPercent?: number;
+  };
 };
 
 export const RECENT_PROJECTS: Project[] = [
   {
     id: 1,
-    title: "Social Story App - Android",
-    des: "A full-featured social media Android app with offline-first architecture, geolocation, and modern Android development practices.",
-    img: "/projects/p-sosial-story.png",
+    title: "Social Story App – Android",
+    des: "Aplikasi media sosial Android dengan arsitektur offline-first, geolokasi, dan praktik pengembangan Android modern.",
+    img: "/projects/story-app/iMockup - iPhone 15 Pro Max (17).webp",
     iconLists: [
       "/skills/mobile/kotlin.svg",
       "/skills/mobile/android.svg",
@@ -250,18 +304,54 @@ export const RECENT_PROJECTS: Project[] = [
     link: "https://github.com/taufiqurrohman132/story-android",
     sourceCode: "https://github.com/taufiqurrohman132/story-android",
     platform: "mobile",
+    platformLabel: "Android (Kotlin)",
     role: "Android Developer",
     year: "2025",
     overview:
-      "A social storytelling client built as the final project for the IDCamp Android expert track. It ships 10+ core requirements — from authentication and story submission with camera and location, to an offline-first feed that stays smooth on unreliable networks. The codebase follows modern Android conventions end to end, so it reads like a production app rather than a tutorial sample.",
+      "Aplikasi berbagi cerita (social storytelling) untuk submission kelas Belajar Pengembangan Aplikasi Android Intermediate / Android Mahir Dicoding melalui beasiswa IDCamp. Pengguna dapat register, login, melihat daftar cerita, mengunggah foto dengan deskripsi (CameraX / Galeri), melihat peta lokasi cerita (Google Maps SDK), serta menikmati feed offline-first.",
     highlights: [
-      "Offline-first feed using Paging 3 + RemoteMediator backed by a Room cache",
-      "Clean MVVM architecture with a repository layer and structured error handling",
-      "Camera, location, and runtime permission flows following Android 13+ guidelines",
-      "Unit tests and Espresso UI tests covering the critical user journeys",
+      "Feed cerita offline-first menggunakan Paging 3 + RemoteMediator dengan Room sebagai single source of truth",
+      "Autentikasi berbasis token dengan validasi custom EditText dan manajemen sesi via DataStore",
+      "Upload cerita dengan foto (CameraX / Galeri) serta peta cerita bergeotag (Google Maps SDK)",
+      "Unit test (JUnit, Mockito) untuk layer data dan UI test (Espresso) untuk alur utama",
     ],
-    screenshots: ["/projects/p-sosial-story.png"],
+    screenshots: [
+      "/projects/story-app/iMockup - iPhone 15 Pro Max (17).webp",
+      "/projects/story-app/iMockup - iPhone 15 Pro Max (18).webp",
+      "/projects/story-app/iMockup - iPhone 15 Pro Max (19).webp",
+      "/projects/story-app/iMockup - iPhone 15 Pro Max (21).webp",
+      "/projects/story-app/iMockup - iPhone 15 Pro Max (22).webp",
+      "/projects/story-app/iMockup - iPhone 15 Pro Max (23).webp",
+      "/projects/story-app/iMockup - iPhone 15 Pro Max (24).webp",
+    ],
+    thumbnailPhones: [
+      "/projects/story-app/thumbnail/iMockup - iPhone 15 Pro Max (34).webp",
+      "/projects/story-app/thumbnail/iMockup - iPhone 15 Pro Max (35).webp",
+    ],
     tags: ["android", "kotlin", "offline-first", "mvvm"],
+    star: {
+      goal: "Membangun aplikasi media sosial berbagi cerita berbasis lokasi yang memungkinkan pengguna memotret, mengunggah, dan menjelajahi cerita secara real-time.",
+      technicalProblem:
+        "Feed berisi ratusan foto cerita beresolusi tinggi harus tetap mulus di-scroll tanpa memicu OutOfMemoryError (OOM), serta tetap dapat diakses saat koneksi internet terputus (offline-first).",
+    },
+    architecture: {
+      codePattern: "MVVM dengan pemisahan layer UI, Repository, dan Data Source",
+      localStorage: "Room Database + Paging 3 RemoteMediator untuk sinkronisasi cache offline-first",
+      networking: "Retrofit + OkHttp Interceptor dengan token autentikasi otomatis",
+      optimization: "Paging 3 lazy loading per halaman & Glide disk/memory caching untuk gambar",
+    },
+    biggestChallenge: {
+      problem:
+        "Daftar feed cerita sempat mengalami jank dan duplikasi item saat memuat halaman berikutnya setelah pengguna mengunggah cerita baru atau berpindah koneksi.",
+      solution:
+        "Mengimplementasikan RemoteMediator dengan RemoteKeys di Room dalam satu transaksi database serta DiffUtil pada PagingDataAdapter agar hanya item yang berubah yang dirender ulang.",
+    },
+    results: {
+      stability: "Feed offline-first berjalan lancar dan lolos verifikasi UI Test (Espresso) serta JUnit.",
+      appSize: "Ukuran build dioptimalkan dengan R8/ProGuard serta kompresi aset gambar sebelum upload.",
+      learnings:
+        "Mendalami Paging 3 RemoteMediator, manajemen izin kamera & lokasi Android 13+, serta pengujian IdlingResource.",
+    },
   },
   // {
   //   id: 2,
@@ -281,33 +371,73 @@ export const RECENT_PROJECTS: Project[] = [
   {
     id: 3,
     title: "Event Discovery App",
-    des: "An Android app for discovering events with real-time search, favorites, and optimized data loading using caching.",
-    img: "/projects/p-event-dicoding.png",
+    des: "Aplikasi Android yang menyajikan daftar event Dicoding terkini dengan navigasi tab, pencarian berfilter, favorit, tema gelap/terang, dan pengingat harian.",
+    img: "/projects/dicoding-event-app/iMockup - iPhone 15 Pro Max (25).webp",
     iconLists: [
       "/skills/mobile/kotlin.svg",
+      "/skills/mobile/Material_Design.svg",
+      "/skills/mobile/android.svg",
       "/skills/mobile/glide.png",
     ],
     link: "https://github.com/taufiqurrohman132/dicoding-event-android",
     sourceCode: "https://github.com/taufiqurrohman132/dicoding-event-android",
+    demoVideo: "/projects/dicoding-event-app/demo/demo-dicoding-event.mp4",
     platform: "mobile",
+    platformLabel: "Android (Kotlin)",
     role: "Android Developer",
     year: "2025",
     overview:
-      "An event discovery app built for Dicoding's intermediate Android program. It combines real-time search with favorites and a caching strategy that cut data retrieval time by more than half compared to a network-only implementation.",
+      "Aplikasi Android untuk submission kelas Dicoding level Intermediate (IDCamp) yang menyajikan daftar event dari API Dicoding. Dibangun dengan Clean Architecture + MVVM dan Repository pattern menggunakan Kotlin, dilengkapi pencarian berfilter (All, Upcoming, Finished), penyimpanan favorit lokal dengan Room, pengingat harian WorkManager, serta preferensi tema via DataStore.",
     highlights: [
-      "Debounced real-time search with response caching to avoid repeat network calls",
-      "52% faster data retrieval through Retrofit integration + local caching",
-      "Favorites and detail views persisted locally for a seamless experience",
-      "MVVM with Coroutines/Flow, styled with Material Design components",
+      "Bottom Navigation (Aktif/Upcoming, Selesai/Finished, Favorit) dengan Navigation Component",
+      "Pencarian event dengan filter kategori (All, Upcoming, Finished) serta indikator loading & error handling",
+      "Caching Retrofit + Room Database agar event yang sudah dimuat dan favorit tetap dapat dibuka saat offline",
+      "Pengingat harian otomatis menggunakan WorkManager dan pengaturan tema gelap/terang via DataStore Preferences",
     ],
-    screenshots: ["/projects/p-event-dicoding.png"],
-    tags: ["android", "kotlin", "retrofit", "caching"],
+    screenshots: [
+      "/projects/dicoding-event-app/iMockup - iPhone 15 Pro Max (25).webp",
+      "/projects/dicoding-event-app/iMockup - iPhone 15 Pro Max (26).webp",
+      "/projects/dicoding-event-app/iMockup - iPhone 15 Pro Max (27).webp",
+      "/projects/dicoding-event-app/iMockup - iPhone 15 Pro Max (28).webp",
+      "/projects/dicoding-event-app/iMockup - iPhone 15 Pro Max (29).webp",
+      "/projects/dicoding-event-app/iMockup - iPhone 15 Pro Max (30).webp",
+      "/projects/dicoding-event-app/iMockup - iPhone 15 Pro Max (31).webp",
+      "/projects/dicoding-event-app/iMockup - iPhone 15 Pro Max (32).webp",
+    ],
+    thumbnailPhones: [
+      "/projects/dicoding-event-app/thumbnail/iMockup - iPhone 15 Pro Max (20).webp",
+      "/projects/dicoding-event-app/thumbnail/iMockup - iPhone 15 Pro Max (33).webp",
+    ],
+    tags: ["android", "kotlin", "retrofit", "room", "workmanager"],
+    star: {
+      goal: "Menyajikan daftar event Dicoding terkini beserta detail, daftar favorit, pencarian, dan pengingat harian dalam aplikasi Android yang responsif.",
+      technicalProblem:
+        "Event yang sudah pernah dimuat dan daftar favorit harus tetap dapat diakses saat tidak ada koneksi internet, serta perubahan konfigurasi (rotasi layar) tidak boleh menghilangkan state UI.",
+    },
+    architecture: {
+      codePattern: "Clean Architecture + MVVM (ViewModel, LiveData, Repository Pattern) dengan XML + Material 3",
+      localStorage: "Room Database untuk cache event & favorit, serta DataStore (Preferences) untuk pengaturan tema",
+      networking: "Retrofit untuk mengambil data dari Dicoding Event API dengan penanganan loading & error koneksi",
+      optimization: "WorkManager untuk notifikasi pengingat harian & Glide untuk pemuatan gambar banner event",
+    },
+    biggestChallenge: {
+      problem:
+        "Menjaga konsistensi state data event saat berpindah tab (Home, Upcoming, Finished, Favorite) serta memastikan data tetap tersedia ketika perangkat offline.",
+      solution:
+        "Menerapkan Repository pattern dengan caching Retrofit + Room sebagai sumber data lokal serta ViewModel + LiveData agar state bertahan saat rotasi layar.",
+    },
+    results: {
+      stability: "Transisi antar tab navigasi berjalan mulus dengan penanganan error koneksi dan Inspect Code warning < 10.",
+      appSize: "Dibangun dengan XML + Material 3, aset vektor, dan pemuatan gambar efisien menggunakan Glide.",
+      learnings:
+        "Mengimplementasikan MVVM + Repository pattern, Room Database, DataStore Preferences, dan penjadwalan WorkManager.",
+    },
   },
   {
     id: 4,
-    title: "Tasky Note – Aplikasi Todolist App",
-    des: "A simple mobile application that presents a to-do list in an interactive list format. This application was developed to fulfill the final submission for the Creating Flutter Apps for Beginners class and also serves as an initial portfolio for an entry-level mobile developer position.",
-    img: "/projects/p-todo.png",
+    title: "Tasky Note – Aplikasi Todolist",
+    des: "Aplikasi mobile Todo-List sederhana dalam format list interaktif. Dikembangkan untuk memenuhi submission akhir kelas Membuat Aplikasi Flutter untuk Pemula.",
+    img: "/projects/tasky-note-app/iMockup - iPhone 15 Pro Max (14).webp",
     iconLists: [
       "/skills/mobile/Dart.svg",
       "/skills/mobile/Flutter.svg",
@@ -315,41 +445,77 @@ export const RECENT_PROJECTS: Project[] = [
     link: "https://github.com/taufiqurrohman132/tasky-note-flutter",
     sourceCode: "https://github.com/taufiqurrohman132/tasky-note-flutter",
     platform: "mobile",
+    platformLabel: "Android (Flutter)",
     role: "Flutter Developer",
-    year: "2024",
+    year: "2025",
     overview:
-      "A lightweight Flutter to-do app created for the Creating Flutter Apps for Beginners certification, and the first portfolio piece I used when applying for entry-level mobile roles. It focuses on a clean, interactive list experience with a Material-inspired UI.",
+      "Tasky Note adalah aplikasi mobile Todo-List sederhana berbasis Flutter yang dikembangkan untuk memenuhi submission akhir kelas Membuat Aplikasi Flutter untuk Pemula (Dicoding), sekaligus sebagai portofolio awal untuk posisi Mobile Developer. Menyediakan halaman utama daftar tugas, halaman detail tugas, serta halaman tambah tugas dengan DatePicker dan TimePicker.",
     highlights: [
-      "Interactive to-do list with add, complete, and delete flows",
-      "Material-inspired Flutter UI that scales across phone and tablet sizes",
-      "Local persistence so tasks survive app restarts",
-      "Structured to be extended — a solid base for adding sync and notifications later",
+      "Halaman Utama dengan ListView.builder yang bersih, responsif, dan click handler ke halaman detail",
+      "Halaman Detail menampilkan judul, deskripsi, tanggal, waktu, status, dan warna dengan SingleChildScrollView",
+      "Halaman Add Todo dilengkapi TextField, DatePicker, TimePicker, pilihan warna & kategori, serta validasi input",
+      "Struktur proyek Flutter yang rapi dengan pemisahan widget, model data, dan halaman",
     ],
-    screenshots: ["/projects/p-todo.png"],
+    screenshots: [
+      "/projects/tasky-note-app/iMockup - iPhone 15 Pro Max (14).webp",
+      "/projects/tasky-note-app/iMockup - iPhone 15 Pro Max (15).webp",
+      "/projects/tasky-note-app/iMockup - iPhone 15 Pro Max (16).webp",
+    ],
+    thumbnailPhones: [
+      "/projects/tasky-note-app/thumbnail/iMockup - iPhone 15 Pro Max (36).webp",
+      "/projects/tasky-note-app/thumbnail/iMockup - iPhone 15 Pro Max (37).webp",
+    ],
     tags: ["flutter", "dart", "material-design"],
+    star: {
+      goal: "Menyediakan aplikasi pengelola daftar tugas harian yang ringan, cepat dibuka, dan mudah dipakai untuk mencatat aktivitas.",
+      technicalProblem:
+        "Menjaga state daftar tugas tetap sinkron saat pengguna menambah, mencentang selesai, atau menghapus item tanpa rebuild seluruh widget tree.",
+    },
+    architecture: {
+      codePattern: "Modular Widget Tree dengan pemisahan State Management dan model data Dart",
+      localStorage: "Penyimpanan lokal perangkat agar daftar tugas tetap bertahan saat aplikasi ditutup",
+      networking: "Offline-only (tidak memerlukan koneksi internet untuk operasional harian)",
+      optimization: "ListView.builder untuk lazy rendering daftar tugas & const widget untuk mencegah rebuild berlebih",
+    },
+    biggestChallenge: {
+      problem:
+        "Memastikan tampilan halaman detail dan form input tetap nyaman dibaca tanpa overflow pada ukuran layar kecil maupun saat orientasi layar diputar.",
+      solution:
+        "Membungkus konten detail dan form dengan SingleChildScrollView serta menggunakan ListView.builder pada daftar tugas utama agar tata letak tetap responsif.",
+    },
+    results: {
+      stability: "Seluruh alur utama (daftar tugas, detail tugas, dan form tambah tugas dengan validasi) berjalan lancar.",
+      appSize: "Build Flutter ringkas memanfaatkan widget Material bawaan dan aset lokal minimal.",
+      learnings:
+        "Menerapkan widget dasar Flutter (ListView.builder, SingleChildScrollView, DatePicker/TimePicker) serta navigasi antar halaman.",
+    },
   },
   {
     id: 5,
-    title: "Cafelion POS – Sistem Manajemen Kafe",
-    des: "Aplikasi web point-of-sale dan manajemen kafe all-in-one: dashboard owner, transaksi kasir, kitchen queue, recipe costing (HPP & margin), inventory, hingga kontrol akses multi-role.",
+    title: "Cafinity POS – Sistem Manajemen Kafe",
+    des: "Aplikasi web Point of Sale (Kasir) dan Manajemen Cafe modern berbasis Laravel + React SPA: multi-role dashboard, Hold & Resume POS, Live Kitchen Queue, Recipe Costing (HPP), hingga kontrol akses Spatie RBAC.",
     img: "/projects/cafelion-web/02-dashboard-owner.webp",
-    iconLists: ["/skills/next.png", "/skills/tailwind.png"],
-    // URL live demo menyusul — isi di sini agar tombol Live Demo aktif.
-    link: null,
-    // Repo private — biarkan null agar tombol Source Code tampil disabled.
-    sourceCode: null,
+    iconLists: [
+      "/skills/react.png",
+      "/skills/tailwind.png",
+      "/skills/js.png",
+      "/skills/mysql.png",
+    ],
+    link: "https://github.com/taufiqurrohman132/cafinity-pos-cafe",
+    sourceCode: "https://github.com/taufiqurrohman132/cafinity-pos-cafe",
+    demoVideo: "/projects/cafelion-web/demo/demo-cafelion-web.mp4",
     platform: "web",
     role: "Full-stack Web Developer",
     year: "2026",
     overview:
-      "Cafelion POS adalah aplikasi web untuk mengoperasikan kafe dalam satu sistem — dari sisi kasir (POS, transaksi, kitchen queue), pekerjaan back-office (katalog menu, promo & bundling, recipe costing dengan HPP dan analisis margin, inventory, purchase order, supplier), sampai pandangan pemilik (pendapatan, estimasi laba bersih, rata-rata tiket, tren penjualan, target harian, dan alert stok rendah). Sistemnya berjalan multi-role — owner, admin, cashier, kitchen — dengan izin akses per modul, plus laporan bisnis dan analisis AOV untuk pengambilan keputusan.",
+      "Cafinity POS adalah platform Point of Sale (Kasir) dan Manajemen Cafe modern berbasis web yang dibangun dengan arsitektur Laravel API Backend (Sanctum + Spatie RBAC) dan React SPA Frontend (React Router DOM v7, Axios, TailwindCSS v4, Chart.js). Dirancang untuk mendigitalisasi operasional harian kafe secara menyeluruh—mulai dari kasir (Hold & Resume, checkout, cetak struk), Live Kitchen Queue real-time, manajemen inventaris & stock opname, pengadaan barang (Purchase Order) via supplier, hingga Recipe Costing (HPP) dan analisis profitabilitas pada Multi-Role Dashboard (Owner, Admin, Cashier).",
     highlights: [
-      "Dashboard owner: pendapatan, estimasi laba bersih, rata-rata tiket, tren penjualan, dan goal harian",
-      "Alur pesanan lengkap: Point of Sale → Riwayat Transaksi → Kitchen Queue",
-      "Recipe costing dengan HPP, margin kotor, dan simulator What-If perubahan harga bahan",
-      "Inventory, purchase order, dan supplier management dengan alert stok rendah serta saran restock",
-      "Role-based access control: owner, admin, cashier, kitchen — izin per modul (view/create/edit/delete/export)",
-      "Promo & bundling, katalog menu, laporan bisnis, dan analisis AOV serta target",
+      "Multi-Role Dashboard (Owner, Admin, Cashier) dengan Chart.js: omzet harian, estimasi laba bersih, AOV, jam sibuk, & target harian",
+      "Point of Sale (POS) lengkap dengan fitur Hold & Resume keranjang, kalkulator kembalian, cetak struk, Cancel & Refund",
+      "Live Kitchen Queue real-time dengan transisi status (Pending → Preparing → Ready → Completed) dan indikator durasi persiapan",
+      "Katalog Menu & Recipe Costing otomatis menghitung HPP per porsi dan analisis margin keuntungan",
+      "Manajemen Inventaris dengan pengurangan stok otomatis berbasis resep, Low Stock Warning, Stock Opname, Supplier, & Purchase Order",
+      "Keamanan & otorisasi granular dengan Laravel Sanctum, Spatie RBAC, Audit Log, serta ekspor laporan Excel & PDF",
     ],
     screenshots: [
       "/projects/cafelion-web/01-login.webp",
@@ -367,13 +533,36 @@ export const RECENT_PROJECTS: Project[] = [
       "/projects/cafelion-web/13-user-directory.webp",
       "/projects/cafelion-web/14-roles-permissions.webp",
     ],
-    tags: ["nextjs", "tailwind", "pos", "web-app"],
+    tags: ["laravel", "react", "tailwindcss", "mysql", "pos"],
+    star: {
+      goal: "Mendigitalisasi operasional harian kafe dalam satu sistem web terpadu—mulai dari transaksi POS, antrean dapur real-time, inventaris bahan baku, hingga perhitungan HPP dan laporan laba.",
+      technicalProblem:
+        "Operasional kafe rawan mengalami antrean kasir macet, miskomunikasi struk kertas ke dapur, kebocoran stok bahan baku, dan kurangnya visibilitas HPP serta hak akses antar peran.",
+    },
+    architecture: {
+      codePattern: "Laravel API Backend (19 API Controllers + Eloquent Models) & React SPA Frontend (React Router DOM v7 + AuthContext)",
+      localStorage: "Database relasional (Eloquent) dengan Spatie Laravel Permission (RBAC) dan pencatatan Audit Log",
+      networking: "REST API Laravel dilindungi middleware auth:sanctum, dikonsumsi via Axios dengan interceptor token otomatis",
+      optimization: "TailwindCSS v4 + HSL design tokens, Chart.js untuk visualisasi metrik, dan modal fixed-height responsif",
+    },
+    biggestChallenge: {
+      problem:
+        "Menjaga konsistensi stok bahan baku, kalkulasi HPP saat harga bahan dari supplier berubah lewat PO, serta mencegah manipulasi transaksi seperti refund fiktif oleh staf.",
+      solution:
+        "Mengintegrasikan pemotongan stok otomatis berbasis resep + Inventory Log, kalkulasi ulang HPP otomatis saat penerimaan PO, serta pembatasan aksi sensitif via Spatie RBAC dan Audit Log.",
+    },
+    results: {
+      stability: "19 API controller backend & halaman SPA terintegrasi (Dashboard, POS, Kitchen Queue, Menu/Recipe, Inventory, PO, Reports, RBAC).",
+      appSize: "Seluruh aset pratinjau antarmuka dikompresi ke WebP dan dilengkapi dokumentasi desain sistem, ERD, serta flowchart.",
+      learnings:
+        "Merancang arsitektur Laravel Sanctum + React SPA, Spatie RBAC granular, kalkulator HPP otomatis, dan alur Hold & Resume POS.",
+    },
   },
   {
     id: 6,
-    title: "NexCash – Personal Finance Tracker",
-    des: "A modern personal finance management Android app built with Jetpack Compose and Material 3 for tracking expenses, recurring budgets, multi-account assets, and financial insights.",
-    img: "/projects/monic-app/iMockup - iPhone 15 Pro Max (11).png",
+    title: "NexCash – Pelacak Keuangan Pribadi",
+    des: "Aplikasi manajemen keuangan pribadi Android berbasis Jetpack Compose dan Material 3 untuk mencatat transaksi, anggaran berulang, multi-akun aset, dan statistik keuangan.",
+    img: "/projects/monic-app/iMockup - iPhone 15 Pro Max (11).webp",
     iconLists: [
       "/skills/mobile/kotlin.svg",
       "/skills/mobile/jetpack-compose-logo.svg",
@@ -383,26 +572,51 @@ export const RECENT_PROJECTS: Project[] = [
     ],
     link: "https://github.com/taufiqurrohman132/nexcash-tracker-android",
     sourceCode: "https://github.com/taufiqurrohman132/nexcash-tracker-android",
+    apkUrl: "https://github.com/taufiqurrohman132/nexcash-tracker-android/releases",
+    demoVideo: "/projects/monic-app/demo/monic-demo.mp4",
+    problemSolving: [
+      {
+        icon: "wallet",
+        title: "Anggaran Bocor Tanpa Peringatan",
+        problem:
+          "Pengguna sering baru sadar pengeluaran melewati batas di akhir bulan karena saldo tersebar di banyak akun dan lupa membuat anggaran baru tiap periode.",
+        solution:
+          "Menyatukan pelacakan multi-akun (tunai, bank, e-wallet) dengan anggaran berulang otomatis (lazy period generation) dan pengingat ambang batas 80% serta 100%.",
+      },
+      {
+        icon: "chart",
+        title: "Pencatatan Tertunda Saat Offline",
+        problem:
+          "Aplikasi yang bergantung pada koneksi internet membuat pencatatan tertunda saat bepergian, sehingga transaksi harian terlewat dan analisis arus kas tidak akurat.",
+        solution:
+          "Dibangun offline-first dengan Room Database, kategori bertingkat, serta grafik Vico dan donut chart untuk melihat perbandingan pemasukan vs pengeluaran secara instan.",
+      },
+    ],
     platform: "mobile",
+    platformLabel: "Android (Kotlin)",
     role: "Android Developer",
     year: "2026",
     overview:
-      "NexCash is a personal finance management Android application built with Kotlin, Jetpack Compose, and Material 3 following MVVM + Clean Architecture (UI → Domain → Data). It helps users track daily income and expenses, manage multiple accounts (cash, bank, e-wallet), organize hierarchical categories, monitor recurring budgets, and visualize spending patterns through interactive charts.",
+      "NexCash (Monic) adalah aplikasi manajemen keuangan pribadi offline-first untuk Android yang dibangun dengan Kotlin, Jetpack Compose, dan Material 3 menggunakan arsitektur Clean Architecture + MVVM/MVI (UI → Domain → Data) dengan struktur modul feature-first. Membantu pengguna mencatat transaksi, mengelola multi-akun aset (tunai, tabungan, e-wallet), mengatur kategori bertingkat, memantau anggaran berulang, menjalankan transaksi recurring, serta melihat statistik keuangan lewat grafik Vico dan donut chart.",
     highlights: [
-      "Clean Architecture + MVVM with feature-first modules, Hilt DI, Room (SQLite), and StateFlow",
-      "Interactive dashboard, Vico charts, and donut breakdown for income vs. expense analytics",
-      "Multi-account & asset tracking (bank, e-wallet, cash) with hierarchical categories and sub-categories",
-      "Recurring budgets with lazy period generation and configurable threshold notifications (80% / 100%)",
-      "Customizable theme & color palette, multi-currency formatting, and unit tests (JUnit 4, Mockito, Coroutines Test)",
+      "Clean Architecture + MVVM/MVI (StateFlow + Channel effect) dengan struktur feature-based, Hilt DI, dan Room (13 entity, migrasi manual)",
+      "Dashboard ringkasan bulanan, grafik Vico, dan donut chart interaktif untuk perbandingan alokasi vs realisasi",
+      "Manajemen multi-akun aset (tunai, tabungan, e-wallet) serta kategori & sub-kategori bertingkat dengan ikon dan warna kustom",
+      "Anggaran berulang (lazy period generation) & transaksi recurring dengan WorkManager + Hilt untuk eksekusi background dan pengingat",
+      "Anti double-click (rememberSingleClick), AppSnackbarHost seragam di seluruh layar, deteksi mata uang dari locale, dan unit test (JUnit 4, Mockito, Coroutines Test)",
     ],
     screenshots: [
-      "/projects/monic-app/iMockup - iPhone 15 Pro Max (11).png",
-      "/projects/monic-app/iMockup - iPhone 15 Pro Max (5).png",
-      "/projects/monic-app/iMockup - iPhone 15 Pro Max (6).png",
-      "/projects/monic-app/iMockup - iPhone 15 Pro Max (7).png",
-      "/projects/monic-app/iMockup - iPhone 15 Pro Max (8).png",
-      "/projects/monic-app/iMockup - iPhone 15 Pro Max (9).png",
-      "/projects/monic-app/iMockup - iPhone 15 Pro Max (10) - Copy.png",
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (11).webp",
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (5).webp",
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (6).webp",
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (7).webp",
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (8).webp",
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (9).webp",
+      "/projects/monic-app/iMockup - iPhone 15 Pro Max (10) - Copy.webp",
+    ],
+    thumbnailPhones: [
+      "/projects/monic-app/thumbnail/iMockup - iPhone 15 Pro Max (3).webp",
+      "/projects/monic-app/thumbnail/iMockup - iPhone 15 Pro Max (4).webp",
     ],
     tags: [
       "android",
@@ -414,7 +628,146 @@ export const RECENT_PROJECTS: Project[] = [
       "room",
       "hilt",
     ],
+    star: {
+      goal: "Aplikasi Android untuk mencatat keuangan harian dan memantau anggaran bulanan, bahkan tanpa internet.",
+      technicalProblem:
+        "Saldo multi-akun, kategori bertingkat, dan anggaran berulang harus tetap akurat dan instan tanpa internet, termasuk di perangkat dengan RAM terbatas.",
+    },
+    architecture: {
+      codePattern: "Clean Architecture + MVVM (UI → Domain → Data) dengan struktur modul feature-first & Hilt DI",
+      localStorage: "Room Database (SQLite) + StateFlow sebagai single source of truth untuk data keuangan offline-first",
+      networking: "Belum memakai API. Arsitektur disiapkan untuk Retrofit/Ktor.",
+      optimization: "Lazy period generation untuk anggaran berulang, Compose stable state, dan grafik Vico yang ringan",
+    },
+    biggestChallenge: {
+      problem:
+        "Saat transaksi baru masuk, layar dashboard sempat terasa berat karena statistik pengeluaran, grafik donut, dan progres anggaran dihitung ulang bersamaan.",
+      cause:
+        "Agregasi data masih berjalan berulang di lapisan UI/state tanpa memoize, sehingga satu perubahan transaksi memicu recomposition berlebih pada komponen dashboard.",
+      solution:
+        "Memindahkan agregasi ke query Room reaktif + UseCase di Domain layer dengan StateFlow ter-memoize sehingga UI Compose hanya melakukan recomposition pada komponen yang datanya berubah.",
+    },
+    results: {
+      stability: "Logika bisnis utama diuji dengan unit test (JUnit 4, Mockito, Coroutines Test).",
+      stabilityTag: "Unit Tested",
+      appSize: "Build rilis dikonfigurasi dengan ProGuard/R8 shrinking serta aset vektor SVG/Material 3.",
+      sizeAfterLabel: "R8 + Vector",
+      sizeRatioPercent: 38,
+      learnings:
+        "Menerapkan Clean Architecture feature-first di Jetpack Compose, Vico charts, serta lazy period generation untuk anggaran.",
+    },
   },
+  // =========================================================================
+  // FAKE / PLACEHOLDER IN-DEVELOPMENT PROJECTS (ganti dengan projek asli nanti)
+  // =========================================================================
+  /*
+  {
+    id: 7,
+    title: "FinPulse AI – Pemindai Struk Cerdas",
+    des: "Aplikasi Android pendamping dengan OCR on-device dan ML Kit untuk memindai struk belanja, mengkategorikan pengeluaran otomatis, dan mendeteksi anomali belanja bulanan.",
+    img: "/projects/project-1.webp",
+    iconLists: [
+      "/skills/mobile/kotlin.svg",
+      "/skills/mobile/jetpack-compose-logo.svg",
+      "/skills/mobile/Material_Design.svg",
+      "/skills/mobile/firebase.svg",
+    ],
+    link: null,
+    sourceCode: null,
+    platform: "mobile",
+    status: "in-development",
+    progress: 65,
+    currentFocus: "Melatih parser struk on-device & layer sinkronisasi Room",
+    targetRelease: "Q1 2027",
+    role: "Android Developer",
+    year: "2026 – Sekarang",
+    overview:
+      "Projek placeholder: FinPulse AI mengeksplorasi pemindaian struk langsung di perangkat menggunakan CameraX dan ML Kit Text Recognition agar pengguna dapat mencatat pengeluaran dalam satu ketukan tanpa mengunggah foto keuangan sensitif ke cloud.",
+    highlights: [
+      "Viewfinder CameraX dengan deteksi tepi struk otomatis (dalam pengerjaan)",
+      "Database Room offline-first dengan cadangan lokal terenkripsi",
+      "Layout adaptif Material 3 dengan pewarnaan dinamis",
+      "Rencana: Peringatan anomali pengeluaran berbasis heuristik on-device",
+    ],
+    screenshots: ["/projects/project-1.webp"],
+    tags: ["android", "kotlin", "jetpack-compose", "ml-kit", "wip"],
+    star: {
+      goal: "Memungkinkan pengguna mencatat pengeluaran cukup dengan memindai struk belanja secara instan langsung di perangkat tanpa mengunggah foto sensitif ke cloud.",
+      technicalProblem:
+        "Ekstraksi teks OCR dari struk fisik yang sering buram atau terlipat harus berjalan cepat secara on-device dengan konsumsi memori kamera yang aman.",
+    },
+    architecture: {
+      codePattern: "MVVM + Clean Architecture dengan Jetpack Compose & Material 3",
+      localStorage: "Room Database offline-first dengan rencana cadangan lokal terenkripsi",
+      networking: "On-device ML Kit Text Recognition (tanpa ketergantungan API eksternal untuk OCR)",
+      optimization: "CameraX ImageAnalysis dengan downscaling frame sebelum diproses ML Kit",
+    },
+    biggestChallenge: {
+      problem:
+        "Format tata letak struk belanja di Indonesia sangat bervariasi sehingga parsing total harga dan nama item sering meleset.",
+      solution:
+        "Membangun parser heuristik berbasis pola baris & kata kunci nominal (Total, Tunai, Kembalian) yang terus dilatih dari sampel struk lokal.",
+    },
+    results: {
+      stability: "Tahap pengembangan aktif (65%) — viewfinder CameraX dan pipeline OCR dasar sudah berjalan.",
+      appSize: "Memanfaatkan model ML Kit on-device yang ringan agar tidak membengkakkan ukuran APK.",
+      learnings:
+        "Integrasi CameraX dengan Jetpack Compose serta perancangan parser teks struk on-device.",
+    },
+  },
+  {
+    id: 8,
+    title: "DevTrack – Pendamping Sprint & Kebiasaan",
+    des: "Aplikasi web produktivitas developer yang menggabungkan streak kebiasaan ngoding harian, sesi fokus Pomodoro, dan pencapaian commit GitHub.",
+    img: "/projects/project-2.webp",
+    iconLists: [
+      "/skills/next.png",
+      "/skills/ts.png",
+      "/skills/tailwind.png",
+    ],
+    link: null,
+    sourceCode: null,
+    platform: "web",
+    status: "in-development",
+    progress: 35,
+    currentFocus: "Membangun timeline sprint interaktif & sinkronisasi webhook GitHub",
+    targetRelease: "Q2 2027",
+    role: "Full-stack Developer",
+    year: "2026 – Sekarang",
+    overview:
+      "Projek placeholder: DevTrack adalah ruang kerja produktivitas pribadi bagi solo developer untuk menghubungkan blok fokus harian dengan milestone repositori yang nyata dan retrospektif mingguan.",
+    highlights: [
+      "Arsitektur App Router + Server Actions dengan TypeScript ketat",
+      "Timer Pomodoro yang dapat dikustomisasi (dalam pengerjaan)",
+      "Rencana: Ringkasan mingguan otomatis dari aktivitas commit GitHub",
+    ],
+    screenshots: ["/projects/project-2.webp"],
+    tags: ["nextjs", "typescript", "tailwind", "productivity", "wip"],
+    star: {
+      goal: "Menghubungkan sesi fokus harian (Pomodoro) developer dengan milestone sprint dan aktivitas commit GitHub dalam satu dashboard.",
+      technicalProblem:
+        "Menyinkronkan timer real-time di sisi klien dengan data webhook/API GitHub tanpa membuat UI terasa berat atau kehilangan progres sesi.",
+    },
+    architecture: {
+      codePattern: "Next.js App Router + Server Actions dengan TypeScript ketat",
+      localStorage: "State timer persisten di browser + sinkronisasi database untuk riwayat sprint",
+      networking: "GitHub REST/Webhook API untuk menarik ringkasan commit mingguan",
+      optimization: "Server Components untuk data statistik & minimalisasi bundle JavaScript di klien",
+    },
+    biggestChallenge: {
+      problem:
+        "Timer Pomodoro berbasis setInterval di browser sering melenceng saat tab tidak aktif (background throttling).",
+      solution:
+        "Menghitung sisa waktu berdasarkan selisih timestamp (Date.now()) terhadap waktu target selesai sehingga timer tetap akurat meski tab berpindah.",
+    },
+    results: {
+      stability: "Tahap pengembangan aktif (35%) — fondasi App Router dan komponen timer inti sedang dibangun.",
+      appSize: "Arsitektur Server Components menjaga payload klien tetap minimal.",
+      learnings:
+        "Mengelola akurasi timer di browser serta integrasi webhook aktivitas GitHub.",
+    },
+  },
+  */
 ];
 
 export const getProjectById = (
@@ -433,81 +786,71 @@ export const PROJECTS = [
     title: "Modern Next.js 14 Portfolio",
     description:
       'Embark on a journey through my professional evolution with the "Modern Next.js Portfolio" - a dynamic showcase of my skills, experiences, and passion for web development. Crafted with precision and powered by Next.js, this portfolio is more than just a static display; it\'s an immersive experience that reflects the cutting edge of modern web technologies.',
-    image: "/projects/project-1.png",
+    image: "/projects/project-1.webp",
     link: "https://example.com",
   },
   {
     title: "Interactive Cards Portfolio",
     description:
       'Step into the extraordinary world of my professional journey through the "Interactive Cards Portfolio" - an innovative and visually captivating platform that redefines the traditional portfolio experience. Ditching the conventional static layout, this portfolio leverages interactive cards to showcase my skills, projects, and personality in an engaging and dynamic manner.',
-    image: "/projects/project-2.png",
+    image: "/projects/project-2.webp",
     link: "https://example.com",
   },
   {
     title: "Space Themed Website",
     description:
       'Embark on an interstellar journey with my "Space Themed Website", a mesmerizing space-themed website that invites you to explore the cosmic wonders beyond our world. Immerse yourself in an awe-inspiring digital experience that blends cutting-edge design with the mysteries of the universe.',
-    image: "/projects/project-3.png",
+    image: "/projects/project-3.webp",
     link: "https://example.com",
   },
 ] as const;
 
 export const FOOTER_DATA = [
   {
-    title: "Community",
+    title: "Tautan",
     data: [
-      {
-        name: "YouTube",
-        icon: FaYoutube,
-        link: "https://youtube.com",
-      },
       {
         name: "GitHub",
         icon: RxGithubLogo,
         link: "https://github.com/taufiqurrohman132",
       },
       {
-        name: "Discord",
-        icon: RxDiscordLogo,
-        link: "https://discord.com",
+        name: "LinkedIn",
+        icon: RxLinkedinLogo,
+        link: "https://linkedin.com/in/taufiqurrohman132",
       },
-    ],
-  },
-  {
-    title: "Social Media",
-    data: [
       {
         name: "Instagram",
         icon: RxInstagramLogo,
         link: "https://instagram.com/taufiqurrohman.tr",
       },
+    ],
+  },
+  {
+    title: "Navigasi",
+    data: [
       {
-        name: "Twitter",
-        icon: RxTwitterLogo,
-        link: "https://twitter.com",
+        name: "Tentang Saya",
+        icon: null,
+        link: "/#about",
       },
       {
-        name: "Linkedin",
-        icon: RxLinkedinLogo,
-        link: "https://linkedin.com/in/taufiqurrohman132",
+        name: "Projek",
+        icon: null,
+        link: "/#projects",
+      },
+      {
+        name: "Sertifikat",
+        icon: null,
+        link: "/#certificates",
       },
     ],
   },
   {
-    title: "About",
+    title: "Kontak",
     data: [
       {
-        name: "Become Sponsor",
-        icon: null,
-        link: "https://youtube.com",
-      },
-      {
-        name: "Learning about me",
-        icon: null,
-        link: "https://example.com",
-      },
-      {
-        name: "Contact Me",
+        name: "Hubungi Saya",
         icon: null,
         link: "mailto:taufiqurrohman132132@gmail.com",
       },
@@ -618,19 +961,19 @@ export const CERTIFICATES = [
 
 export const NAV_LINKS = [
   {
-    title: "About me",
+    title: "Tentang Saya",
     link: "/#about-me",
   },
   {
-    title: "Skills",
+    title: "Keahlian",
     link: "/#skills",
   },
   {
-    title: "Projects",
+    title: "Projek",
     link: "/#projects",
   },
   {
-    title: "Certificates",
+    title: "Sertifikat",
     link: "/#certificates",
   },
 ] as const;

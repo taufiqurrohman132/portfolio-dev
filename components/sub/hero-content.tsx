@@ -42,7 +42,7 @@ export const HeroContent = ({ isMobile = false }: HeroContentProps) => {
         >
           <SparklesIcon className="text-[#b49bff] mr-[10px] h-5 w-5" />
           <h1 className="Welcome-text text-[13px]">
-            Native Android & Mobile Developer
+            Developer Android Native &amp; Mobile
           </h1>
         </motion.div>
 
@@ -53,18 +53,18 @@ export const HeroContent = ({ isMobile = false }: HeroContentProps) => {
           style={{ willChange: "transform, opacity" }}
         >
           <span className="text-sm md:text-base font-normal text-gray-300">
-            👋 Hi, I&apos;m Taufiqur Rohman
+            👋 Halo, saya Taufiqur Rohman
           </span>
           <span>
-            Building scalable{" "}
+            Membangun{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
-              Android apps
+              aplikasi Android
             </span>{" "}
-            with modern architecture.
+            skalabel dengan arsitektur modern.
           </span>
         </motion.div>
 
-        {/* Dual CTAs: Show my work + Recruiter Cheat Sheet */}
+        {/* Dual CTAs: Lihat karya saya + Ringkasan Rekruter */}
         <motion.div
           variants={slideInFromLeft(delayCta)}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mt-4 md:mt-8"
@@ -72,7 +72,7 @@ export const HeroContent = ({ isMobile = false }: HeroContentProps) => {
         >
           <Link href="#projects" className="inline-block">
             <MagicButton
-              title="Show my work"
+              title="Lihat karya saya"
               icon={<FaLocationArrow />}
               position="right"
               asChild
@@ -87,7 +87,7 @@ export const HeroContent = ({ isMobile = false }: HeroContentProps) => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <span>⚡ Recruiter Cheat Sheet (15s)</span>
+            <span>⚡ Ringkasan Rekruter (15 dtk)</span>
           </button>
         </motion.div>
       </div>

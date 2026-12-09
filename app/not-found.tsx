@@ -8,17 +8,17 @@ export default function NotFound() {
         404
       </p>
       <h1 className="mt-4 text-4xl font-bold text-white md:text-5xl">
-        Project not found
+        Projek tidak ditemukan
       </h1>
       <p className="mt-4 max-w-md text-sm text-white/50">
-        The project you are looking for doesn&apos;t exist or has been moved.
+        Projek yang Anda cari tidak tersedia atau telah dipindahkan.
       </p>
       <Link
         href="/#projects"
         className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm text-white transition hover:border-purple-500/40 hover:text-cyan-300"
       >
         <FaArrowLeft className="h-3.5 w-3.5" />
-        Back to projects
+        Kembali ke projek
       </Link>
     </main>
   );

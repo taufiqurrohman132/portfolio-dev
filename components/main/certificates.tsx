@@ -14,9 +14,9 @@ export const Certificates = () => {
         {/* Title */}
         <motion.div variants={textVariant()}>
           <h1 className="heading text-white">
-            My Professional{" "}
+            Sertifikat{" "}
             <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
-              Certifications
+              Profesional
             </span>
           </h1>
           <motion.p
@@ -26,8 +26,8 @@ export const Certificates = () => {
             transition={{ delay: 0.3 }}
             className="text-center text-white/30 mt-4 text-sm max-w-lg mx-auto"
           >
-            Industry-recognized credentials validating expertise in modern
-            Android development
+            Kredensial yang diakui industri sebagai bukti keahlian dalam
+            pengembangan Android modern
           </motion.p>
         </motion.div>
 

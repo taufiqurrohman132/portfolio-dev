@@ -1,26 +1,34 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   FaArrowLeft,
   FaArrowRight,
-  FaBalanceScale,
+  FaChartLine,
+  FaClock,
   FaCode,
-  FaCodeBranch,
-  FaExclamationCircle,
+  FaDatabase,
+  FaDownload,
   FaExternalLinkAlt,
-  FaEye,
-  FaHistory,
-  FaStar,
+  FaGooglePlay,
+  FaLayerGroup,
+  FaNetworkWired,
+  FaShieldAlt,
+  FaTachometerAlt,
+  FaWallet,
 } from "react-icons/fa";
 import { RxGithubLogo } from "react-icons/rx";
 
 import { ActionButton } from "@/components/sub/action-button";
 import { ProjectCarousel } from "@/components/sub/project-carousel";
-import { RECENT_PROJECTS, getScreenshots, type Project } from "@/constants";
-import { formatCount, formatRepoSize, timeAgo } from "@/lib/format";
+import { TabletFrame } from "@/components/ui/device-frame";
+import { RECENT_PROJECTS, type Project } from "@/constants";
+import { formatCount, timeAgo } from "@/lib/format";
 import type { RepoData } from "@/lib/github";
 import { textVariant } from "@/src/utils/motion";
 
@@ -31,45 +39,87 @@ type ProjectDetailProps = {
 
 /* ---------------------------------- bits --------------------------------- */
 
-const Stat = ({
-  icon,
-  label,
-  value,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-}) => (
-  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5 transition-colors duration-300 hover:border-purple-500/30 hover:bg-purple-500/[0.06]">
-    <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-white/50">
-      <span>{icon}</span>
-      {label}
-    </div>
-    <p className="mt-1.5 text-xl font-bold text-white">{value}</p>
-  </div>
-);
+const PROBLEM_ICONS = {
+  wallet: FaWallet,
+  chart: FaChartLine,
+  clock: FaClock,
+  shield: FaShieldAlt,
+} as const;
 
-const MetaRow = ({
-  icon,
-  label,
-  value,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-}) => (
-  <div className="flex items-center justify-between gap-3 text-sm">
-    <span className="flex items-center gap-2 text-white/50">
-      <span className="text-white/40">{icon}</span>
-      {label}
-    </span>
-    <span className="font-medium text-white/75">{value}</span>
-  </div>
-);
+const ArchitectureDiagram = ({ isWeb }: { isWeb: boolean }) => {
+  const layers = isWeb
+    ? [
+        { name: "UI / Pages", sub: "Komponen & Interaksi Pengguna" },
+        { name: "State & Hooks", sub: "Manajemen State Reaktif" },
+        { name: "Domain / UseCase", sub: "Aturan & Logika Bisnis" },
+        { name: "Repository", sub: "Abstraksi Sumber Data" },
+      ]
+    : [
+        { name: "UI Layer", sub: "Jetpack Compose / View" },
+        { name: "ViewModel", sub: "StateFlow & UI State" },
+        { name: "Domain / UseCase", sub: "Logika Bisnis Terisolasi" },
+        { name: "Repository", sub: "Single Source of Truth" },
+      ];
+
+  const dataSources = isWeb
+    ? [
+        { name: "Database / Cache", sub: "Persistensi Lokal" },
+        { name: "REST / GraphQL API", sub: "Layanan Jaringan" },
+      ]
+    : [
+        { name: "Room Database", sub: "Local SQLite Offline" },
+        { name: "Retrofit / API", sub: "Coroutines Async" },
+      ];
+
+  return (
+    <div className="rounded-3xl border border-[#7042f8]/35 bg-gradient-to-br from-[#1b1140]/90 via-[#0e0924]/95 to-[#061826]/90 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.6),0_0_50px_rgba(112,66,248,0.18)] backdrop-blur-md sm:p-8">
+      <div className="mb-6 flex items-center justify-between">
+        <span className="text-xs font-medium uppercase tracking-wider text-cyan-300">
+          Alur Data & Layer
+        </span>
+        <span className="rounded-full border border-[#7042f88b] bg-[#7042f829] px-3 py-0.5 text-[11px] font-medium text-purple-200">
+          Clean Architecture
+        </span>
+      </div>
+
+      <div className="flex flex-col items-center">
+        {layers.map((layer) => (
+          <div key={layer.name} className="flex w-full flex-col items-center">
+            <div className="w-full rounded-2xl border border-white/15 bg-white/[0.05] px-4 py-3 text-center transition-colors hover:border-[#7042f88b]">
+              <p className="text-sm font-semibold text-white">{layer.name}</p>
+              <p className="mt-0.5 text-xs text-zinc-400">{layer.sub}</p>
+            </div>
+            <div className="flex flex-col items-center py-1">
+              <div className="h-4 w-px bg-gradient-to-b from-[#7042f8] to-cyan-400" />
+              <span className="text-[10px] leading-none text-cyan-300">▼</span>
+            </div>
+          </div>
+        ))}
+
+        {/* Split connector to Data Sources */}
+        <div className="grid w-full grid-cols-2 gap-3">
+          {dataSources.map((src) => (
+            <div
+              key={src.name}
+              className="rounded-2xl border border-cyan-400/25 bg-cyan-500/[0.06] px-3 py-3 text-center"
+            >
+              <p className="text-xs font-semibold text-cyan-200 sm:text-sm">
+                {src.name}
+              </p>
+              <p className="mt-0.5 text-[11px] text-zinc-400">{src.sub}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 /* -------------------------------- component ------------------------------- */
 
 export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
+  const rootRef = useRef<HTMLElement>(null);
+
   const index = RECENT_PROJECTS.findIndex((p) => p.id === project.id);
   const prev = index > 0 ? RECENT_PROJECTS[index - 1] : null;
   const next =
@@ -78,350 +128,633 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
       : null;
 
   const hasSource = Boolean(project.sourceCode);
-  const coverSrc = getScreenshots(project)[0];
-
-  // Live demo = static link, unless it just points at the repo itself.
   const rawDemoLink = project.link ?? repo?.homepage ?? null;
   const demoLink =
     rawDemoLink && rawDemoLink !== project.sourceCode ? rawDemoLink : null;
 
   const topics =
-    repo && repo.topics.length > 0
-      ? repo.topics
-      : (project.tags ?? []);
+    repo && repo.topics.length > 0 ? repo.topics : (project.tags ?? []);
 
   const hasLive = repo !== null;
+  const isWeb = (project.platform ?? "mobile") === "web";
+  // Optional fields: add them to your Project type / constants when ready.
+  const extra = project as Project & { appIcon?: string; platformLabel?: string };
+  const platformLabel = extra.platformLabel ?? (isWeb ? "Web App" : "Mobile App");
+  const challenge = (project.biggestChallenge ?? {}) as NonNullable<
+    Project["biggestChallenge"]
+  > & { result?: string; cause?: string };
+
+  const archItems = project.architecture
+    ? [
+        {
+          icon: <FaLayerGroup className="h-5 w-5" />,
+          title: "Arsitektur Kode",
+          description: project.architecture.codePattern,
+        },
+        {
+          icon: <FaDatabase className="h-5 w-5" />,
+          title: "Local Storage & Offline",
+          description: project.architecture.localStorage,
+        },
+        {
+          icon: <FaNetworkWired className="h-5 w-5" />,
+          title: "Networking & API",
+          description: project.architecture.networking,
+        },
+        {
+          icon: <FaTachometerAlt className="h-5 w-5" />,
+          title: "Optimasi & Memori",
+          description: project.architecture.optimization,
+        },
+      ]
+    : [];
+
+  const repoStats = [
+    ...(hasLive && repo.stars > 0 ? [`${formatCount(repo.stars)} stars`] : []),
+    ...(hasLive && repo.forks > 0 ? [`${formatCount(repo.forks)} forks`] : []),
+    ...(hasLive && repo.language ? [repo.language] : []),
+    ...(hasLive && repo.license ? [repo.license] : []),
+    ...(hasLive ? [`Diperbarui ${timeAgo(repo.lastPush)}`] : []),
+  ];
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.utils.toArray<HTMLElement>(".js-case-section").forEach((section) => {
+          gsap.from(section, {
+            y: 32,
+            opacity: 0,
+            duration: 0.7,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 86%",
+              once: true,
+            },
+          });
+        });
+
+        gsap.utils.toArray<HTMLElement>(".js-stagger-grid").forEach((grid) => {
+          const items = grid.querySelectorAll(".js-stagger-item");
+          if (items.length === 0) return;
+          gsap.from(items, {
+            y: 22,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: grid,
+              start: "top 86%",
+              once: true,
+            },
+          });
+        });
+      }, rootRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, [project.id]);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 pb-24 pt-28 md:px-10">
-      {/* Back */}
-      <motion.div
-        initial={{ opacity: 0, x: -10 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.4 }}
-      >
-        <Link
-          href="/#projects"
-          className="group inline-flex items-center gap-2 text-sm text-white/50 transition hover:text-cyan-400"
-        >
-          <FaArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
-          Back to projects
-        </Link>
-      </motion.div>
-
-      {/* Cover header — LinkedIn-style banner with a small height */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.05 }}
-        className="relative mt-6 h-[140px] w-full overflow-hidden rounded-2xl border border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.4)] md:h-[180px]"
-      >
-        <Image
-          src={coverSrc}
-          alt={`${project.title} cover`}
-          fill
-          sizes="(max-width: 1152px) 100vw, 1152px"
-          className="object-cover object-top"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#030014] via-[#030014]/25 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-purple-600/25 via-transparent to-cyan-600/20 mix-blend-screen" />
-        <div className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-purple-500 via-cyan-500 to-purple-500" />
-      </motion.div>
-
-      {/* Header */}
-      <motion.div
-        variants={textVariant(0.1)}
-        initial="hidden"
-        animate="show"
-        className="mt-8 text-center"
-      >
-        {(project.role || project.year) && (
-          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#7042f88b] bg-[#7042f812] px-4 py-1.5 text-xs font-medium text-[#b49bff]">
-            {project.role}
-            {project.role && project.year && " · "}
-            {project.year}
-          </span>
-        )}
-
-        {/* Ukuran responsif: text-3xl di layar kecil, mengikuti .heading mulai sm */}
-        <h1 className="text-center text-3xl font-bold text-white sm:text-4xl md:text-5xl">
-          {project.title}
-        </h1>
-
-        <p className="mx-auto mt-5 max-w-2xl text-sm text-white/60 lg:text-lg">
-          {project.des}
-        </p>
-
-        {/* Tech icon chips — same treatment as the project cards */}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          {project.iconLists.map((icon) => (
-            <div
-              key={icon}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.2] bg-black lg:h-12 lg:w-12"
-            >
-              <Image src={icon} alt={icon} width={48} height={48} className="p-2" />
-            </div>
-          ))}
-        </div>
-      </motion.div>
-
-      {/* Screenshot carousel — phone-frame coverflow for mobile projects, laptop frame for web projects */}
-      <ProjectCarousel project={project} />
-
-      {/* Content */}
-      <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
-        {/* Left: overview + highlights */}
+    <main ref={rootRef} className="relative w-full overflow-x-clip pb-24 pt-28">
+      {/* ------------------------------------------------------------------ */}
+      {/* TOP: Back + Header + Carousel + Action Buttons (KEPT INTACT)        */}
+      {/* ------------------------------------------------------------------ */}
+      <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
+        {/* Back */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.35, ease: "easeOut" }}
-          className="flex flex-col gap-8 lg:col-span-2"
+          initial={{ opacity: 0, x: -10 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.4 }}
         >
-          {project.overview && (
-            <section className="relative overflow-hidden rounded-[26px] border border-white/[0.08] bg-gradient-to-br from-[#1a1635] via-[#13102b] to-[#0c0a1f] p-6 md:p-8">
-              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-purple-500/90 to-transparent" />
-              <h2 className="text-lg font-bold text-white">
-                Overview
-                <span className="mt-2 block h-px w-16 bg-gradient-to-r from-purple-500 to-cyan-500" />
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-white/60 md:text-base">
-                {project.overview}
-              </p>
-            </section>
-          )}
-
-          {project.highlights && project.highlights.length > 0 && (
-            <section className="relative overflow-hidden rounded-[26px] border border-white/[0.08] bg-gradient-to-br from-[#1a1635] via-[#13102b] to-[#0c0a1f] p-6 md:p-8">
-              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-500/90 to-transparent" />
-              <h2 className="text-lg font-bold text-white">
-                Highlights
-                <span className="mt-2 block h-px w-16 bg-gradient-to-r from-purple-500 to-cyan-500" />
-              </h2>
-              <ul className="mt-4 space-y-3">
-                {project.highlights.map((highlight) => (
-                  <li
-                    key={highlight}
-                    className="flex gap-3 text-sm leading-relaxed text-white/60"
-                  >
-                    <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-gradient-to-r from-purple-500 to-cyan-500" />
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          <Link
+            href="/#projects"
+            className="group inline-flex items-center gap-2 text-sm text-white/50 transition hover:text-white"
+          >
+            <FaArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
+            Kembali ke projek
+          </Link>
         </motion.div>
 
-        {/* Right: actions + hybrid repo panel */}
-        <motion.aside
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.45, ease: "easeOut" }}
-          className="flex flex-col gap-6"
+        {/* Header */}
+        <motion.div
+          variants={textVariant(0.1)}
+          initial="hidden"
+          animate="show"
+          className="mt-8 text-center"
         >
-          {/* Actions — tombol di-center horizontal (w-full di mobile, w-60 di desktop) */}
-          <div className="flex flex-col items-center gap-3 rounded-[26px] border border-white/[0.08] bg-gradient-to-br from-[#1a1635] via-[#13102b] to-[#0c0a1f] p-6">
-            <ActionButton
-              title="Source Code"
-              href={project.sourceCode}
-              icon={<FaCode className="h-4 w-4" />}
-              disabledReason="Repository not available for this project"
-            />
-            {/* Selalu dirender — tanpa URL (demo menyusul / repo private) jadi disabled */}
-            <ActionButton
-              title="Live Demo"
-              href={demoLink}
-              icon={<FaExternalLinkAlt className="h-3.5 w-3.5" />}
-              disabledReason="Live demo is not available yet"
-            />
-            {!hasSource && (
-              <p className="text-center text-[11px] text-amber-300/60">
-                Source repository is private for this project.
-              </p>
+          {project.status === "in-development" && (
+            <div className="mb-5 flex justify-center">
+              <span className="inline-flex items-center rounded-full border border-[#7042f88b] bg-[#7042f81a] px-4 py-1.5 text-xs font-medium text-cyan-300">
+                Dalam Pengembangan
+                {typeof project.progress === "number" &&
+                  ` · ${project.progress}%`}
+              </span>
+            </div>
+          )}
+
+          {extra.appIcon && (
+            <div className="mb-5 flex justify-center">
+              <Image
+                src={extra.appIcon}
+                alt={`Ikon ${project.title}`}
+                width={72}
+                height={72}
+                className="rounded-2xl"
+              />
+            </div>
+          )}
+
+          <h1 className="text-center text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+            {project.title}
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm text-white/60 lg:text-lg">
+            {project.des}
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            {project.iconLists.map((icon) => (
+              <div
+                key={icon}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.2] bg-black lg:h-12 lg:w-12"
+              >
+                <Image
+                  src={icon}
+                  alt={icon}
+                  width={48}
+                  height={48}
+                  className="p-2"
+                />
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Screenshot carousel */}
+        <ProjectCarousel project={project} />
+
+        {/* Hero Action Bar + Metadata strip */}
+        <section
+          aria-label="Akses langsung dan metadata"
+          className="mt-8 flex flex-col items-center gap-5"
+        >
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {project.storeUrl && (
+              <ActionButton
+                title="Play Store / App Store"
+                href={project.storeUrl}
+                icon={<FaGooglePlay className="h-3.5 w-3.5" />}
+              />
+            )}
+            {hasSource && (
+              <ActionButton
+                title="GitHub Repo"
+                href={project.sourceCode}
+                icon={<FaCode className="h-4 w-4" />}
+              />
+            )}
+            {project.apkUrl && (
+              <ActionButton
+                title="Download APK / TestFlight"
+                href={project.apkUrl}
+                icon={<FaDownload className="h-3.5 w-3.5" />}
+              />
+            )}
+            {demoLink && (
+              <ActionButton
+                title="Demo Langsung"
+                href={demoLink}
+                icon={<FaExternalLinkAlt className="h-3.5 w-3.5" />}
+              />
             )}
           </div>
 
-          {/* Repository panel — hybrid: live GitHub data with static fallback */}
-          <div className="relative overflow-hidden rounded-[26px] border border-white/[0.08] bg-gradient-to-br from-[#1a1635] via-[#13102b] to-[#0c0a1f] p-6">
-            <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-purple-500/90 to-transparent" />
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/50">
+            {project.role && (
+              <span>
+                Peran: <strong className="text-white/80">{project.role}</strong>
+              </span>
+            )}
+            {project.year && (
+              <span>
+                Tahun: <strong className="text-white/80">{project.year}</strong>
+              </span>
+            )}
+            <span>
+              Platform:{" "}
+              <strong className="text-white/80">
+                {platformLabel}
+              </strong>
+            </span>
+            {!hasSource && (
+              <span className="text-amber-300/70">· Repositori Privat</span>
+            )}
+          </div>
+        </section>
 
-            {/* Header + sync status */}
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 text-white">
-                <RxGithubLogo className="h-5 w-5 text-white" />
-                <span className="text-lg font-bold tracking-wide">Repository</span>
-              </div>
-
-              {!hasSource ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-semibold tracking-wide text-white/50">
-                  <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
-                  Not linked
-                </span>
-              ) : hasLive ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-green-400/20 bg-green-400/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-green-300">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" />
-                  Live sync
-                </span>
+        {/* Demo video */}
+        {project.demoVideo && (
+          <section
+            aria-label={`Demo ${project.title}`}
+            className="mt-14"
+          >
+            <TabletFrame>
+              {project.demoVideo.endsWith(".gif") ? (
+                <Image
+                  src={project.demoVideo}
+                  alt={`Demo ${project.title}`}
+                  width={4066}
+                  height={2160}
+                  unoptimized
+                  className="block h-auto w-full object-cover"
+                />
               ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/20 bg-amber-400/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-amber-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                  Static data
-                </span>
+                <video
+                  src={project.demoVideo}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  width={4066}
+                  height={2160}
+                  {...({ loading: "lazy" } as Record<string, string>)}
+                  className="block h-auto w-full"
+                />
               )}
+            </TabletFrame>
+          </section>
+        )}
+
+        {/* Problem solving bisnis & aplikasi (2 kartu) */}
+        {project.problemSolving && project.problemSolving.length > 0 && (
+          <section
+            aria-label="Problem solving bisnis dan aplikasi"
+            className="js-case-section mt-24 border-t border-white/10 pt-16"
+          >
+            <div className="mx-auto mb-12 max-w-3xl text-center">
+              <p className="text-sm font-medium text-cyan-300">
+                Problem Solving
+              </p>
+              <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+                Masalah nyata yang diselesaikan aplikasi.
+              </h2>
             </div>
 
-            {!hasSource ? (
-              <>
-                <p className="mt-4 text-sm leading-relaxed text-white/50">
-                  This project&apos;s repository is private, so live GitHub stats
-                  aren&apos;t shown here.
-                </p>
+            <div className="js-stagger-grid grid gap-6 md:grid-cols-2">
+              {project.problemSolving.slice(0, 2).map((item) => {
+                const Icon = PROBLEM_ICONS[item.icon ?? "wallet"];
+                return (
+                  <article
+                    key={item.title}
+                    className="js-stagger-item flex flex-col rounded-3xl border border-white/15 bg-gradient-to-b from-[#130d2e]/85 via-[#0c081d]/90 to-[#080514]/95 p-7 shadow-[0_20px_60px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors hover:border-[#7042f8]/50 sm:p-8"
+                  >
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-rose-400/25 bg-rose-500/15 text-rose-300">
+                      <Icon className="h-5 w-5" />
+                    </div>
 
-                {/* Static tech tags so the panel stays useful */}
-                {topics.length > 0 && (
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {topics.slice(0, 8).map((topic) => (
-                      <span
-                        key={topic}
-                        className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-sm font-medium text-cyan-200/75 transition-colors duration-300 hover:border-purple-400/40 hover:bg-purple-400/10 hover:text-purple-200"
-                      >
-                        {topic}
-                      </span>
-                    ))}
+                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-rose-300">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-[15px] leading-relaxed text-zinc-300">
+                      {item.problem}
+                    </p>
+
+                    <div className="my-6 border-t border-white/15" />
+
+                    <p className="text-sm font-semibold text-cyan-300">
+                      Solusi di Aplikasi
+                    </p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-zinc-100">
+                      {item.solution}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Pendekatan Teknis & Arsitektur */}
+        {archItems.length > 0 && (
+          <section
+            aria-label="Pendekatan Teknis & Arsitektur"
+            className="js-case-section mt-24 border-t border-white/10 pt-16"
+          >
+            <div className="mx-auto mb-12 max-w-3xl text-center">
+              <p className="text-sm font-medium text-cyan-300">
+                Pendekatan Teknis &amp; Arsitektur
+              </p>
+              <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+                Dirancang modular, responsif, dan ringan di memori.
+              </h2>
+            </div>
+
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-14">
+              {/* Sisi Kiri: Diagram Arsitektur */}
+              <ArchitectureDiagram isWeb={isWeb} />
+
+              {/* Sisi Kanan: Stepper Bernomor dengan Garis Vertikal */}
+              <ol className="js-stagger-grid flex flex-col">
+                {archItems.map((item, idx) => {
+                  const isLast = idx === archItems.length - 1;
+                  return (
+                    <li
+                      key={item.title}
+                      className="js-stagger-item flex gap-5"
+                    >
+                      <div className="flex flex-col items-center">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#7042f88b] bg-[#7042f81a] text-sm font-semibold text-cyan-300 shadow-[0_0_20px_rgba(112,66,248,0.25)]">
+                          {idx + 1}
+                        </span>
+                        {!isLast && (
+                          <span
+                            aria-hidden="true"
+                            className="my-2 w-0.5 flex-1 rounded-full bg-gradient-to-b from-[#7042f8] via-cyan-400/60 to-[#7042f8]/20"
+                          />
+                        )}
+                      </div>
+
+                      <div className={isLast ? "pb-0 pt-1" : "pb-8 pt-1"}>
+                        <h3 className="flex items-center gap-2.5 text-base font-semibold text-white sm:text-lg">
+                          <span className="text-cyan-300">{item.icon}</span>
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-[15px] leading-relaxed text-zinc-400">
+                          {item.description}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </section>
+        )}
+
+        {/* Tantangan Terbesar & Solusi (3-Stage Horizontal Flow Card) */}
+        {project.biggestChallenge && (
+          <section
+            aria-label="Tantangan Terbesar dan Solusi"
+            className="js-case-section mt-24 border-t border-white/10 pt-16"
+          >
+            <div className="mx-auto mb-12 max-w-3xl text-center">
+              <p className="text-sm font-medium text-cyan-300">
+                Tantangan Terbesar &amp; Solusi
+              </p>
+              <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+                Menelusuri akar masalah hingga solusi teknis.
+              </h2>
+            </div>
+
+            <div className="rounded-3xl border border-white/15 bg-gradient-to-b from-[#130d2e]/85 via-[#0c081d]/90 to-[#080514]/95 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-8">
+              <div
+                className={`js-stagger-grid grid gap-6 ${
+                  challenge.cause ? "lg:grid-cols-3" : "lg:grid-cols-2"
+                }`}
+              >
+                {/* 01. Kendala */}
+                <div className="js-stagger-item flex flex-col rounded-2xl border border-white/15 bg-white/[0.04] p-6">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center rounded-full border border-rose-400/25 bg-rose-500/15 px-3 py-1 text-xs font-semibold text-rose-300">
+                      01 · Kendala
+                    </span>
+                    <FaArrowRight
+                      aria-hidden="true"
+                      className="hidden h-3.5 w-3.5 text-white/30 lg:block"
+                    />
                   </div>
-                )}
-              </>
-            ) : (
-              <>
-                {/* Stats */}
-                <div className="mt-5 grid grid-cols-2 gap-3">
-                  <Stat
-                    icon={<FaStar className="repository-gradient-icon h-4 w-4" />}
-                    label="Stars"
-                    value={hasLive ? formatCount(repo.stars) : "—"}
-                  />
-                  <Stat
-                    icon={<FaCodeBranch className="repository-gradient-icon h-4 w-4" />}
-                    label="Forks"
-                    value={hasLive ? formatCount(repo.forks) : "—"}
-                  />
-                  <Stat
-                    icon={<FaEye className="repository-gradient-icon h-4 w-4" />}
-                    label="Watchers"
-                    value={hasLive ? formatCount(repo.watchers) : "—"}
-                  />
-                  <Stat
-                    icon={<FaExclamationCircle className="repository-gradient-icon h-4 w-4" />}
-                    label="Issues"
-                    value={hasLive ? formatCount(repo.openIssues) : "—"}
-                  />
+                  <p className="mt-4 text-[15px] leading-relaxed text-zinc-200">
+                    {project.biggestChallenge.problem}
+                  </p>
                 </div>
 
-                {/* Meta */}
-                <div className="mt-5 space-y-2.5">
-                  <MetaRow
-                    icon={<FaCode className="repository-gradient-icon h-4 w-4" />}
-                    label="Language"
-                    value={hasLive ? (repo.language ?? "—") : "—"}
-                  />
-                  <MetaRow
-                    icon={<FaBalanceScale className="repository-gradient-icon h-4 w-4" />}
-                    label="License"
-                    value={hasLive ? (repo.license ?? "—") : "—"}
-                  />
-                  <MetaRow
-                    icon={<FaHistory className="repository-gradient-icon h-4 w-4" />}
-                    label="Last push"
-                    value={hasLive ? timeAgo(repo.lastPush) : "—"}
-                  />
-                  <MetaRow
-                    icon={<FaCodeBranch className="repository-gradient-icon h-4 w-4" />}
-                    label="Default branch"
-                    value={hasLive ? (repo.defaultBranch ?? "—") : "—"}
-                  />
-                  <MetaRow
-                    icon={<FaStar className="repository-gradient-icon h-4 w-4" />}
-                    label="Repo size"
-                    value={hasLive ? formatRepoSize(repo.sizeKb) : "—"}
-                  />
-                </div>
-
-                {/* Topics / fallback tags */}
-                {topics.length > 0 && (
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {topics.slice(0, 8).map((topic) => (
-                      <span
-                        key={topic}
-                        className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-sm font-medium text-cyan-200/75 transition-colors duration-300 hover:border-purple-400/40 hover:bg-purple-400/10 hover:text-purple-200"
-                      >
-                        {topic}
+                {/* 02. Penyebab (opsional) */}
+                {challenge.cause && (
+                  <div className="js-stagger-item flex flex-col rounded-2xl border border-white/15 bg-white/[0.04] p-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center rounded-full border border-amber-400/25 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300">
+                        02 · Penyebab
                       </span>
-                    ))}
+                      <FaArrowRight
+                        aria-hidden="true"
+                        className="hidden h-3.5 w-3.5 text-white/30 lg:block"
+                      />
+                    </div>
+                    <p className="mt-4 text-[15px] leading-relaxed text-zinc-200">
+                      {challenge.cause}
+                    </p>
                   </div>
                 )}
 
-                {hasLive ? (
-                  <p className="mt-4 text-sm text-white/40">
-                    Stats synced from GitHub · refreshes hourly
+                {/* 03. Solusi */}
+                <div className="js-stagger-item flex flex-col rounded-2xl border border-[#7042f88b] bg-gradient-to-b from-[#7042f8]/20 to-cyan-500/[0.08] p-6 shadow-[0_0_30px_rgba(112,66,248,0.18)]">
+                  <span className="inline-flex w-fit items-center rounded-full border border-cyan-400/30 bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-300">
+                    {challenge.cause ? "03 · Solusi" : "02 · Solusi"}
+                  </span>
+                  <p className="mt-4 text-[15px] font-medium leading-relaxed text-white">
+                    {project.biggestChallenge.solution}
                   </p>
-                ) : (
-                  <p className="mt-4 text-sm text-white/40">
-                    Live sync unavailable — GitHub data will reload automatically.
-                  </p>
-                )}
+                </div>
+              </div>
 
-                {/* Repo link */}
-                <Link
-                  href={project.sourceCode as string}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] py-3 text-sm font-bold text-white/70 transition hover:border-purple-500/40 hover:bg-purple-500/10 hover:text-white"
-                >
-                  <RxGithubLogo className="h-4 w-4 text-white" />
-                  {hasLive && repo.fullName ? repo.fullName : "Open repository"}
-                  <FaExternalLinkAlt className="repository-gradient-icon h-4 w-4" />
-                </Link>
-              </>
-            )}
-          </div>
-        </motion.aside>
+              {challenge.result && (
+                <div className="mt-6 border-t border-white/15 pt-5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                    Hasil
+                  </p>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-zinc-200">
+                    {challenge.result}
+                  </p>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
       </div>
 
-      {/* Prev / next — dua kolom equal di mobile, card penuh jika hanya satu arah. */}
-      <nav className="mt-16 grid grid-cols-2 gap-3 border-t border-white/[0.06] pt-8 sm:flex sm:items-stretch sm:justify-between sm:gap-4">
-        {prev && (
-          <Link
-            href={`/projects/${prev.id}`}
-            aria-label={`Previous project: ${prev.title}`}
-            className={`group flex min-w-0 flex-col items-start gap-1.5 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-3 py-3.5 transition hover:border-purple-500/40 hover:bg-purple-500/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60 active:scale-[0.98] sm:max-w-[45%] sm:px-5 sm:py-4 ${!next ? "col-span-2" : ""}`}
+      {/* ------------------------------------------------------------------ */}
+      {/* Editorial rows: Hasil & Pembelajaran + Closing                     */}
+      {/* ------------------------------------------------------------------ */}
+      <div className="mx-auto mt-24 w-full max-w-6xl px-6 md:px-10">
+        {project.results && (
+          <section
+            aria-label="Hasil dan pembelajaran"
+            className="js-case-section border-t border-white/10 py-16 md:py-24"
           >
-            <span className="flex items-center gap-2 whitespace-nowrap text-[9px] font-bold uppercase tracking-widest text-white/35 sm:text-[10px]">
-              <FaArrowLeft className="h-3 w-3 transition-transform duration-300 group-hover:-translate-x-1" />
-              Previous
-            </span>
-            <span className="line-clamp-2 min-w-0 text-xs font-bold leading-snug text-white/80 group-hover:text-cyan-300 sm:truncate sm:text-sm">
-              {prev.title}
-            </span>
-          </Link>
+            <div className="mx-auto mb-14 max-w-3xl text-center">
+              <p className="text-sm font-medium text-cyan-300">
+                Hasil &amp; Pembelajaran
+              </p>
+              <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+                Dampak performa, efisiensi, dan hal baru yang dipelajari.
+              </h2>
+            </div>
+
+            <div className="space-y-14">
+              {/* Baris Atas: Display Numbers + Visual Proportion Bar (tanpa kartu) */}
+              <div className="js-stagger-grid grid gap-12 border-t border-white/10 pt-10 md:grid-cols-2 md:gap-14">
+                {/* 01 / Stabilitas */}
+                <div className="js-stagger-item">
+                  <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+                    01 / Stabilitas
+                  </p>
+                  <p className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                    {project.results.stabilityTag ?? "Teruji & Stabil"}
+                  </p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">
+                    {project.results.stability}
+                  </p>
+                </div>
+
+                {/* 02 / Ukuran & Efisiensi */}
+                <div className="js-stagger-item">
+                  <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+                    02 / Ukuran &amp; Efisiensi
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-baseline gap-3">
+                    <span className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                      {project.results.sizeAfterLabel ?? "Ringkas"}
+                    </span>
+                    {project.results.sizeBeforeLabel && (
+                      <span className="font-mono text-sm text-zinc-500 line-through">
+                        {project.results.sizeBeforeLabel}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Visual Proportion Bar */}
+                  <div className="mt-4">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#7042f8] to-cyan-400"
+                        style={{
+                          width: `${project.results.sizeRatioPercent ?? 45}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">
+                    {project.results.appSize}
+                  </p>
+                </div>
+              </div>
+
+              {/* Baris Tengah: Editorial Pull-Quote untuk Pembelajaran Baru */}
+              <blockquote className="border-l-2 border-cyan-400/70 py-1 pl-6 sm:pl-8">
+                <p className="font-mono text-xs uppercase tracking-widest text-cyan-300/80">
+                  03 / Pembelajaran Baru
+                </p>
+                <p className="mt-3 max-w-3xl text-xl font-medium leading-[1.45] tracking-tight text-white/95 sm:text-2xl">
+                  &ldquo;{project.results.learnings}&rdquo;
+                </p>
+              </blockquote>
+
+              {/* Strip info GitHub Repo (non-clickable) */}
+              {hasSource && (
+                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-white/10 py-5">
+                  <span className="flex items-center gap-3 text-sm font-medium text-white">
+                    <RxGithubLogo className="h-5 w-5 text-zinc-400" />
+                    {hasLive && repo.fullName ? repo.fullName : "Repositori GitHub"}
+                  </span>
+                  <span className="font-mono text-xs text-zinc-400">
+                    {repoStats.join("  ·  ")}
+                  </span>
+                </div>
+              )}
+            </div>
+          </section>
         )}
 
-        {next && (
-          <Link
-            href={`/projects/${next.id}`}
-            aria-label={`Next project: ${next.title}`}
-            className={`group flex min-w-0 flex-col items-end gap-1.5 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-3 py-3.5 text-right transition hover:border-cyan-500/40 hover:bg-cyan-500/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/60 active:scale-[0.98] sm:ml-auto sm:max-w-[45%] sm:px-5 sm:py-4 ${!prev ? "col-span-2" : ""}`}
+        {/* Closing */}
+        <section className="js-case-section border-t border-white/10 py-20 text-center md:py-32">
+          <h2 className="mx-auto max-w-4xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            Mau melihat kodenya atau mencoba langsung?
+          </h2>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            {project.storeUrl && (
+              <ActionButton
+                title="Play Store / App Store"
+                href={project.storeUrl}
+                icon={<FaGooglePlay className="h-3.5 w-3.5" />}
+              />
+            )}
+            {hasSource && (
+              <ActionButton
+                title="Buka GitHub Repo"
+                href={project.sourceCode}
+                icon={<RxGithubLogo className="h-4 w-4" />}
+              />
+            )}
+            {project.apkUrl && (
+              <ActionButton
+                title="Download APK / TestFlight"
+                href={project.apkUrl}
+                icon={<FaDownload className="h-3.5 w-3.5" />}
+              />
+            )}
+            {demoLink && (
+              <ActionButton
+                title="Demo Langsung"
+                href={demoLink}
+                icon={<FaExternalLinkAlt className="h-3.5 w-3.5" />}
+              />
+            )}
+          </div>
+          {topics.length > 0 && (
+            <p className="mx-auto mt-8 max-w-2xl text-sm leading-relaxed text-zinc-500">
+              {topics.slice(0, 8).map((t) => `#${t}`).join("   ")}
+            </p>
+          )}
+        </section>
+
+        {/* Prev / next */}
+        {(prev || next) && (
+          <nav
+            aria-label="Projek lainnya"
+            className="grid border-t border-white/10 sm:grid-cols-2 sm:divide-x sm:divide-white/10"
           >
-            <span className="flex items-center gap-2 whitespace-nowrap text-[9px] font-bold uppercase tracking-widest text-white/35 sm:text-[10px]">
-              Next
-              <FaArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-            <span className="line-clamp-2 min-w-0 text-xs font-bold leading-snug text-white/80 group-hover:text-cyan-300 sm:truncate sm:text-sm">
-              {next.title}
-            </span>
-          </Link>
+            {prev ? (
+              <Link
+                href={`/projects/${prev.id}`}
+                className="group py-10 sm:pr-8"
+              >
+                <span className="flex items-center gap-2 text-sm text-zinc-500">
+                  <FaArrowLeft className="h-3 w-3 transition-transform duration-300 group-hover:-translate-x-1" />
+                  Sebelumnya
+                </span>
+                <span className="mt-2 block text-2xl font-semibold tracking-tight text-zinc-300 transition-colors group-hover:text-white sm:text-3xl">
+                  {prev.title}
+                </span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {next && (
+              <Link
+                href={`/projects/${next.id}`}
+                className="group border-t border-white/10 py-10 sm:border-t-0 sm:pl-8 sm:text-right"
+              >
+                <span className="flex items-center gap-2 text-sm text-zinc-500 sm:justify-end">
+                  Berikutnya
+                  <FaArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+                <span className="mt-2 block text-2xl font-semibold tracking-tight text-zinc-300 transition-colors group-hover:text-white sm:text-3xl">
+                  {next.title}
+                </span>
+              </Link>
+            )}
+          </nav>
         )}
-      </nav>
+      </div>
     </main>
   );
 };

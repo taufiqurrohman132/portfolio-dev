@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
-import { LaptopFrame, PhoneFrame } from "@/components/ui/device-frame";
+import { LaptopFrame } from "@/components/ui/device-frame";
 import { getScreenshots, type Project } from "@/constants";
 import { cn } from "@/lib/utils";
 
@@ -52,10 +52,10 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
       aria-label="Project screenshots"
       className="mt-10 flex flex-col items-stretch"
     >
-      {/* -------- Mobile project: coverflow of phone frames (3 visible) -------- */}
+      {/* -------- Mobile project: coverflow of 5 phones (no extra frame) -------- */}
       {!isWeb && (
       <motion.div
-        className="relative -mx-6 h-[420px] overflow-hidden"
+        className="relative -mx-6 h-[460px] overflow-hidden sm:h-[540px] md:-mx-10 md:h-[600px]"
         drag={showControls ? "x" : false}
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.12}
@@ -67,24 +67,39 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
       >
         {screenshots.map((src, i) => {
           const d = wrappedDistance(i, current, count);
-          const visible = Math.abs(d) <= 1;
+          const absD = Math.abs(d);
+          const visible = absD <= 2;
           const isCurrent = d === 0;
+
+          const xOffset =
+            d === 0
+              ? "0%"
+              : d === -1
+                ? "-72%"
+                : d === 1
+                  ? "72%"
+                  : d < 0
+                    ? "-132%"
+                    : "132%";
+          const scale = isCurrent ? 1 : absD === 1 ? 0.8 : 0.62;
+          const opacity = !visible ? 0 : isCurrent ? 1 : absD === 1 ? 0.72 : 0.4;
+          const zIndex = isCurrent ? 30 : absD === 1 ? 20 : absD === 2 ? 10 : 0;
 
           return (
             <div
               key={`${src}-${i}`}
+              style={{ zIndex }}
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
             >
               <motion.div
                 initial={false}
                 animate={{
-                  x: isCurrent ? "0%" : d < 0 ? "-66%" : "66%",
-                  scale: isCurrent ? 1 : 0.74,
-                  opacity: visible ? (isCurrent ? 1 : 0.5) : 0,
+                  x: xOffset,
+                  scale,
+                  opacity,
                 }}
                 transition={{ type: "spring", stiffness: 240, damping: 30 }}
                 style={{
-                  zIndex: isCurrent ? 20 : 10,
                   pointerEvents: visible && !isCurrent ? "auto" : "none",
                 }}
                 className={cn(!isCurrent && "cursor-pointer")}
@@ -93,16 +108,16 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
                 }}
                 aria-hidden={!visible}
               >
-                <PhoneFrame>
+                <div className="relative h-[400px] w-[200px] sm:h-[490px] sm:w-[245px] md:h-[550px] md:w-[275px]">
                   <Image
                     src={src}
                     alt={altFor(i)}
                     fill
-                    sizes="200px"
-                    className="object-cover object-top"
+                    sizes="(max-width: 640px) 200px, (max-width: 768px) 245px, 275px"
+                    className="object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.65)]"
                     priority={isCurrent}
                   />
-                </PhoneFrame>
+                </div>
               </motion.div>
             </div>
           );
@@ -131,6 +146,7 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
             return (
               <div
                 key={`${src}-${i}`}
+                style={{ zIndex: isCurrent ? 20 : 10 }}
                 className="absolute left-1/2 top-1/2 w-[86%] max-w-3xl -translate-x-1/2 -translate-y-1/2"
               >
                 {/* Slide: tengah besar, samping menyusut & menggeser keluar */}
@@ -143,7 +159,6 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
                   }}
                   transition={{ type: "spring", stiffness: 240, damping: 30 }}
                   style={{
-                    zIndex: isCurrent ? 20 : 10,
                     pointerEvents: visible && !isCurrent ? "auto" : "none",
                   }}
                   className={cn(!isCurrent && "cursor-pointer")}

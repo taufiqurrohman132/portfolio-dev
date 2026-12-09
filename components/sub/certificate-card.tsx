@@ -94,7 +94,7 @@ export const CertificateCard = ({ cert, index }: CertificateCardProps) => {
                 </div>
                 <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-purple-500/20 to-cyan-500/20 border border-purple-400/20 shadow-lg">
                   <div className="w-1.5 h-1.5 rounded-full bg-green-400" />
-                  <span className="text-[9px] font-bold text-purple-200 uppercase tracking-widest">Verified</span>
+                  <span className="text-[9px] font-bold text-purple-200 uppercase tracking-widest">Terverifikasi</span>
                 </div>
               </div>
             </div>
@@ -135,7 +135,7 @@ export const CertificateCard = ({ cert, index }: CertificateCardProps) => {
 
             <div className="mt-4 flex items-center justify-between">
               <div className="flex items-center gap-2 text-purple-400/0 group-hover:text-purple-400/80 transition-all duration-500">
-                <span className="text-xs font-bold tracking-wide uppercase">Verify</span>
+                <span className="text-xs font-bold tracking-wide uppercase">Verifikasi</span>
                 <FaExternalLinkAlt className="w-3 h-3 group-hover:translate-x-1 transition-transform duration-300" />
               </div>
               <div className="flex gap-1 opacity-0 group-hover:opacity-40 transition-opacity duration-500">

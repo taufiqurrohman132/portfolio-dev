@@ -82,3 +82,72 @@ export const LaptopFrame = ({
     </div>
   </div>
 );
+
+/**
+ * Modern landscape tablet mockup frame (sleek silver aluminum rim, balanced black
+ * glass bezel, subtle corner bumpers, and blue-purple ambient glow).
+ */
+export const TabletFrame = ({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) => (
+  <div className={cn("relative isolate mx-auto w-full max-w-5xl px-1 py-1 sm:px-2 sm:py-2", className)}>
+    {/* Blue-purple gradient ambient shadow behind the tablet */}
+    <div
+      aria-hidden
+      className="pointer-events-none absolute -inset-2 z-0 rounded-[2.6rem] bg-gradient-to-r from-blue-600/55 via-indigo-500/45 to-purple-600/55 opacity-90 blur-2xl sm:-inset-5 sm:blur-3xl"
+    />
+
+    {/* Silver aluminum outer frame */}
+    <div className="relative z-10 rounded-[1.8rem] border border-white/60 bg-gradient-to-b from-[#f3f5f8] via-[#d2d6de] to-[#9aa0ac] p-[4px] shadow-[0_28px_80px_rgba(0,0,0,0.85),0_0_55px_rgba(59,130,246,0.28),0_0_75px_rgba(147,51,234,0.28)] ring-1 ring-black/25 sm:rounded-[2.4rem] sm:p-[6px]">
+      {/* Subtle corner bumpers (4 corners) */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -left-[3px] -top-[3px] z-0 h-8 w-8 rounded-tl-[1.6rem] border-l-2 border-t-2 border-white/80 bg-gradient-to-br from-[#f8fafc] via-[#aeb5c2] to-[#1f2937] sm:-left-1 sm:-top-1 sm:h-11 sm:w-11 sm:rounded-tl-[2.1rem]"
+      />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-[3px] -top-[3px] z-0 h-8 w-8 rounded-tr-[1.6rem] border-r-2 border-t-2 border-white/80 bg-gradient-to-bl from-[#f8fafc] via-[#aeb5c2] to-[#1f2937] sm:-right-1 sm:-top-1 sm:h-11 sm:w-11 sm:rounded-tr-[2.1rem]"
+      />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -bottom-[3px] -left-[3px] z-0 h-8 w-8 rounded-bl-[1.6rem] border-b-2 border-l-2 border-[#d1d5db]/75 bg-gradient-to-tr from-[#e2e8f0] via-[#7c8492] to-[#111827] sm:-bottom-1 sm:-left-1 sm:h-11 sm:w-11 sm:rounded-bl-[2.1rem]"
+      />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -bottom-[3px] -right-[3px] z-0 h-8 w-8 rounded-br-[1.6rem] border-b-2 border-r-2 border-[#d1d5db]/75 bg-gradient-to-tl from-[#e2e8f0] via-[#7c8492] to-[#111827] sm:-bottom-1 sm:-right-1 sm:h-11 sm:w-11 sm:rounded-br-[2.1rem]"
+      />
+
+      {/* Side hardware buttons */}
+      <span
+        aria-hidden
+        className="absolute -top-[3px] right-14 h-[3px] w-10 rounded-t-sm bg-gradient-to-b from-[#ffffff] to-[#b5bac4] sm:right-24 sm:w-14"
+      />
+      <span
+        aria-hidden
+        className="absolute -top-[3px] right-28 h-[3px] w-7 rounded-t-sm bg-gradient-to-b from-[#ffffff] to-[#b5bac4] sm:right-44 sm:w-9"
+      />
+      <span
+        aria-hidden
+        className="absolute -right-[3px] top-14 h-10 w-[3px] rounded-r-sm bg-gradient-to-r from-[#e5e7eb] to-[#9ca3af] sm:top-20 sm:h-14"
+      />
+
+      {/* Black glass bezel */}
+      <div className="relative rounded-[1.5rem] border border-black bg-gradient-to-b from-[#191b22] via-[#0b0c10] to-[#06070a] p-2.5 shadow-[inset_0_1px_2px_rgba(255,255,255,0.12)] sm:rounded-[2rem] sm:p-4">
+        {/* Front camera dot */}
+        <span
+          aria-hidden
+          className="absolute left-1/2 top-1 z-20 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#111827] ring-1 ring-white/20 sm:top-1.5 sm:h-2 sm:w-2"
+        />
+
+        {/* Display area */}
+        <div className="relative overflow-hidden rounded-[0.95rem] border border-white/10 bg-black sm:rounded-[1.3rem]">
+          {children}
+        </div>
+      </div>
+    </div>
+  </div>
+);

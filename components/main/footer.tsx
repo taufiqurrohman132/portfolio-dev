@@ -13,23 +13,26 @@ export const Footer = () => {
               className="min-w-[200px] h-auto flex flex-col items-center justify-start"
             >
               <h3 className="font-bold text-[16px]">{column.title}</h3>
-              {column.data.map(({ icon: Icon, name, link }) => (
-                <Link
-                  key={`${column.title}-${name}`}
-                  href={link}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="flex flex-row items-center my-[15px]"
-                >
-                  {Icon && <Icon />}
-                  <span className="text-[15px] ml-[6px]">{name}</span>
-                </Link>
-              ))}
+              {column.data.map(({ icon: Icon, name, link }) => {
+                const isExternal = link.startsWith("http");
+                return (
+                  <Link
+                    key={`${column.title}-${name}`}
+                    href={link}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noreferrer noopener" : undefined}
+                    className="flex flex-row items-center my-[15px] text-gray-300 transition hover:text-white"
+                  >
+                    {Icon && <Icon />}
+                    <span className="text-[15px] ml-[6px]">{name}</span>
+                  </Link>
+                );
+              })}
             </div>
           ))}
         </div>
         <div className="mb-[20px] text-[15px] text-center">
-          &copy; Taufiq R {new Date().getFullYear()} Inc. All rights reserved.
+          &copy; Taufiq R {new Date().getFullYear()}. Seluruh hak cipta dilindungi.
         </div>
       </div>
     </div>

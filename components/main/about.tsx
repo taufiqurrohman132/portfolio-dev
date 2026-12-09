@@ -144,16 +144,17 @@ export const About = () => {
   const skills = [
     "Kotlin",
     "Jetpack Compose",
-    "Android SDK",
-    "MVVM",
-    "Clean Architecture",
-    "Firebase",
+    "XML / ViewBinding",
+    "MVVM & MVI",
     "Room Database",
-    "Retrofit",
-    "Coroutines",
+    "DataStore",
+    "Paging 3",
+    "WorkManager",
     "Hilt",
-    "Flutter",
-    "Dart",
+    "Retrofit",
+    "Coroutines & Flow",
+    "Firebase",
+    "JUnit & Espresso",
   ];
 
   const socials = [
@@ -173,12 +174,12 @@ export const About = () => {
         {/* Section Title */}
         <motion.div variants={textVariant()}>
           <p className="text-center text-purple-300 text-sm md:text-base uppercase tracking-[0.3em] font-medium mb-3">
-            Get to know me
+            Kenali saya lebih dekat
           </p>
           <h1 className="heading text-white mb-16">
-            About{" "}
+            Tentang{" "}
             <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-violet-400 to-cyan-400">
-              Me
+              Saya
             </span>
           </h1>
         </motion.div>
@@ -253,7 +254,7 @@ export const About = () => {
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
                           </span>
-                          Open to Work
+                          Siap Bekerja
                         </span>
                       </div>
                     ) : (
@@ -274,7 +275,7 @@ export const About = () => {
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
                           </span>
-                          Open to Work
+                          Siap Bekerja
                         </span>
                       </motion.div>
                     )}
@@ -294,7 +295,7 @@ export const About = () => {
                     <div className="flex items-center justify-center lg:justify-start gap-3">
                       <span className="h-[2px] w-8 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full" />
                       <p className="text-lg md:text-xl text-purple-300 font-semibold">
-                        Mobile Developer
+                        Android Developer
                       </p>
                     </div>
                   </motion.div>
@@ -304,20 +305,22 @@ export const About = () => {
                     variants={isMobile ? undefined : fadeIn("left", "tween", 0.5, 0.8)}
                     className="text-gray-300/90 leading-[1.8] text-[15px] md:text-[17px] "
                   >
-                    I&apos;m <span className="text-purple-300 font-semibold">Taufiq</span>, an{" "}
+                    Saya <span className="text-purple-300 font-semibold">Taufiqur Rohman</span>, seorang{" "}
                     <span className="text-purple-300 font-semibold">Android Developer</span>{" "}
-                    student specializing in building Kotlin-based Android applications with clean
-                    architecture and modern Jetpack stack. I completed the{" "}
-                    <span className="text-purple-300 font-semibold">IDCamp Expert-level scholarship</span>{" "}
-                    by <span className="text-purple-300 font-semibold">Indosat</span> — a competitive
-                    multi-stage program — where I built an offline-first social app using Paging 3,
-                    RemoteMediator, and Google Maps integration.
+                    (Kotlin, Jetpack Compose) yang berfokus membangun aplikasi Android dengan arsitektur
+                    modern seperti MVVM, Clean Architecture, dan MVI. Saya merupakan{" "}
+                    <span className="text-purple-300 font-semibold">awardee beasiswa IDCamp (Indosat × Dicoding) level Mahir</span>,
+                    di mana saya membangun aplikasi Social Story offline-first menggunakan Paging 3,
+                    RemoteMediator, Room, CameraX, dan Google Maps SDK.
 
                     <span className="block mt-4">
-                      I also gained real-world experience through an internship, working in a
-                      professional team environment. Currently building a personal finance app,
-                      and actively looking for opportunities to grow as a professional{" "}
-                      <span className="text-purple-300 font-semibold">Android Developer</span>.
+                      Saya juga memiliki pengalaman magang sebagai{" "}
+                      <span className="text-purple-300 font-semibold">Android Developer di PT Teknologi Sunan Drajat</span>{" "}
+                      (Jan–Mar 2026) serta sedang menempuh studi{" "}
+                      <span className="text-purple-300 font-semibold">Teknik Informatika di Universitas Islam Lamongan</span>{" "}
+                      (IPK 3.64/4.00). Aktif mengembangkan aplikasi keuangan offline Monic (NexCash)
+                      dengan Compose, MVI, Room, dan WorkManager, serta mencari peluang sebagai{" "}
+                      <span className="text-purple-300 font-semibold">Junior Android Developer</span>.
                     </span>
                   </motion.p>
 
@@ -367,13 +370,13 @@ export const About = () => {
                     {/* CTA Button */}
                     <div className="flex items-center">
                       <a
-                        href="/cv-taufiqurrohman.pdf"
+                        href="/cv/CV_Taufiqur_Rohman_Android_Developer_ID.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-block"
                       >
                         <MagicButton
-                          title="Download CV"
+                          title="Unduh CV"
                           icon={<FaDownload />}
                           position="right"
                           otherClasses="!mt-0 text-sm"

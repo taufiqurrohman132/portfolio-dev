@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const siteConfig: Metadata = {
-  title: "Taufiq R | Mobile Portfolio",
-  description: "Welcome to my Mobile Developer portfolio showcasing modern mobile apps and projects.",
+  title: "Taufiq R | Portofolio Mobile",
+  description: "Selamat datang di portofolio Mobile Developer saya yang menampilkan berbagai aplikasi dan projek modern.",
   keywords: [
     "android",
     "android-developer",

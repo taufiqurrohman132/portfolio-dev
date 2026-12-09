@@ -91,7 +91,7 @@ export const RecruiterCheatSheet = ({
             {/* Close Button */}
             <button
               onClick={onClose}
-              aria-label="Close modal"
+              aria-label="Tutup modal"
               className="absolute top-5 right-5 p-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
             >
               <FaTimes className="w-5 h-5" />
@@ -114,17 +114,17 @@ export const RecruiterCheatSheet = ({
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                   </span>
-                  Open to Work (Full-time / Remote / Hybrid)
+                  Siap Bekerja (Full-time / Remote / Hybrid)
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl font-bold text-white">
                   Taufiqur Rohman
                 </h2>
                 <p className="text-sm sm:text-base font-medium text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 mt-0.5">
-                  Native Android & Mobile Developer
+                  Developer Android Native &amp; Mobile
                 </p>
                 <p className="text-xs text-gray-400 mt-1">
-                  📍 Indonesia • English & Indonesian
+                  📍 Indonesia • Bahasa Indonesia &amp; Inggris
                 </p>
               </div>
             </div>
@@ -133,15 +133,15 @@ export const RecruiterCheatSheet = ({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
               <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08] flex flex-col">
                 <span className="flex items-center gap-1.5 text-xs text-purple-400 font-semibold mb-1">
-                  <FaGraduationCap className="w-3.5 h-3.5" /> Education
+                  <FaGraduationCap className="w-3.5 h-3.5" /> Pendidikan
                 </span>
-                <span className="text-xs font-bold text-white">IDCamp Expert</span>
-                <span className="text-[11px] text-gray-400">Indosat & Dicoding</span>
+                <span className="text-xs font-bold text-white">IDCamp Mahir</span>
+                <span className="text-[11px] text-gray-400">Indosat &amp; Dicoding</span>
               </div>
 
               <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08] flex flex-col">
                 <span className="flex items-center gap-1.5 text-xs text-cyan-400 font-semibold mb-1">
-                  <FaBriefcase className="w-3.5 h-3.5" /> Internship
+                  <FaBriefcase className="w-3.5 h-3.5" /> Magang
                 </span>
                 <span className="text-xs font-bold text-white">PT Tekno SD</span>
                 <span className="text-[11px] text-gray-400">Android Intern</span>
@@ -149,25 +149,25 @@ export const RecruiterCheatSheet = ({
 
               <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08] flex flex-col">
                 <span className="flex items-center gap-1.5 text-xs text-amber-400 font-semibold mb-1">
-                  <FaStar className="w-3.5 h-3.5" /> Code Rating
+                  <FaStar className="w-3.5 h-3.5" /> Nilai Kode
                 </span>
-                <span className="text-xs font-bold text-white">5-Star Perfect</span>
-                <span className="text-[11px] text-gray-400">IDCamp Submission</span>
+                <span className="text-xs font-bold text-white">Bintang 5</span>
+                <span className="text-[11px] text-gray-400">Submission IDCamp</span>
               </div>
 
               <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08] flex flex-col">
                 <span className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold mb-1">
-                  <FaCertificate className="w-3.5 h-3.5" /> Credentials
+                  <FaCertificate className="w-3.5 h-3.5" /> Sertifikasi
                 </span>
-                <span className="text-xs font-bold text-white">9+ Certified</span>
-                <span className="text-[11px] text-gray-400">Verified IDs</span>
+                <span className="text-xs font-bold text-white">9+ Sertifikat</span>
+                <span className="text-[11px] text-gray-400">ID Terverifikasi</span>
               </div>
             </div>
 
             {/* Core Tech Stack */}
             <div className="mb-5">
               <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">
-                Core Tech Stack
+                Tech Stack Utama
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {coreSkills.map((skill) => (
@@ -184,25 +184,25 @@ export const RecruiterCheatSheet = ({
             {/* Key Elevator Pitch Highlights */}
             <div className="mb-6">
               <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">
-                Key Highlights (For Hiring Pitch)
+                Poin Unggulan (Ringkasan Rekrutmen)
               </h3>
               <ul className="space-y-2 text-xs sm:text-sm text-gray-300">
                 <li className="flex items-start gap-2">
                   <span className="text-purple-400 mt-1 font-bold">✔</span>
                   <span>
-                    <strong>Offline-First Architecture:</strong> Experienced building reactive apps with <strong>Paging 3 + RemoteMediator</strong> and <strong>Room DB</strong> cache for smooth offline experiences.
+                    <strong>Arsitektur Offline-First:</strong> Berpengalaman membangun aplikasi reaktif dengan <strong>Paging 3 + RemoteMediator</strong> dan cache <strong>Room DB</strong> untuk pengalaman offline yang mulus.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-cyan-400 mt-1 font-bold">✔</span>
                   <span>
-                    <strong>Real-World Security & Performance:</strong> Implemented <strong>SSL Pinning</strong>, Firebase Remote Config, and real-time network latency monitors at PT Teknologi Sunan Drajat.
+                    <strong>Keamanan &amp; Performa Nyata:</strong> Mengimplementasikan <strong>SSL Pinning</strong>, Firebase Remote Config, dan pemantauan latensi jaringan real-time di PT Teknologi Sunan Drajat.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-amber-400 mt-1 font-bold">✔</span>
                   <span>
-                    <strong>Test-Driven Mindset:</strong> Unit Testing (JUnit) & UI Automation Testing (Espresso) on core user flows to maintain high regression resistance.
+                    <strong>Terbiasa Pengujian Terstruktur:</strong> Unit Testing (JUnit) &amp; UI Automation Testing (Espresso) pada alur pengguna utama untuk menjaga stabilitas aplikasi.
                   </span>
                 </li>
               </ul>
@@ -217,11 +217,11 @@ export const RecruiterCheatSheet = ({
                 >
                   {copied ? (
                     <>
-                      <FaCheck className="text-emerald-300" /> Email Copied!
+                      <FaCheck className="text-emerald-300" /> Email Disalin!
                     </>
                   ) : (
                     <>
-                      <FaCopy /> Copy Email
+                      <FaCopy /> Salin Email
                     </>
                   )}
                 </button>
@@ -232,7 +232,7 @@ export const RecruiterCheatSheet = ({
                   rel="noopener noreferrer"
                   className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-semibold transition-all"
                 >
-                  <FaDownload /> View / CV
+                  <FaDownload /> Lihat CV
                 </a>
               </div>
 
