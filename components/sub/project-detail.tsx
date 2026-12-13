@@ -26,6 +26,8 @@ import { RxGithubLogo } from "react-icons/rx";
 
 import { ActionButton } from "@/components/sub/action-button";
 import { ProjectCarousel } from "@/components/sub/project-carousel";
+import { DemoVideo } from "@/components/sub/demo-video";
+import { ScrollToTop } from "@/components/sub/scroll-to-top";
 import { TabletFrame } from "@/components/ui/device-frame";
 import { RECENT_PROJECTS, type Project } from "@/constants";
 import { formatCount, timeAgo } from "@/lib/format";
@@ -46,8 +48,16 @@ const PROBLEM_ICONS = {
   shield: FaShieldAlt,
 } as const;
 
-const ArchitectureDiagram = ({ isWeb }: { isWeb: boolean }) => {
-  const layers = isWeb
+const ArchitectureDiagram = ({
+  isWeb,
+  flow,
+  dataSources: customSources,
+}: {
+  isWeb: boolean;
+  flow?: { name: string; sub: string }[];
+  dataSources?: { name: string; sub: string }[];
+}) => {
+  const defaultLayers = isWeb
     ? [
         { name: "UI / Pages", sub: "Komponen & Interaksi Pengguna" },
         { name: "State & Hooks", sub: "Manajemen State Reaktif" },
@@ -61,7 +71,9 @@ const ArchitectureDiagram = ({ isWeb }: { isWeb: boolean }) => {
         { name: "Repository", sub: "Single Source of Truth" },
       ];
 
-  const dataSources = isWeb
+  const layers = flow && flow.length > 0 ? flow : defaultLayers;
+
+  const defaultSources = isWeb
     ? [
         { name: "Database / Cache", sub: "Persistensi Lokal" },
         { name: "REST / GraphQL API", sub: "Layanan Jaringan" },
@@ -71,6 +83,9 @@ const ArchitectureDiagram = ({ isWeb }: { isWeb: boolean }) => {
         { name: "Retrofit / API", sub: "Coroutines Async" },
       ];
 
+  const dataSources =
+    customSources && customSources.length > 0 ? customSources : defaultSources;
+
   return (
     <div className="rounded-3xl border border-[#7042f8]/35 bg-gradient-to-br from-[#1b1140]/90 via-[#0e0924]/95 to-[#061826]/90 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.6),0_0_50px_rgba(112,66,248,0.18)] backdrop-blur-md sm:p-8">
       <div className="mb-6 flex items-center justify-between">
@@ -78,7 +93,7 @@ const ArchitectureDiagram = ({ isWeb }: { isWeb: boolean }) => {
           Alur Data & Layer
         </span>
         <span className="rounded-full border border-[#7042f88b] bg-[#7042f829] px-3 py-0.5 text-[11px] font-medium text-purple-200">
-          Clean Architecture
+          {flow && flow.length > 0 ? "Layered Architecture" : "Clean Architecture"}
         </span>
       </div>
 
@@ -148,22 +163,22 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
     ? [
         {
           icon: <FaLayerGroup className="h-5 w-5" />,
-          title: "Arsitektur Kode",
+          title: project.architecture.labels?.[0] ?? "Arsitektur Kode",
           description: project.architecture.codePattern,
         },
         {
           icon: <FaDatabase className="h-5 w-5" />,
-          title: "Local Storage & Offline",
+          title: project.architecture.labels?.[1] ?? "Local Storage & Offline",
           description: project.architecture.localStorage,
         },
         {
           icon: <FaNetworkWired className="h-5 w-5" />,
-          title: "Networking & API",
+          title: project.architecture.labels?.[2] ?? "Networking & API",
           description: project.architecture.networking,
         },
         {
           icon: <FaTachometerAlt className="h-5 w-5" />,
-          title: "Optimasi & Memori",
+          title: project.architecture.labels?.[3] ?? "Optimasi & Memori",
           description: project.architecture.optimization,
         },
       ]
@@ -378,16 +393,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                   className="block h-auto w-full object-cover"
                 />
               ) : (
-                <video
-                  src={project.demoVideo}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  width={4066}
-                  height={2160}
-                  {...({ loading: "lazy" } as Record<string, string>)}
-                  className="block h-auto w-full"
-                />
+                <DemoVideo src={project.demoVideo} />
               )}
             </TabletFrame>
           </section>
@@ -408,28 +414,36 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
               </h2>
             </div>
 
-            <div className="js-stagger-grid grid gap-6 md:grid-cols-2">
-              {project.problemSolving.slice(0, 2).map((item) => {
+            <div
+              className={`js-stagger-grid grid gap-6 md:grid-cols-2 ${
+                project.problemSolving.length >= 3 ? "lg:grid-cols-3" : ""
+              }`}
+            >
+              {project.problemSolving.slice(0, 3).map((item) => {
                 const Icon = PROBLEM_ICONS[item.icon ?? "wallet"];
                 return (
                   <article
                     key={item.title}
                     className="js-stagger-item flex flex-col rounded-3xl border border-white/15 bg-gradient-to-b from-[#130d2e]/85 via-[#0c081d]/90 to-[#080514]/95 p-7 shadow-[0_20px_60px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors hover:border-[#7042f8]/50 sm:p-8"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-rose-400/25 bg-rose-500/15 text-rose-300">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#ff4d6d]/35 bg-[#ff4d6d]/15 text-[#ff4d6d]">
                       <Icon className="h-5 w-5" />
                     </div>
 
-                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-rose-300">
+                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#ff4d6d]">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-[15px] leading-relaxed text-zinc-300">
-                      {item.problem}
-                    </p>
+                    {item.problem && (
+                      <>
+                        <p className="mt-2.5 text-[15px] leading-relaxed text-zinc-300">
+                          {item.problem}
+                        </p>
 
-                    <div className="my-6 border-t border-white/15" />
+                        <div className="my-6 border-t border-white/15" />
+                      </>
+                    )}
 
-                    <p className="text-sm font-semibold text-cyan-300">
+                    <p className={`text-sm font-semibold text-cyan-300 ${item.problem ? "" : "mt-4"}`}>
                       Solusi di Aplikasi
                     </p>
                     <p className="mt-2 text-[15px] leading-relaxed text-zinc-100">
@@ -459,7 +473,11 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
 
             <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-14">
               {/* Sisi Kiri: Diagram Arsitektur */}
-              <ArchitectureDiagram isWeb={isWeb} />
+              <ArchitectureDiagram
+                isWeb={isWeb}
+                flow={project.architecture?.flow}
+                dataSources={project.architecture?.dataSources}
+              />
 
               {/* Sisi Kanan: Stepper Bernomor dengan Garis Vertikal */}
               <ol className="js-stagger-grid flex flex-col">
@@ -601,10 +619,14 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
             <div className="space-y-14">
               {/* Baris Atas: Display Numbers + Visual Proportion Bar (tanpa kartu) */}
               <div className="js-stagger-grid grid gap-12 border-t border-white/10 pt-10 md:grid-cols-2 md:gap-14">
-                {/* 01 / Stabilitas */}
-                <div className="js-stagger-item">
-                  <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
-                    01 / Stabilitas
+                {/* Stabilitas */}
+                <div
+                  className={`js-stagger-item ${
+                    project.results.performance ? "md:order-2" : ""
+                  }`}
+                >
+                  <p className="text-sm font-medium text-zinc-400">
+                    {project.results.stabilityLabel ?? "Stabilitas"}
                   </p>
                   <p className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                     {project.results.stabilityTag ?? "Teruji & Stabil"}
@@ -614,10 +636,56 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                   </p>
                 </div>
 
+                {/* 01 / Performa (menggantikan slot ukuran bila tersedia) */}
+                {project.results.performance && (
+                  <div className="js-stagger-item md:order-1">
+                    <p className="text-sm font-medium text-zinc-400">
+                      Performa · {project.results.performance.label}
+                    </p>
+                    <div className="mt-3 flex flex-wrap items-baseline gap-3">
+                      <span className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                        {project.results.performance.after}
+                      </span>
+                      <span className="font-mono text-sm text-zinc-500 line-through">
+                        {project.results.performance.before}
+                      </span>
+                    </div>
+                    <div className="mt-4">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#7042f8] to-cyan-400"
+                          style={{
+                            width: `${project.results.performance.ratioPercent}%`,
+                          }}
+                        />
+                      </div>
+                    </div>
+                    <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">
+                      {project.results.performance.note}
+                    </p>
+                  </div>
+                )}
+
+                {/* 02 / Cakupan (menggantikan slot ukuran bila tersedia) */}
+                {project.results.scope && !project.results.performance && (
+                  <div className="js-stagger-item">
+                    <p className="text-sm font-medium text-zinc-400">
+                      {project.results.scope.label}
+                    </p>
+                    <p className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                      {project.results.scope.tag}
+                    </p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">
+                      {project.results.scope.note}
+                    </p>
+                  </div>
+                )}
+
                 {/* 02 / Ukuran & Efisiensi */}
+                {!project.results.performance && !project.results.scope && (
                 <div className="js-stagger-item">
-                  <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
-                    02 / Ukuran &amp; Efisiensi
+                  <p className="text-sm font-medium text-zinc-400">
+                    Ukuran &amp; Efisiensi
                   </p>
                   <div className="mt-3 flex flex-wrap items-baseline gap-3">
                     <span className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -646,12 +714,13 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                     {project.results.appSize}
                   </p>
                 </div>
+                )}
               </div>
 
               {/* Baris Tengah: Editorial Pull-Quote untuk Pembelajaran Baru */}
               <blockquote className="border-l-2 border-cyan-400/70 py-1 pl-6 sm:pl-8">
-                <p className="font-mono text-xs uppercase tracking-widest text-cyan-300/80">
-                  03 / Pembelajaran Baru
+                <p className="text-sm font-medium text-cyan-300">
+                  Yang saya pelajari
                 </p>
                 <p className="mt-3 max-w-3xl text-xl font-medium leading-[1.45] tracking-tight text-white/95 sm:text-2xl">
                   &ldquo;{project.results.learnings}&rdquo;
@@ -755,6 +824,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
           </nav>
         )}
       </div>
+      <ScrollToTop />
     </main>
   );
 };

@@ -12,15 +12,12 @@ import {
   slideInFromTop,
 } from "@/lib/motion";
 import { MagicButton } from "../ui/magic-button";
-import { useRecruiterModal } from "@/context/recruiter-modal-context";
 
 interface HeroContentProps {
   isMobile?: boolean;
 }
 
 export const HeroContent = ({ isMobile = false }: HeroContentProps) => {
-  const { openModal } = useRecruiterModal();
-
   // Stagger delays: wider spacing to reduce simultaneous animations
   const delayTop = isMobile ? 0.1 : 0.3;
   const delayHeading = isMobile ? 0.25 : 0.6;
@@ -64,7 +61,7 @@ export const HeroContent = ({ isMobile = false }: HeroContentProps) => {
           </span>
         </motion.div>
 
-        {/* Dual CTAs: Lihat karya saya + Ringkasan Rekruter */}
+        {/* CTA: Lihat karya saya */}
         <motion.div
           variants={slideInFromLeft(delayCta)}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mt-4 md:mt-8"
@@ -78,17 +75,6 @@ export const HeroContent = ({ isMobile = false }: HeroContentProps) => {
               asChild
             />
           </Link>
-
-          <button
-            onClick={openModal}
-            className="group relative inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-purple-500/40 bg-[#0a0a1a]/80 px-6 text-sm font-semibold text-white shadow-lg shadow-purple-500/10 backdrop-blur-md transition-all duration-300 hover:border-cyan-400 hover:bg-[#0a0a1a] hover:shadow-cyan-500/20 active:scale-95"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span>⚡ Ringkasan Rekruter (15 dtk)</span>
-          </button>
         </motion.div>
       </div>
 

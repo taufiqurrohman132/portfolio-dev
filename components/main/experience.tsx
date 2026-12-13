@@ -34,6 +34,18 @@ type ExperienceCardProps = {
   experience: (typeof EXPERIENCES)[number];
 };
 
+// Render **bold** markers as <strong>
+const renderRichText = (text: string) =>
+  text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="font-bold text-white">
+        {part}
+      </strong>
+    ) : (
+      part
+    )
+  );
+
 // Experience Card
 const ExperienceCard = ({ experience }: ExperienceCardProps) => {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -85,8 +97,6 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
         className="relative experience-card-content gpu-layer"
         tabIndex={0}
       >
-        {/* Rotating border glow */}
-        <div className="border-glow" aria-hidden="true" />
         {/* Mouse-following spotlight */}
         <div className="spotlight-overlay" aria-hidden="true" />
 
@@ -113,7 +123,7 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
               className="flex items-start gap-3 text-white/80 text-[14px] tracking-wider leading-relaxed"
             >
               <span className="mt-1.5 min-w-[6px] h-[6px] rounded-full bg-gradient-to-r from-purple-400 to-cyan-400 flex-shrink-0" />
-              {point}
+              <span>{renderRichText(point)}</span>
             </li>
           ))}
         </ul>

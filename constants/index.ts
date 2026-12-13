@@ -24,9 +24,9 @@ export const EXPERIENCES = [
     iconBg: "#E6DEDD",
     date: "Jan 2026 – Mar 2026",
     points: [
-      "Membangun aplikasi monitoring latensi jaringan menggunakan Kotlin dengan Room Database (CRUD), arsitektur MVVM, dan Repository pattern yang menampilkan waktu respons beberapa URL setiap 5 detik.",
-      "Mengintegrasikan Firebase Remote Config dan FCM untuk konfigurasi dinamis serta push notification.",
-      "Mempelajari WebView SSL Pinning, penanganan mode offline, dan pengisian form otomatis berbasis NFC melalui tugas pelatihan internal.",
+      "Membangun aplikasi monitoring latensi jaringan menggunakan Kotlin dengan **Room Database (CRUD)**, arsitektur **MVVM**, dan **Repository pattern** yang menampilkan waktu respons beberapa URL setiap 5 detik.",
+      "Mengintegrasikan **Firebase Remote Config** dan **FCM** untuk konfigurasi dinamis serta **push notification**.",
+      "Mempelajari **WebView SSL Pinning**, penanganan **mode offline**, dan pengisian form otomatis berbasis **NFC** melalui tugas pelatihan internal.",
     ],
   },
   {
@@ -36,9 +36,9 @@ export const EXPERIENCES = [
     iconBg: "#383E56",
     date: "Okt 2024 – Sep 2025",
     points: [
-      "Meraih beasiswa IDCamp Android Developer Awardee level Menengah (Jan 2025) dan level Mahir (Mei 2025), serta menyelesaikan sertifikasi Dicoding (Dasar Android, Menengah, SOLID, dan SQL).",
-      "Mengembangkan Social Story App dengan feed cerita offline-first (Paging 3 + RemoteMediator + Room sebagai single source of truth), autentikasi berbasis token, upload gambar CameraX, peta Google Maps SDK, serta unit test JUnit dan UI test Espresso.",
-      "Membangun Event Discovery App dengan fitur pencarian, favorit, notifikasi harian WorkManager, dan caching Retrofit + Room agar event yang sudah dimuat tetap dapat dibuka tanpa jaringan.",
+      "Meraih beasiswa **IDCamp Android Developer Awardee** level **Menengah** (Jan 2025) dan level **Mahir** (Mei 2025), serta menyelesaikan sertifikasi Dicoding (Dasar Android, Menengah, SOLID, dan SQL).",
+      "Mengembangkan **Social Story App** dengan feed cerita **offline-first** (Paging 3 + RemoteMediator + Room sebagai single source of truth), **autentikasi berbasis token**, upload gambar (**CameraX**), peta (**Google Maps SDK**), serta **unit test** dan **UI test Espresso**.",
+      "Membangun **Event Discovery App** dengan fitur pencarian, favorit, notifikasi harian **WorkManager**, dan **caching Retrofit + Room** agar event yang sudah dimuat tetap dapat dibuka tanpa jaringan.",
     ],
   },
 ] as const;
@@ -255,7 +255,7 @@ export type Project = {
   problemSolving?: {
     icon?: "wallet" | "chart" | "clock" | "shield";
     title: string;
-    problem: string;
+    problem?: string;
     solution: string;
   }[];
   /** 3. Masalah & Solusi (STAR Method). */
@@ -269,12 +269,19 @@ export type Project = {
     localStorage: string;
     networking: string;
     optimization: string;
+    /** Optional per-project card titles: [codePattern, localStorage, networking, optimization]. */
+    labels?: [string, string, string, string];
+    /** Optional custom layer flow for the diagram (top to bottom). */
+    flow?: { name: string; sub: string }[];
+    /** Optional data sources shown under the layer flow. */
+    dataSources?: { name: string; sub: string }[];
   };
   /** 5. Tantangan Terbesar & Cara Mengatasinya. */
   biggestChallenge?: {
     problem: string;
     cause?: string;
     solution: string;
+    result?: string;
     codeSnippet?: string;
   };
   /** 6. Hasil & Metrik Performa. */
@@ -283,17 +290,29 @@ export type Project = {
     appSize: string;
     learnings: string;
     stabilityTag?: string;
+    /** Optional custom label for the stability slot (default: "Stabilitas"). */
+    stabilityLabel?: string;
+    /** Optional scope note; replaces the size slot when provided (no bar). */
+    scope?: { label: string; tag: string; note: string };
     sizeBeforeLabel?: string;
     sizeAfterLabel?: string;
     sizeRatioPercent?: number;
+    /** Optional performance metric; replaces the size slot when provided. */
+    performance?: {
+      label: string;
+      before: string;
+      after: string;
+      note: string;
+      ratioPercent: number;
+    };
   };
 };
 
 export const RECENT_PROJECTS: Project[] = [
   {
     id: 1,
-    title: "Social Story App – Android",
-    des: "Aplikasi media sosial Android dengan arsitektur offline-first, geolokasi, dan praktik pengembangan Android modern.",
+    title: "StoryApp – Aplikasi Berbagi Cerita",
+    des: "Aplikasi Android untuk berbagi cerita berupa foto, deskripsi, dan lokasi. Mendukung autentikasi, daftar cerita dengan infinite scroll dan cache offline (Paging 3 + RemoteMediator), peta lokasi cerita, widget layar utama, dan 7 bahasa. Dibangun dengan Kotlin dan MVVM.",
     img: "/projects/story-app/iMockup - iPhone 15 Pro Max (17).webp",
     iconLists: [
       "/skills/mobile/kotlin.svg",
@@ -304,16 +323,40 @@ export const RECENT_PROJECTS: Project[] = [
     link: "https://github.com/taufiqurrohman132/story-android",
     sourceCode: "https://github.com/taufiqurrohman132/story-android",
     platform: "mobile",
-    platformLabel: "Android (Kotlin)",
+    platformLabel: "Android (Kotlin, XML + Material)",
+    problemSolving: [
+      {
+        icon: "wallet",
+        title: "Daftar Cerita Berat & Putus Saat Koneksi Lemah",
+        problem:
+          "Memuat seluruh cerita sekaligus menghabiskan data dan memori, dan daftar kosong saat koneksi putus.",
+        solution:
+          "Paging 3 dengan RemoteMediator. Cerita dimuat per halaman dari API dan disimpan ke Room (beserta remote keys) sehingga daftar tetap tampil dari cache, ada loading state di footer, dan data baru muncul paling atas.",
+      },
+      {
+        icon: "chart",
+        title: "Berbagi Cerita Terhambat Foto Besar & Konteks Lokasi",
+        problem:
+          "Foto kamera berukuran besar membuat unggahan lambat atau gagal, dan cerita tanpa lokasi kehilangan konteks.",
+        solution:
+          "Foto dari kamera/galeri dikompres otomatis (target ≤ 1 MB) sebelum diunggah multipart, dengan opsi menyertakan lokasi (lat/lon). Cerita berlokasi ditampilkan sebagai marker di Google Maps dengan custom balloon marker.",
+      },
+      {
+        icon: "clock",
+        title: "Akses Cepat Tanpa Membuka Aplikasi",
+        solution:
+          "Stack Widget di home screen menampilkan cerita terbaru, dengan sesi login tersimpan di DataStore (auto-login dan logout menghapus token), serta pilihan 7 bahasa (en, es, fr, ja, ar, jv, dan bawaan) lewat bottom sheet.",
+      },
+    ],
     role: "Android Developer",
     year: "2025",
     overview:
-      "Aplikasi berbagi cerita (social storytelling) untuk submission kelas Belajar Pengembangan Aplikasi Android Intermediate / Android Mahir Dicoding melalui beasiswa IDCamp. Pengguna dapat register, login, melihat daftar cerita, mengunggah foto dengan deskripsi (CameraX / Galeri), melihat peta lokasi cerita (Google Maps SDK), serta menikmati feed offline-first.",
+      "Aplikasi Android untuk berbagi cerita berupa foto, deskripsi, dan lokasi. Mendukung autentikasi, daftar cerita dengan infinite scroll dan cache offline (Paging 3 + RemoteMediator), peta lokasi cerita, widget layar utama, dan 7 bahasa. Dibangun dengan Kotlin dan MVVM.",
     highlights: [
-      "Feed cerita offline-first menggunakan Paging 3 + RemoteMediator dengan Room sebagai single source of truth",
-      "Autentikasi berbasis token dengan validasi custom EditText dan manajemen sesi via DataStore",
-      "Upload cerita dengan foto (CameraX / Galeri) serta peta cerita bergeotag (Google Maps SDK)",
-      "Unit test (JUnit, Mockito) untuk layer data dan UI test (Espresso) untuk alur utama",
+      "Daftar cerita infinite scroll dengan Paging 3 + RemoteMediator dan Room sebagai single source of truth",
+      "Autentikasi berbasis token dengan sesi tersimpan di DataStore",
+      "Upload foto (kamera/galeri) dengan kompresi otomatis serta peta cerita bergeotag (Google Maps)",
+      "Widget layar utama dan 7 bahasa runtime",
     ],
     screenshots: [
       "/projects/story-app/iMockup - iPhone 15 Pro Max (17).webp",
@@ -328,29 +371,53 @@ export const RECENT_PROJECTS: Project[] = [
       "/projects/story-app/thumbnail/iMockup - iPhone 15 Pro Max (34).webp",
       "/projects/story-app/thumbnail/iMockup - iPhone 15 Pro Max (35).webp",
     ],
-    tags: ["android", "kotlin", "offline-first", "mvvm"],
+    tags: ["android", "kotlin", "paging3", "room", "retrofit", "google-maps", "datastore", "espresso"],
     star: {
       goal: "Membangun aplikasi media sosial berbagi cerita berbasis lokasi yang memungkinkan pengguna memotret, mengunggah, dan menjelajahi cerita secara real-time.",
       technicalProblem:
         "Feed berisi ratusan foto cerita beresolusi tinggi harus tetap mulus di-scroll tanpa memicu OutOfMemoryError (OOM), serta tetap dapat diakses saat koneksi internet terputus (offline-first).",
     },
     architecture: {
-      codePattern: "MVVM dengan pemisahan layer UI, Repository, dan Data Source",
-      localStorage: "Room Database + Paging 3 RemoteMediator untuk sinkronisasi cache offline-first",
-      networking: "Retrofit + OkHttp Interceptor dengan token autentikasi otomatis",
-      optimization: "Paging 3 lazy loading per halaman & Glide disk/memory caching untuk gambar",
+      codePattern:
+        "MVVM + Repository Pattern dengan DI manual dan ViewModel Factory, dipisah ke ui / data (remote, local, paging, repository, di) / utils.",
+      localStorage:
+        "RemoteMediator mengisi Room dalam satu withTransaction (hapus lama + simpan data + remote keys), dan Room menjadi single source of truth untuk PagingSource.",
+      networking:
+        "Retrofit + OkHttp, AuthInterceptor otomatis menyisipkan token, parsing pesan error dari server, dan API key Maps lewat Secrets Gradle Plugin (bukan hardcode).",
+      optimization:
+        "Custom View (GradientRingView, input dengan error manual), App Widget dengan RemoteViewsFactory, Google Maps + FusedLocation, CameraX/galeri, Lingver untuk ganti bahasa runtime, serta animasi dan shared element.",
+      labels: ["Arsitektur Kode", "Paging & Offline", "Networking & Keamanan", "UI & Fitur Android"],
+      flow: [
+        { name: "UI Layer", sub: "Activity / Fragment, ViewBinding, Custom View" },
+        { name: "ViewModel", sub: "LiveData / StateFlow + Resource state" },
+        { name: "Repository (UserRepository, singleton)", sub: "Injection (manual DI)" },
+        { name: "Pager + StoryRemoteMediator", sub: "REFRESH / PREPEND / APPEND" },
+      ],
+      dataSources: [
+        { name: "Remote: Retrofit + OkHttp", sub: "AuthInterceptor (Bearer token)" },
+        { name: "Local: Room + DataStore", sub: "StoryEntity, RemoteKeys, sesi" },
+      ],
     },
     biggestChallenge: {
       problem:
-        "Daftar feed cerita sempat mengalami jank dan duplikasi item saat memuat halaman berikutnya setelah pengguna mengunggah cerita baru atau berpindah koneksi.",
+        "Daftar cerita harus bisa di-scroll tanpa batas dan tetap tampil saat offline, tetapi data dari API dan database bisa tidak sinkron (halaman ganda atau terlewat saat refresh).",
+      cause:
+        "Halaman API (page/size) tidak dikenal oleh Room. Tanpa pelacakan halaman per item, Paging tidak tahu halaman mana yang harus dimuat berikutnya setelah refresh atau proses ditutup.",
       solution:
-        "Mengimplementasikan RemoteMediator dengan RemoteKeys di Room dalam satu transaksi database serta DiffUtil pada PagingDataAdapter agar hanya item yang berubah yang dirender ulang.",
+        "Menyimpan RemoteKeys (prev/next page) untuk tiap cerita dan memakai RemoteMediator dengan getRemoteKeyClosestToCurrentPosition, sehingga REFRESH melanjutkan dari posisi terakhir. Penulisan data dibungkus transaksi agar atomik.",
     },
     results: {
-      stability: "Feed offline-first berjalan lancar dan lolos verifikasi UI Test (Espresso) serta JUnit.",
-      appSize: "Ukuran build dioptimalkan dengan R8/ProGuard serta kompresi aset gambar sebelum upload.",
+      stabilityTag: "Teruji",
+      stability:
+        "Unit test ViewModel Paging (data tidak null, jumlah dan item pertama sesuai, kasus kosong) dengan AsyncPagingDataDiffer, ditambah UI test Espresso untuk login/logout dan tambah cerita (sukses dan validasi kosong) dengan IdlingResource.",
+      scope: {
+        label: "Cakupan Fitur",
+        tag: "Satu Aplikasi Lengkap",
+        note: "Auth, list, detail, upload kamera/galeri, peta, widget, dan 7 bahasa dalam satu aplikasi.",
+      },
+      appSize: "",
       learnings:
-        "Mendalami Paging 3 RemoteMediator, manajemen izin kamera & lokasi Android 13+, serta pengujian IdlingResource.",
+        "Paging 3 dengan RemoteMediator dan Room, Google Maps + lokasi, App Widget, kompresi gambar untuk upload, lokalisasi runtime, serta menguji Paging dengan fake PagingData.",
     },
   },
   // {
@@ -370,8 +437,8 @@ export const RECENT_PROJECTS: Project[] = [
   // },
   {
     id: 3,
-    title: "Event Discovery App",
-    des: "Aplikasi Android yang menyajikan daftar event Dicoding terkini dengan navigasi tab, pencarian berfilter, favorit, tema gelap/terang, dan pengingat harian.",
+    title: "Dicoding Event – Aplikasi Katalog Event",
+    des: "Aplikasi Android untuk menjelajahi event Dicoding dari REST API, dengan cache offline (Room), favorit, pencarian dengan filter dan riwayat, tema terang/gelap, dan pengingat harian event terdekat. Dibangun dengan Kotlin, MVVM, dan Repository Pattern.",
     img: "/projects/dicoding-event-app/iMockup - iPhone 15 Pro Max (25).webp",
     iconLists: [
       "/skills/mobile/kotlin.svg",
@@ -383,11 +450,35 @@ export const RECENT_PROJECTS: Project[] = [
     sourceCode: "https://github.com/taufiqurrohman132/dicoding-event-android",
     demoVideo: "/projects/dicoding-event-app/demo/demo-dicoding-event.mp4",
     platform: "mobile",
-    platformLabel: "Android (Kotlin)",
+    platformLabel: "Android (Kotlin, XML + Material 3)",
+    problemSolving: [
+      {
+        icon: "wallet",
+        title: "Daftar Event Hilang Saat Koneksi Buruk",
+        problem:
+          "Aplikasi katalog yang hanya bergantung pada jaringan menampilkan layar kosong atau error saat sinyal lemah, padahal pengguna hanya ingin melihat daftar yang sudah pernah dibuka.",
+        solution:
+          "Pola cache-then-network. Data dari API disimpan ke Room, UI selalu mengamati database sebagai sumber data, dan state Loading / Success / Empty / Error / ErrorConnection ditangani lewat Resource sealed class dengan pesan error per kode HTTP.",
+      },
+      {
+        icon: "clock",
+        title: "Event Terlewat & Favorit Hilang Saat Refresh",
+        problem:
+          "Pengguna lupa event yang akan datang, dan menandai favorit bisa tertimpa saat data di-refresh dari server.",
+        solution:
+          "Pengingat harian dengan WorkManager (periodik 1 hari, hanya saat ada koneksi, tidak mengirim ulang di hari yang sama) menampilkan event terdekat. Status favorit dibaca dari database sebelum data lama diganti, sehingga bookmark tetap terjaga setelah sinkronisasi.",
+      },
+      {
+        icon: "chart",
+        title: "Mencari Event Terasa Lambat & Repetitif",
+        solution:
+          "Pencarian dengan filter status (semua/aktif/selesai), riwayat pencarian, pembatalan job pencarian sebelumnya (job?.cancel()), dan fallback ke cache saat koneksi putus.",
+      },
+    ],
     role: "Android Developer",
-    year: "2025",
+    year: "2026",
     overview:
-      "Aplikasi Android untuk submission kelas Dicoding level Intermediate (IDCamp) yang menyajikan daftar event dari API Dicoding. Dibangun dengan Clean Architecture + MVVM dan Repository pattern menggunakan Kotlin, dilengkapi pencarian berfilter (All, Upcoming, Finished), penyimpanan favorit lokal dengan Room, pengingat harian WorkManager, serta preferensi tema via DataStore.",
+      "Aplikasi Android untuk menjelajahi event Dicoding dari REST API, dengan cache offline (Room), favorit, pencarian dengan filter dan riwayat, tema terang/gelap, dan pengingat harian event terdekat. Dibangun dengan Kotlin, MVVM, dan Repository Pattern.",
     highlights: [
       "Bottom Navigation (Aktif/Upcoming, Selesai/Finished, Favorit) dengan Navigation Component",
       "Pencarian event dengan filter kategori (All, Upcoming, Finished) serta indikator loading & error handling",
@@ -408,35 +499,60 @@ export const RECENT_PROJECTS: Project[] = [
       "/projects/dicoding-event-app/thumbnail/iMockup - iPhone 15 Pro Max (20).webp",
       "/projects/dicoding-event-app/thumbnail/iMockup - iPhone 15 Pro Max (33).webp",
     ],
-    tags: ["android", "kotlin", "retrofit", "room", "workmanager"],
+    tags: ["android", "kotlin", "mvvm", "retrofit", "room", "workmanager", "datastore", "material-design"],
     star: {
       goal: "Menyajikan daftar event Dicoding terkini beserta detail, daftar favorit, pencarian, dan pengingat harian dalam aplikasi Android yang responsif.",
       technicalProblem:
         "Event yang sudah pernah dimuat dan daftar favorit harus tetap dapat diakses saat tidak ada koneksi internet, serta perubahan konfigurasi (rotasi layar) tidak boleh menghilangkan state UI.",
     },
     architecture: {
-      codePattern: "Clean Architecture + MVVM (ViewModel, LiveData, Repository Pattern) dengan XML + Material 3",
-      localStorage: "Room Database untuk cache event & favorit, serta DataStore (Preferences) untuk pengaturan tema",
-      networking: "Retrofit untuk mengambil data dari Dicoding Event API dengan penanganan loading & error koneksi",
-      optimization: "WorkManager untuk notifikasi pengingat harian & Glide untuk pemuatan gambar banner event",
+      codePattern:
+        "MVVM + Repository Pattern dengan Dependency Injection manual (Injection + ViewModel Factory), dipisah ke package ui / data (remote, local, repository, di) / background / utils.",
+      localStorage:
+        "Room (entity event + favorit, query reaktif LiveData), DataStore untuk tema, SharedPreferences untuk riwayat pencarian.",
+      networking:
+        "Retrofit + Gson + OkHttp dengan suspend function. Logging interceptor hanya aktif di mode debug, dan base URL dikelola lewat BuildConfig.",
+      optimization:
+        "WorkManager periodik dengan constraint jaringan, notifikasi lewat NotificationHelper, NetworkCallback untuk memantau koneksi, serta shimmer dan Lottie sebagai indikator loading.",
+      labels: ["Arsitektur Kode", "Local Storage & Offline", "Networking & API", "Background & UX"],
+      flow: [
+        { name: "UI Layer", sub: "Activity / Fragment, ViewBinding, Navigation Component" },
+        { name: "ViewModel", sub: "LiveData + Resource state" },
+        { name: "Repository (singleton)", sub: "Injection (manual DI)" },
+        { name: "WorkManager (EventWorker)", sub: "→ NotificationHelper" },
+      ],
+      dataSources: [
+        { name: "Remote: Retrofit + OkHttp", sub: "ApiService" },
+        { name: "Local: Room", sub: "EventDao, FavoritEventDao, DataStore, SharedPreferences" },
+      ],
     },
     biggestChallenge: {
       problem:
-        "Menjaga konsistensi state data event saat berpindah tab (Home, Upcoming, Finished, Favorite) serta memastikan data tetap tersedia ketika perangkat offline.",
+        "Satu layar harus menangani banyak kondisi sekaligus: loading, data kosong, gagal koneksi, error server, dan data lama dari cache, tanpa membuat tampilan berkedip atau menimpa favorit.",
+      cause:
+        "Data bisa datang dari dua sumber (API dan Room) dengan waktu berbeda. Saat refresh, data lama dihapus dan diganti, sehingga status bookmark berisiko hilang, dan error jaringan tidak boleh mengosongkan daftar yang sudah ada.",
       solution:
-        "Menerapkan Repository pattern dengan caching Retrofit + Room sebagai sumber data lokal serta ViewModel + LiveData agar state bertahan saat rotasi layar.",
+        "Repository mengambil API → menyalin status favorit dari database → mengganti data per kategori → UI mengamati LiveData dari Room. Error jaringan hanya dikirim sebagai state, sementara data cache tetap ditampilkan jika ada.",
     },
     results: {
-      stability: "Transisi antar tab navigasi berjalan mulus dengan penanganan error koneksi dan Inspect Code warning < 10.",
-      appSize: "Dibangun dengan XML + Material 3, aset vektor, dan pemuatan gambar efisien menggunakan Glide.",
+      stabilityLabel: "Fungsionalitas",
+      stabilityTag: "Alur Lengkap",
+      stability:
+        "Alur lengkap: Home (carousel), Upcoming, Finished, Detail, Favorit, Pencarian dengan filter, Pengaturan (tema dan pengingat), dan rotasi layar yang menjaga data lewat ViewModel.",
+      scope: {
+        label: "Offline & Error Handling",
+        tag: "Cache + Error Spesifik",
+        note: "Cache lokal dan pesan error spesifik per kondisi (koneksi, 400/403/404/408/500/503, tak terduga).",
+      },
+      appSize: "",
       learnings:
-        "Mengimplementasikan MVVM + Repository pattern, Room Database, DataStore Preferences, dan penjadwalan WorkManager.",
+        "Menerapkan MVVM + Repository dengan sumber data ganda (Retrofit + Room), mengelola state UI dengan sealed class Resource, WorkManager untuk tugas terjadwal, dan DataStore untuk preferensi.",
     },
   },
   {
     id: 4,
-    title: "Tasky Note – Aplikasi Todolist",
-    des: "Aplikasi mobile Todo-List sederhana dalam format list interaktif. Dikembangkan untuk memenuhi submission akhir kelas Membuat Aplikasi Flutter untuk Pemula.",
+    title: "Tasky Note – Aplikasi Todo List Flutter",
+    des: "Aplikasi to-do list Flutter dengan dashboard ringkasan tugas, form tugas lengkap (tanggal, jam mulai/selesai, warna, kategori), dan halaman detail. Dibuat sebagai submission akhir kelas Flutter pemula dan portofolio awal Mobile Developer.",
     img: "/projects/tasky-note-app/iMockup - iPhone 15 Pro Max (14).webp",
     iconLists: [
       "/skills/mobile/Dart.svg",
@@ -445,9 +561,27 @@ export const RECENT_PROJECTS: Project[] = [
     link: "https://github.com/taufiqurrohman132/tasky-note-flutter",
     sourceCode: "https://github.com/taufiqurrohman132/tasky-note-flutter",
     platform: "mobile",
-    platformLabel: "Android (Flutter)",
-    role: "Flutter Developer",
-    year: "2025",
+    platformLabel: "Android / iOS / Web (Flutter, Dart)",
+    problemSolving: [
+      {
+        icon: "chart",
+        title: "Tugas Tercecer Tanpa Gambaran Jelas",
+        problem:
+          "Catatan tugas harian yang tercampur antara yang sudah dan belum selesai membuat pengguna sulit melihat beban kerja hari ini.",
+        solution:
+          "Dashboard ringkasan 4 kartu (Today, Active, End Task, All Task) yang dihitung langsung dari daftar tugas, dengan daftar tugas aktif dan selesai dipisah.",
+      },
+      {
+        icon: "clock",
+        title: "Mengelola Tugas Terlalu Banyak Langkah",
+        problem:
+          "Menandai selesai atau menghapus tugas lewat banyak ketukan terasa lambat.",
+        solution:
+          "Gestur swipe pada kartu untuk menandai selesai, dan swipe pada daftar selesai untuk menghapus. Tiap tugas punya warna dan kategori (task, event, reminder, project) agar mudah dibedakan sekilas.",
+      },
+    ],
+    role: "Mobile Developer",
+    year: "2026",
     overview:
       "Tasky Note adalah aplikasi mobile Todo-List sederhana berbasis Flutter yang dikembangkan untuk memenuhi submission akhir kelas Membuat Aplikasi Flutter untuk Pemula (Dicoding), sekaligus sebagai portofolio awal untuk posisi Mobile Developer. Menyediakan halaman utama daftar tugas, halaman detail tugas, serta halaman tambah tugas dengan DatePicker dan TimePicker.",
     highlights: [
@@ -465,47 +599,94 @@ export const RECENT_PROJECTS: Project[] = [
       "/projects/tasky-note-app/thumbnail/iMockup - iPhone 15 Pro Max (36).webp",
       "/projects/tasky-note-app/thumbnail/iMockup - iPhone 15 Pro Max (37).webp",
     ],
-    tags: ["flutter", "dart", "material-design"],
+    tags: ["flutter", "dart", "material-design", "responsive-ui", "todo-app"],
     star: {
       goal: "Menyediakan aplikasi pengelola daftar tugas harian yang ringan, cepat dibuka, dan mudah dipakai untuk mencatat aktivitas.",
       technicalProblem:
         "Menjaga state daftar tugas tetap sinkron saat pengguna menambah, mencentang selesai, atau menghapus item tanpa rebuild seluruh widget tree.",
     },
     architecture: {
-      codePattern: "Modular Widget Tree dengan pemisahan State Management dan model data Dart",
-      localStorage: "Penyimpanan lokal perangkat agar daftar tugas tetap bertahan saat aplikasi ditutup",
-      networking: "Offline-only (tidak memerlukan koneksi internet untuk operasional harian)",
-      optimization: "ListView.builder untuk lazy rendering daftar tugas & const widget untuk mencegah rebuild berlebih",
+      codePattern:
+        "Struktur sederhana berbasis folder models / pages / widget, dengan widget dipecah per bagian (header, overview, list, form) supaya mudah dibaca.",
+      localStorage:
+        "setState dengan getter turunan (_todoNotes, _doneNotes, todayCount), dan data tugas dikirim antar halaman lewat Navigator.pop(context, Note). Data saat ini tersimpan di memori.",
+      networking:
+        "ConstrainedBox dengan lebar maksimum, grid ringkasan 2 kolom di HP dan 4 kolom di layar lebar, serta SingleChildScrollView agar aman di layar kecil.",
+      optimization:
+        "Material 3/Material widget bawaan (DatePicker, TimePicker, ChoiceChip, Dismissible), format tanggal memakai intl, dan ListView.builder dengan shrinkWrap untuk daftar.",
+      labels: ["Arsitektur Kode", "State & Data", "UI Responsif", "Komponen UI"],
+      flow: [
+        { name: "UI Layer (Pages / Widget)", sub: "HomePage · AddNotePage · NoteDetailPage · NoteItem" },
+        { name: "State Lokal", sub: "StatefulWidget + setState" },
+        { name: "Model", sub: "Note data class" },
+        { name: "List<Note> di Memori", sub: "Penyimpanan sementara" },
+      ],
+      dataSources: [
+        { name: "Navigator push/pop", sub: "Hasil dikirim balik via Navigator.pop" },
+        { name: "Memori (RAM)", sub: "Belum ada penyimpanan permanen" },
+      ],
     },
     biggestChallenge: {
       problem:
-        "Memastikan tampilan halaman detail dan form input tetap nyaman dibaca tanpa overflow pada ukuran layar kecil maupun saat orientasi layar diputar.",
+        "Tampilan harus tetap rapi di berbagai ukuran layar (HP, tablet, web). Overview card dan form mudah overflow atau terlalu melebar di layar lebar.",
+      cause:
+        "Layout awal memakai tinggi dan lebar yang kaku, dan daftar di dalam SingleChildScrollView memicu konflik scroll antar-widget.",
       solution:
-        "Membungkus konten detail dan form dengan SingleChildScrollView serta menggunakan ListView.builder pada daftar tugas utama agar tata letak tetap responsif.",
+        "Menerapkan GridView dengan jumlah kolom adaptif berdasarkan lebar layar dan tinggi kartu tetap, membatasi lebar konten dengan ConstrainedBox, serta memakai shrinkWrap + NeverScrollableScrollPhysics pada daftar bersarang.",
     },
     results: {
-      stability: "Seluruh alur utama (daftar tugas, detail tugas, dan form tambah tugas dengan validasi) berjalan lancar.",
-      appSize: "Build Flutter ringkas memanfaatkan widget Material bawaan dan aset lokal minimal.",
+      stabilityLabel: "Hasil",
+      stabilityTag: "3 Halaman Utama",
+      stability:
+        "Aplikasi berjalan dengan tiga halaman utama (Home, Add Task, Detail), validasi judul, dan interaksi swipe. Platform Android, iOS, dan Web sudah disiapkan oleh Flutter.",
+      scope: {
+        label: "Cakupan",
+        tag: "Fondasi UI & Navigasi",
+        note: "Proyek ini berfokus pada fondasi UI dan navigasi. Penyimpanan permanen dan state management belum diterapkan, dan itu jadi langkah pengembangan berikutnya.",
+      },
+      appSize: "",
       learnings:
-        "Menerapkan widget dasar Flutter (ListView.builder, SingleChildScrollView, DatePicker/TimePicker) serta navigasi antar halaman.",
+        "Dasar Flutter (widget tree, StatefulWidget, Navigator, layout responsif), memecah UI jadi widget kecil, dan menyadari kebutuhan penyimpanan lokal serta state management untuk skala lebih besar.",
     },
   },
   {
     id: 5,
     title: "Cafinity POS – Sistem Manajemen Kafe",
-    des: "Aplikasi web Point of Sale (Kasir) dan Manajemen Cafe modern berbasis Laravel + React SPA: multi-role dashboard, Hold & Resume POS, Live Kitchen Queue, Recipe Costing (HPP), hingga kontrol akses Spatie RBAC.",
+    des: "Aplikasi web Point of Sale dan manajemen kafe berbasis Laravel dan React untuk transaksi kasir, antrean dapur, inventori berbasis resep, pengadaan barang (PO), dan analisis laba (HPP).",
     img: "/projects/cafelion-web/02-dashboard-owner.webp",
     iconLists: [
+      "/skills/laravel.svg",
+      "/skills/php.svg",
       "/skills/react.png",
       "/skills/tailwind.png",
       "/skills/js.png",
       "/skills/mysql.png",
+      "/skills/redis.svg",
     ],
     link: "https://github.com/taufiqurrohman132/cafinity-pos-cafe",
     sourceCode: "https://github.com/taufiqurrohman132/cafinity-pos-cafe",
     demoVideo: "/projects/cafelion-web/demo/demo-cafelion-web.mp4",
     platform: "web",
-    role: "Full-stack Web Developer",
+    platformLabel: "Web (Laravel + React SPA)",
+    problemSolving: [
+      {
+        icon: "clock",
+        title: "Antrean Kasir Macet & Pesanan Tertukar ke Dapur",
+        problem:
+          "Saat ramai, transaksi tertahan karena pelanggan belum siap membayar. Struk kertas ke dapur juga mudah hilang atau terselip, sehingga urutan masak berantakan.",
+        solution:
+          "Fitur Hold & Resume menyimpan keranjang sementara tanpa input ulang. Setiap checkout otomatis membuat tiket di antrean dapur digital (Pending → Preparing → Ready → Completed) lengkap dengan durasi masak dan penanda pesanan terlambat.",
+      },
+      {
+        icon: "chart",
+        title: "Stok Habis Mendadak & Harga Jual Tanpa Dasar",
+        problem:
+          "Bahan baku habis di tengah jam sibuk, dan pemilik menentukan harga tanpa tahu biaya riil per porsi.",
+        solution:
+          "Setiap penjualan mengurangi stok otomatis sesuai gramasi resep dan tercatat di Inventory Log. Modul Recipe Costing menghitung HPP per porsi, sehingga dashboard owner menampilkan estimasi laba dan margin. Notifikasi dikirim saat stok menyentuh batas minimum.",
+      },
+    ],
+    role: "Full-stack Developer",
     year: "2026",
     overview:
       "Cafinity POS adalah platform Point of Sale (Kasir) dan Manajemen Cafe modern berbasis web yang dibangun dengan arsitektur Laravel API Backend (Sanctum + Spatie RBAC) dan React SPA Frontend (React Router DOM v7, Axios, TailwindCSS v4, Chart.js). Dirancang untuk mendigitalisasi operasional harian kafe secara menyeluruh—mulai dari kasir (Hold & Resume, checkout, cetak struk), Live Kitchen Queue real-time, manajemen inventaris & stock opname, pengadaan barang (Purchase Order) via supplier, hingga Recipe Costing (HPP) dan analisis profitabilitas pada Multi-Role Dashboard (Owner, Admin, Cashier).",
@@ -533,35 +714,64 @@ export const RECENT_PROJECTS: Project[] = [
       "/projects/cafelion-web/13-user-directory.webp",
       "/projects/cafelion-web/14-roles-permissions.webp",
     ],
-    tags: ["laravel", "react", "tailwindcss", "mysql", "pos"],
+    tags: ["laravel", "react", "php", "mysql", "redis", "rest-api", "multi-tenant", "rbac"],
     star: {
       goal: "Mendigitalisasi operasional harian kafe dalam satu sistem web terpadu—mulai dari transaksi POS, antrean dapur real-time, inventaris bahan baku, hingga perhitungan HPP dan laporan laba.",
       technicalProblem:
         "Operasional kafe rawan mengalami antrean kasir macet, miskomunikasi struk kertas ke dapur, kebocoran stok bahan baku, dan kurangnya visibilitas HPP serta hak akses antar peran.",
     },
     architecture: {
-      codePattern: "Laravel API Backend (19 API Controllers + Eloquent Models) & React SPA Frontend (React Router DOM v7 + AuthContext)",
-      localStorage: "Database relasional (Eloquent) dengan Spatie Laravel Permission (RBAC) dan pencatatan Audit Log",
-      networking: "REST API Laravel dilindungi middleware auth:sanctum, dikonsumsi via Axios dengan interceptor token otomatis",
-      optimization: "TailwindCSS v4 + HSL design tokens, Chart.js untuk visualisasi metrik, dan modal fixed-height responsif",
+      codePattern:
+        "SPA React dengan backend Laravel 13 sebagai REST API (MVC + Service layer). Dashboard per peran lewat DashboardService, perhitungan HPP lewat RecipeObserver, dan event untuk order baru dan stok menipis.",
+      localStorage:
+        "MySQL/SQLite dengan 37 migrasi, indeks pada kolom filter kritis, serta transaksi database (DB::transaction) agar penjualan, tiket dapur, dan pengurangan stok bersifat atomik.",
+      networking:
+        "Trait BelongsToTenant + TenantScope memisahkan data tiap kafe otomatis, rate limit per tenant, dan matriks hak akses Spatie per role (Owner, Admin, Kasir, Dapur).",
+      optimization:
+        "Queue untuk audit log dan notifikasi, cache Redis, kompresi Gzip, dan query agregasi langsung di level SQL (JOIN) alih-alih memuat model Eloquent.",
+      labels: ["Arsitektur Kode", "Database & Data", "Multi-Tenant & Akses", "Optimasi"],
+      flow: [
+        { name: "React 19 SPA", sub: "Vite, React Router, Axios" },
+        { name: "REST API + Sanctum Token", sub: "Autentikasi berbasis token" },
+        { name: "Laravel Controllers (Api/*)", sub: "+ Spatie Permission" },
+        { name: "Service / Observer / Event / Queue Job", sub: "Logika bisnis & proses latar" },
+        { name: "Eloquent + TenantScope", sub: "Global scope per tenant" },
+      ],
+      dataSources: [
+        { name: "MySQL / SQLite", sub: "Database relasional" },
+        { name: "Redis", sub: "Cache" },
+      ],
     },
     biggestChallenge: {
       problem:
-        "Menjaga konsistensi stok bahan baku, kalkulasi HPP saat harga bahan dari supplier berubah lewat PO, serta mencegah manipulasi transaksi seperti refund fiktif oleh staf.",
+        "Halaman dashboard dan laporan lambat. Pada load test k6 (20 pengguna bersamaan), P95 response time mencapai 14,78 detik dengan throughput hanya 1,23 req/s.",
+      cause:
+        "Perhitungan HPP memuat ribuan TransactionItem ke memori PHP beserta relasinya, bahkan terhitung dua kali. Kolom filter tidak terindeks dan driver cache masih berbasis file.",
       solution:
-        "Mengintegrasikan pemotongan stok otomatis berbasis resep + Inventory Log, kalkulasi ulang HPP otomatis saat penerimaan PO, serta pembatasan aksi sensitif via Spatie RBAC dan Audit Log.",
+        "Perhitungan HPP diganti JOIN + SUM langsung di SQL, hasil analisis margin di-cache 5 menit, indeks ditambahkan, cache dipindah ke Redis, dan audit log serta notifikasi dipindah ke queue. Hasilnya diukur ulang dengan k6.",
+      result:
+        "P95 turun dari 14,78 s menjadi 8,15 s (~45% lebih cepat) dan throughput naik ~1,9×.",
     },
     results: {
-      stability: "19 API controller backend & halaman SPA terintegrasi (Dashboard, POS, Kitchen Queue, Menu/Recipe, Inventory, PO, Reports, RBAC).",
-      appSize: "Seluruh aset pratinjau antarmuka dikompresi ke WebP dan dilengkapi dokumentasi desain sistem, ERD, serta flowchart.",
+      performance: {
+        label: "P95 Response Time",
+        before: "14,78 s",
+        after: "8,15 s",
+        note: "~45% lebih cepat, throughput naik ~1,9×. Optimasi lanjutan tetap berjalan (target <500 ms).",
+        ratioPercent: 55,
+      },
+      stability:
+        "Sekitar 20 suite Feature test untuk API dan E2E Playwright per peran (admin, kasir, dapur, owner), ditambah dokumentasi PRD, ERD, dan flowchart.",
+      stabilityTag: "Teruji E2E",
+      appSize: "",
       learnings:
-        "Merancang arsitektur Laravel Sanctum + React SPA, Spatie RBAC granular, kalkulator HPP otomatis, dan alur Hold & Resume POS.",
+        "Mengukur sebelum mengoptimasi (k6), memodelkan alur resep → stok → HPP, dan merancang multi-tenancy dengan global scope.",
     },
   },
   {
     id: 6,
     title: "NexCash – Pelacak Keuangan Pribadi",
-    des: "Aplikasi manajemen keuangan pribadi Android berbasis Jetpack Compose dan Material 3 untuk mencatat transaksi, anggaran berulang, multi-akun aset, dan statistik keuangan.",
+    des: "Aplikasi manajemen keuangan pribadi Android berbasis Jetpack Compose dan Material 3 untuk mencatat transaksi, anggaran berulang, multi-akun aset, kategori bertingkat, dan statistik keuangan. Seluruh data tersimpan lokal (offline-first).",
     img: "/projects/monic-app/iMockup - iPhone 15 Pro Max (11).webp",
     iconLists: [
       "/skills/mobile/kotlin.svg",
@@ -579,17 +789,25 @@ export const RECENT_PROJECTS: Project[] = [
         icon: "wallet",
         title: "Anggaran Bocor Tanpa Peringatan",
         problem:
-          "Pengguna sering baru sadar pengeluaran melewati batas di akhir bulan karena saldo tersebar di banyak akun dan lupa membuat anggaran baru tiap periode.",
+          "Pengguna baru sadar pengeluaran melewati batas di akhir bulan, dan harus membuat ulang anggaran setiap periode.",
         solution:
-          "Menyatukan pelacakan multi-akun (tunai, bank, e-wallet) dengan anggaran berulang otomatis (lazy period generation) dan pengingat ambang batas 80% serta 100%.",
+          "Anggaran berulang (bulanan, mingguan, kustom) yang periode berikutnya dibuat otomatis saat aplikasi dibuka (lazy period generation), tanpa server. Peringatan muncul saat pemakaian melewati 80% dan 100% per anggaran, dengan pengeluaran subkategori ikut dihitung ke kategori induknya dan pengaturan ambang per anggaran.",
+      },
+      {
+        icon: "shield",
+        title: "Saldo Tersebar di Banyak Akun & Transaksi Rutin Terlupa",
+        problem:
+          "Uang tersebar di tunai, bank, dan e-wallet, sementara tagihan atau pemasukan rutin sering tidak tercatat.",
+        solution:
+          "Multi-akun aset dengan saldo terhitung otomatis, serta transaksi berulang yang dibuat otomatis oleh WorkManager dan memperbarui saldo akun dalam satu transaksi database. Ditambah pengingat harian jika seharian belum mencatat apa pun.",
       },
       {
         icon: "chart",
         title: "Pencatatan Tertunda Saat Offline",
         problem:
-          "Aplikasi yang bergantung pada koneksi internet membuat pencatatan tertunda saat bepergian, sehingga transaksi harian terlewat dan analisis arus kas tidak akurat.",
+          "Aplikasi yang bergantung pada internet membuat pencatatan tertunda saat bepergian.",
         solution:
-          "Dibangun offline-first dengan Room Database, kategori bertingkat, serta grafik Vico dan donut chart untuk melihat perbandingan pemasukan vs pengeluaran secara instan.",
+          "Dibangun offline-first dengan Room. Semua fitur berjalan tanpa jaringan, dengan kategori dan subkategori bertingkat, serta donut chart dan grafik Vico untuk membandingkan alokasi vs realisasi.",
       },
     ],
     platform: "mobile",
@@ -597,7 +815,7 @@ export const RECENT_PROJECTS: Project[] = [
     role: "Android Developer",
     year: "2026",
     overview:
-      "NexCash (Monic) adalah aplikasi manajemen keuangan pribadi offline-first untuk Android yang dibangun dengan Kotlin, Jetpack Compose, dan Material 3 menggunakan arsitektur Clean Architecture + MVVM/MVI (UI → Domain → Data) dengan struktur modul feature-first. Membantu pengguna mencatat transaksi, mengelola multi-akun aset (tunai, tabungan, e-wallet), mengatur kategori bertingkat, memantau anggaran berulang, menjalankan transaksi recurring, serta melihat statistik keuangan lewat grafik Vico dan donut chart.",
+      "NexCash adalah aplikasi manajemen keuangan pribadi offline-first untuk Android yang dibangun dengan Kotlin, Jetpack Compose, dan Material 3 menggunakan Clean Architecture + MVVM dengan struktur modul feature-first. Membantu pengguna mencatat transaksi, mengelola multi-akun aset, mengatur kategori bertingkat, memantau anggaran berulang, menjalankan transaksi berulang, serta melihat statistik keuangan lewat grafik Vico dan donut chart.",
     highlights: [
       "Clean Architecture + MVVM/MVI (StateFlow + Channel effect) dengan struktur feature-based, Hilt DI, dan Room (13 entity, migrasi manual)",
       "Dashboard ringkasan bulanan, grafik Vico, dan donut chart interaktif untuk perbandingan alokasi vs realisasi",
@@ -627,6 +845,7 @@ export const RECENT_PROJECTS: Project[] = [
       "clean-architecture",
       "room",
       "hilt",
+      "workmanager",
     ],
     star: {
       goal: "Aplikasi Android untuk mencatat keuangan harian dan memantau anggaran bulanan, bahkan tanpa internet.",
@@ -634,27 +853,44 @@ export const RECENT_PROJECTS: Project[] = [
         "Saldo multi-akun, kategori bertingkat, dan anggaran berulang harus tetap akurat dan instan tanpa internet, termasuk di perangkat dengan RAM terbatas.",
     },
     architecture: {
-      codePattern: "Clean Architecture + MVVM (UI → Domain → Data) dengan struktur modul feature-first & Hilt DI",
-      localStorage: "Room Database (SQLite) + StateFlow sebagai single source of truth untuk data keuangan offline-first",
-      networking: "Belum memakai API. Arsitektur disiapkan untuk Retrofit/Ktor.",
-      optimization: "Lazy period generation untuk anggaran berulang, Compose stable state, dan grafik Vico yang ringan",
+      codePattern:
+        "Clean Architecture + MVVM dengan pola State/Event/Effect, struktur package feature-first (account, budgets, category, dashboard, notification, statistics, transaction, settings), dan Hilt untuk DI.",
+      localStorage:
+        "Room v5 dengan 13 entity dan 4 migrasi manual, soft delete pada transaksi, serta DataStore untuk pengaturan. Alur data reaktif memakai Kotlin Flow.",
+      networking:
+        "Belum memakai API. Seluruh data lokal, jadi arsitekturnya siap ditambah sumber data jarak jauh di layer Data.",
+      optimization:
+        "Agregasi (SUM, GROUP BY) dilakukan di query SQL, filter bulan memakai rentang epoch agar memanfaatkan index, perhitungan dashboard dijalankan di Dispatchers.Default, snapshot terakhir dashboard dipakai agar frame pertama tidak kosong, dan tombol memakai throttle guard untuk mencegah klik ganda.",
+      flow: [
+        { name: "UI Layer", sub: "Jetpack Compose + Navigation Compose" },
+        { name: "ViewModel", sub: "State / Event / Effect (StateFlow)" },
+        { name: "Domain: UseCase", sub: "Logika bisnis terisolasi" },
+        { name: "Repository", sub: "Interface di Domain, implementasi di Data" },
+        { name: "WorkManager", sub: "Transaksi berulang & pengingat harian" },
+      ],
+      dataSources: [
+        { name: "Room Database", sub: "SQLite, lokal" },
+        { name: "DataStore", sub: "Pengaturan" },
+      ],
     },
     biggestChallenge: {
       problem:
-        "Saat transaksi baru masuk, layar dashboard sempat terasa berat karena statistik pengeluaran, grafik donut, dan progres anggaran dihitung ulang bersamaan.",
+        "Aplikasi berjalan normal saat debug, tetapi langsung force close saat start pada build release (Closed Test) dengan error Cannot find class ... TypeCategory.",
       cause:
-        "Agregasi data masih berjalan berulang di lapisan UI/state tanpa memoize, sehingga satu perubahan transaksi memicu recomposition berlebih pada komponen dashboard.",
+        "Navigation type-safe memuat kelas argumen route lewat refleksi berdasarkan nama lengkap. R8 mengacak nama enum dan kelas @Serializable, sementara aturan ProGuard lama tidak mencakup package model domain.",
       solution:
-        "Memindahkan agregasi ke query Room reaktif + UseCase di Domain layer dengan StateFlow ter-memoize sehingga UI Compose hanya melakukan recomposition pada komponen yang datanya berubah.",
+        "Menambahkan aturan -keep enum, -keepnames untuk kelas @Serializable, dan -keep pada package navigasi. Perbaikan diverifikasi dengan menjalankan varian release secara lokal (installRelease), lalu dicatat di CHANGELOG dan TROUBLESHOOTING.md agar tidak terulang.",
     },
     results: {
-      stability: "Logika bisnis utama diuji dengan unit test (JUnit 4, Mockito, Coroutines Test).",
-      stabilityTag: "Unit Tested",
-      appSize: "Build rilis dikonfigurasi dengan ProGuard/R8 shrinking serta aset vektor SVG/Material 3.",
+      stability:
+        "400+ unit test (use case, ViewModel, mapper, state) memakai JUnit 5, coroutines test, dan fake repository.",
+      stabilityTag: "400+ Unit Test",
+      appSize:
+        "Build rilis memakai R8 shrinking + shrinkResources, aset vektor Material 3, dan 9 lokalisasi bahasa.",
       sizeAfterLabel: "R8 + Vector",
       sizeRatioPercent: 38,
       learnings:
-        "Menerapkan Clean Architecture feature-first di Jetpack Compose, Vico charts, serta lazy period generation untuk anggaran.",
+        "Menerapkan Clean Architecture feature-first di Jetpack Compose, merancang anggaran berulang tanpa server (model series + instance, dicatat di ADR), serta men-debug masalah R8 yang hanya muncul di build release.",
     },
   },
   // =========================================================================

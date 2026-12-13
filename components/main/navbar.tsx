@@ -4,11 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { NAV_LINKS, SOCIALS } from "@/constants";
-import { useRecruiterModal } from "@/context/recruiter-modal-context";
 
 export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { openModal } = useRecruiterModal();
 
   return (
     <div className="navbar-glass fixed top-0 z-50 h-[65px] w-full px-4 md:px-10 shadow-lg shadow-[#2A0E61]/50">
@@ -47,21 +45,8 @@ export const Navbar = () => {
           </div>
         </div>
 
-        {/* Right Action: Recruiter Cheat Sheet & Social Icons */}
+        {/* Right Action: Social Icons */}
         <div className="flex items-center gap-4">
-          {/* Recruiter Summary Trigger Button */}
-          <button
-            onClick={openModal}
-            className="inline-flex items-center gap-2 px-3 py-1.5 md:px-3.5 md:py-1.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-purple-600/90 to-cyan-600/90 hover:from-purple-500 hover:to-cyan-500 border border-white/20 shadow-md shadow-purple-600/30 transition-all duration-300 hover:scale-105 active:scale-95"
-            title="Buka ringkasan 15 detik untuk Rekruter"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span className="whitespace-nowrap">⚡ Ringkasan Rekruter</span>
-          </button>
-
           {/* Social Icons (Desktop only) */}
           <div className="hidden lg:flex flex-row items-center gap-4">
             {SOCIALS.map(({ link, name, icon: Icon }) => (
@@ -106,21 +91,6 @@ export const Navbar = () => {
               </Link>
             ))}
           </div>
-
-          {/* Mobile Recruiter Summary CTA */}
-          <button
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              openModal();
-            }}
-            className="w-full max-w-xs mt-4 py-2.5 px-4 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-purple-600 to-cyan-600 shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2 active:scale-95 transition-transform"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            ⚡ Buka Ringkasan Rekruter
-          </button>
 
           {/* Social Icons */}
           <div className="flex justify-center gap-6 mt-5 pt-4 border-t border-white/10 w-full max-w-xs">
