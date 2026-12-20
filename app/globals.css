@@ -266,12 +266,9 @@ html {
 
 /* Date styling */
 .vertical-timeline-element-date {
-  color: #fff !important;
+  color: #e9d5ff !important;
   font-weight: 600 !important;
-  background: linear-gradient(90deg, #e9d5ff, #a5f3fc) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+  opacity: 1 !important;
   text-shadow: none !important;
   font-size: 14px !important;
   letter-spacing: 0.05em;
@@ -324,9 +321,24 @@ html {
 }
 
 /* Responsive date */
+@media only screen and (max-width: 1169px) {
+  /* Mobile/tablet: periode ditampilkan sebagai badge di dalam kartu */
+  .vertical-timeline-element-date {
+    display: none !important;
+  }
+}
+
 @media only screen and (min-width: 1170px) {
+  /* Desktop: tanggal diposisikan library di luar kartu (di samping ikon), jadi jangan di-clip */
+  .vertical-timeline-element-content {
+    overflow: visible;
+  }
+  .vertical-timeline-element-content::before {
+    border-radius: 26px 26px 0 0;
+  }
   .vertical-timeline-element-date {
     font-size: 16px !important;
+    opacity: 1 !important;
   }
 }
 

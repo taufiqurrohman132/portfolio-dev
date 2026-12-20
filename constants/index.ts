@@ -349,7 +349,7 @@ export const RECENT_PROJECTS: Project[] = [
       },
     ],
     role: "Android Developer",
-    year: "2025",
+    year: "Jul 2025 – Sep 2025",
     overview:
       "Aplikasi Android untuk berbagi cerita berupa foto, deskripsi, dan lokasi. Mendukung autentikasi, daftar cerita dengan infinite scroll dan cache offline (Paging 3 + RemoteMediator), peta lokasi cerita, widget layar utama, dan 7 bahasa. Dibangun dengan Kotlin dan MVVM.",
     highlights: [
@@ -476,7 +476,7 @@ export const RECENT_PROJECTS: Project[] = [
       },
     ],
     role: "Android Developer",
-    year: "2026",
+    year: "Feb 2025 – Mei 2025",
     overview:
       "Aplikasi Android untuk menjelajahi event Dicoding dari REST API, dengan cache offline (Room), favorit, pencarian dengan filter dan riwayat, tema terang/gelap, dan pengingat harian event terdekat. Dibangun dengan Kotlin, MVVM, dan Repository Pattern.",
     highlights: [
@@ -581,7 +581,7 @@ export const RECENT_PROJECTS: Project[] = [
       },
     ],
     role: "Mobile Developer",
-    year: "2026",
+    year: "Des 2025 – Jan 2026",
     overview:
       "Tasky Note adalah aplikasi mobile Todo-List sederhana berbasis Flutter yang dikembangkan untuk memenuhi submission akhir kelas Membuat Aplikasi Flutter untuk Pemula (Dicoding), sekaligus sebagai portofolio awal untuk posisi Mobile Developer. Menyediakan halaman utama daftar tugas, halaman detail tugas, serta halaman tambah tugas dengan DatePicker dan TimePicker.",
     highlights: [
@@ -687,7 +687,7 @@ export const RECENT_PROJECTS: Project[] = [
       },
     ],
     role: "Full-stack Developer",
-    year: "2026",
+    year: "Mei 2026 – Jun 2026",
     overview:
       "Cafinity POS adalah platform Point of Sale (Kasir) dan Manajemen Cafe modern berbasis web yang dibangun dengan arsitektur Laravel API Backend (Sanctum + Spatie RBAC) dan React SPA Frontend (React Router DOM v7, Axios, TailwindCSS v4, Chart.js). Dirancang untuk mendigitalisasi operasional harian kafe secara menyeluruh—mulai dari kasir (Hold & Resume, checkout, cetak struk), Live Kitchen Queue real-time, manajemen inventaris & stock opname, pengadaan barang (Purchase Order) via supplier, hingga Recipe Costing (HPP) dan analisis profitabilitas pada Multi-Role Dashboard (Owner, Admin, Cashier).",
     highlights: [
@@ -801,19 +801,19 @@ export const RECENT_PROJECTS: Project[] = [
         solution:
           "Multi-akun aset dengan saldo terhitung otomatis, serta transaksi berulang yang dibuat otomatis oleh WorkManager dan memperbarui saldo akun dalam satu transaksi database. Ditambah pengingat harian jika seharian belum mencatat apa pun.",
       },
-      {
-        icon: "chart",
-        title: "Pencatatan Tertunda Saat Offline",
-        problem:
-          "Aplikasi yang bergantung pada internet membuat pencatatan tertunda saat bepergian.",
-        solution:
-          "Dibangun offline-first dengan Room. Semua fitur berjalan tanpa jaringan, dengan kategori dan subkategori bertingkat, serta donut chart dan grafik Vico untuk membandingkan alokasi vs realisasi.",
-      },
+      // {
+      //   icon: "chart",
+      //   title: "Pencatatan Tertunda Saat Offline",
+      //   problem:
+      //     "Aplikasi yang bergantung pada internet membuat pencatatan tertunda saat bepergian.",
+      //   solution:
+      //     "Dibangun offline-first dengan Room. Semua fitur berjalan tanpa jaringan, dengan kategori dan subkategori bertingkat, serta donut chart dan grafik Vico untuk membandingkan alokasi vs realisasi.",
+      // },
     ],
     platform: "mobile",
     platformLabel: "Android (Kotlin)",
     role: "Android Developer",
-    year: "2026",
+    year: "Jul 2026 – Nov 2026",
     overview:
       "NexCash adalah aplikasi manajemen keuangan pribadi offline-first untuk Android yang dibangun dengan Kotlin, Jetpack Compose, dan Material 3 menggunakan Clean Architecture + MVVM dengan struktur modul feature-first. Membantu pengguna mencatat transaksi, mengelola multi-akun aset, mengatur kategori bertingkat, memantau anggaran berulang, menjalankan transaksi berulang, serta melihat statistik keuangan lewat grafik Vico dan donut chart.",
     highlights: [

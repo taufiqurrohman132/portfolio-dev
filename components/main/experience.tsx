@@ -76,7 +76,11 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
     <VerticalTimelineElement
       contentStyle={{ color: "#fff", borderRadius: "26px", boxShadow: "none" }}
       contentArrowStyle={{ borderRight: "7px solid rgba(168, 85, 247, 0.3)" }}
-      date={experience.date}
+      date={
+        <span className="inline-flex items-center px-3 py-1 rounded-full bg-purple-500/10 border border-purple-400/30 text-purple-200 text-[14px] font-medium whitespace-nowrap">
+          {experience.date}
+        </span>
+      }
       iconStyle={{ background: experience.iconBg }}
       icon={
         <div className="flex justify-center items-center w-full h-full">
@@ -105,13 +109,24 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
           <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-white to-cyan-300 text-[24px] font-bold">
             {experience.title}
           </h3>
-          <div className="inline-flex items-center mt-2 px-3 py-1 rounded-full bg-white/5 border border-white/10">
-            <p
-              className="text-cyan-300/90 text-[14px] font-semibold"
-              style={{ margin: 0 }}
-            >
-              {experience.company_name}
-            </p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/5 border border-white/10">
+              <p
+                className="text-cyan-300/90 text-[14px] font-semibold"
+                style={{ margin: 0 }}
+              >
+                {experience.company_name}
+              </p>
+            </div>
+            {/* Mobile/tablet; di desktop periode ada di samping ikon timeline */}
+            <div className="inline-flex items-center px-3 py-1 rounded-full bg-purple-500/10 border border-purple-400/30 min-[1170px]:hidden">
+              <p
+                className="text-purple-200 text-[13px] font-medium"
+                style={{ margin: 0 }}
+              >
+                {experience.date}
+              </p>
+            </div>
           </div>
         </div>
 

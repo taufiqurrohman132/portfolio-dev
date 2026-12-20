@@ -6,10 +6,20 @@ import { InDevProjectCard } from "@/components/sub/in-dev-project-card";
 import { PinContainer } from "@/components/ui/3d-pin";
 import { RECENT_PROJECTS } from "@/constants";
 
+const MONTHS = ["jan", "feb", "mar", "apr", "mei", "jun", "jul", "agu", "sep", "okt", "nov", "des"];
+
+/** Parse tanggal mulai dari label periode, mis. "Jul 2026 – Des 2026" → nilai sortable. */
+const startOf = (period?: string) => {
+  const m = period?.match(/([A-Za-z]{3})?\s*(\d{4})/);
+  if (!m) return 0;
+  const month = Math.max(MONTHS.indexOf((m[1] ?? "").toLowerCase()), 0);
+  return Number(m[2]) * 12 + month;
+};
+
 export const RecentProjects = () => {
   const deployedProjects = RECENT_PROJECTS.filter(
     (project) => project.status !== "in-development"
-  );
+  ).sort((a, b) => startOf(b.year) - startOf(a.year));
   const inDevProjects = RECENT_PROJECTS.filter(
     (project) => project.status === "in-development"
   );
@@ -23,7 +33,7 @@ export const RecentProjects = () => {
 
       {/* gap-y-2 + wrapper setinggi card (calc vh + konten) supaya jarak antar card rapat & konstan di semua ukuran layar */}
       <div className=" flex flex-wrap items-center justify-center gap-x-24 gap-y-2 p-4 ">
-        {deployedProjects.map(({ id, des, iconLists, img, title, thumbnailPhones }) => (
+        {deployedProjects.map(({ id, des, iconLists, img, title, thumbnailPhones, year }) => (
             <div
               key={id}
               className="flex h-[calc(30vh_+_14rem)] w-[90vw] items-center justify-center sm:h-[calc(40vh_+_14rem)] sm:w-[570px] lg:h-[calc(40vh_+_19rem)]"
@@ -47,6 +57,12 @@ export const RecentProjects = () => {
                       sizes="(max-width: 640px) 80vw, 570px"
                       className="object-cover"
                     />
+
+                    {year && (
+                      <span className="absolute right-3 top-3 z-20 rounded-full border border-purple-400/40 bg-black/60 px-4 py-1.5 text-sm font-semibold text-purple-100 backdrop-blur-sm sm:text-[15px]">
+                        {year}
+                      </span>
+                    )}
 
                     {/* Centered dual phone mockups when provided, otherwise a centered tilted preview */}
                     {thumbnailPhones && thumbnailPhones.length > 0 ? (
