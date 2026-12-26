@@ -550,106 +550,6 @@ export const RECENT_PROJECTS: Project[] = [
     },
   },
   {
-    id: 4,
-    title: "Tasky Note – Aplikasi Todo List Flutter",
-    des: "Aplikasi to-do list Flutter dengan dashboard ringkasan tugas, form tugas lengkap (tanggal, jam mulai/selesai, warna, kategori), dan halaman detail. Dibuat sebagai submission akhir kelas Flutter pemula dan portofolio awal Mobile Developer.",
-    img: "/projects/tasky-note-app/iMockup - iPhone 15 Pro Max (14).webp",
-    iconLists: [
-      "/skills/mobile/Dart.svg",
-      "/skills/mobile/Flutter.svg",
-    ],
-    link: "https://github.com/taufiqurrohman132/tasky-note-flutter",
-    sourceCode: "https://github.com/taufiqurrohman132/tasky-note-flutter",
-    platform: "mobile",
-    platformLabel: "Android / iOS / Web (Flutter, Dart)",
-    problemSolving: [
-      {
-        icon: "chart",
-        title: "Tugas Tercecer Tanpa Gambaran Jelas",
-        problem:
-          "Catatan tugas harian yang tercampur antara yang sudah dan belum selesai membuat pengguna sulit melihat beban kerja hari ini.",
-        solution:
-          "Dashboard ringkasan 4 kartu (Today, Active, End Task, All Task) yang dihitung langsung dari daftar tugas, dengan daftar tugas aktif dan selesai dipisah.",
-      },
-      {
-        icon: "clock",
-        title: "Mengelola Tugas Terlalu Banyak Langkah",
-        problem:
-          "Menandai selesai atau menghapus tugas lewat banyak ketukan terasa lambat.",
-        solution:
-          "Gestur swipe pada kartu untuk menandai selesai, dan swipe pada daftar selesai untuk menghapus. Tiap tugas punya warna dan kategori (task, event, reminder, project) agar mudah dibedakan sekilas.",
-      },
-    ],
-    role: "Mobile Developer",
-    year: "Des 2025 – Jan 2026",
-    overview:
-      "Tasky Note adalah aplikasi mobile Todo-List sederhana berbasis Flutter yang dikembangkan untuk memenuhi submission akhir kelas Membuat Aplikasi Flutter untuk Pemula (Dicoding), sekaligus sebagai portofolio awal untuk posisi Mobile Developer. Menyediakan halaman utama daftar tugas, halaman detail tugas, serta halaman tambah tugas dengan DatePicker dan TimePicker.",
-    highlights: [
-      "Halaman Utama dengan ListView.builder yang bersih, responsif, dan click handler ke halaman detail",
-      "Halaman Detail menampilkan judul, deskripsi, tanggal, waktu, status, dan warna dengan SingleChildScrollView",
-      "Halaman Add Todo dilengkapi TextField, DatePicker, TimePicker, pilihan warna & kategori, serta validasi input",
-      "Struktur proyek Flutter yang rapi dengan pemisahan widget, model data, dan halaman",
-    ],
-    screenshots: [
-      "/projects/tasky-note-app/iMockup - iPhone 15 Pro Max (14).webp",
-      "/projects/tasky-note-app/iMockup - iPhone 15 Pro Max (15).webp",
-      "/projects/tasky-note-app/iMockup - iPhone 15 Pro Max (16).webp",
-    ],
-    thumbnailPhones: [
-      "/projects/tasky-note-app/thumbnail/iMockup - iPhone 15 Pro Max (36).webp",
-      "/projects/tasky-note-app/thumbnail/iMockup - iPhone 15 Pro Max (37).webp",
-    ],
-    tags: ["flutter", "dart", "material-design", "responsive-ui", "todo-app"],
-    star: {
-      goal: "Menyediakan aplikasi pengelola daftar tugas harian yang ringan, cepat dibuka, dan mudah dipakai untuk mencatat aktivitas.",
-      technicalProblem:
-        "Menjaga state daftar tugas tetap sinkron saat pengguna menambah, mencentang selesai, atau menghapus item tanpa rebuild seluruh widget tree.",
-    },
-    architecture: {
-      codePattern:
-        "Struktur sederhana berbasis folder models / pages / widget, dengan widget dipecah per bagian (header, overview, list, form) supaya mudah dibaca.",
-      localStorage:
-        "setState dengan getter turunan (_todoNotes, _doneNotes, todayCount), dan data tugas dikirim antar halaman lewat Navigator.pop(context, Note). Data saat ini tersimpan di memori.",
-      networking:
-        "ConstrainedBox dengan lebar maksimum, grid ringkasan 2 kolom di HP dan 4 kolom di layar lebar, serta SingleChildScrollView agar aman di layar kecil.",
-      optimization:
-        "Material 3/Material widget bawaan (DatePicker, TimePicker, ChoiceChip, Dismissible), format tanggal memakai intl, dan ListView.builder dengan shrinkWrap untuk daftar.",
-      labels: ["Arsitektur Kode", "State & Data", "UI Responsif", "Komponen UI"],
-      flow: [
-        { name: "UI Layer (Pages / Widget)", sub: "HomePage · AddNotePage · NoteDetailPage · NoteItem" },
-        { name: "State Lokal", sub: "StatefulWidget + setState" },
-        { name: "Model", sub: "Note data class" },
-        { name: "List<Note> di Memori", sub: "Penyimpanan sementara" },
-      ],
-      dataSources: [
-        { name: "Navigator push/pop", sub: "Hasil dikirim balik via Navigator.pop" },
-        { name: "Memori (RAM)", sub: "Belum ada penyimpanan permanen" },
-      ],
-    },
-    biggestChallenge: {
-      problem:
-        "Tampilan harus tetap rapi di berbagai ukuran layar (HP, tablet, web). Overview card dan form mudah overflow atau terlalu melebar di layar lebar.",
-      cause:
-        "Layout awal memakai tinggi dan lebar yang kaku, dan daftar di dalam SingleChildScrollView memicu konflik scroll antar-widget.",
-      solution:
-        "Menerapkan GridView dengan jumlah kolom adaptif berdasarkan lebar layar dan tinggi kartu tetap, membatasi lebar konten dengan ConstrainedBox, serta memakai shrinkWrap + NeverScrollableScrollPhysics pada daftar bersarang.",
-    },
-    results: {
-      stabilityLabel: "Hasil",
-      stabilityTag: "3 Halaman Utama",
-      stability:
-        "Aplikasi berjalan dengan tiga halaman utama (Home, Add Task, Detail), validasi judul, dan interaksi swipe. Platform Android, iOS, dan Web sudah disiapkan oleh Flutter.",
-      scope: {
-        label: "Cakupan",
-        tag: "Fondasi UI & Navigasi",
-        note: "Proyek ini berfokus pada fondasi UI dan navigasi. Penyimpanan permanen dan state management belum diterapkan, dan itu jadi langkah pengembangan berikutnya.",
-      },
-      appSize: "",
-      learnings:
-        "Dasar Flutter (widget tree, StatefulWidget, Navigator, layout responsif), memecah UI jadi widget kecil, dan menyadari kebutuhan penyimpanan lokal serta state management untuk skala lebih besar.",
-    },
-  },
-  {
     id: 5,
     title: "Cafinity POS – Sistem Manajemen Kafe",
     des: "Aplikasi web Point of Sale dan manajemen kafe berbasis Laravel dan React untuk transaksi kasir, antrean dapur, inventori berbasis resep, pengadaan barang (PO), dan analisis laba (HPP).",
@@ -765,7 +665,7 @@ export const RECENT_PROJECTS: Project[] = [
       stabilityTag: "Teruji E2E",
       appSize: "",
       learnings:
-        "Mengukur sebelum mengoptimasi (k6), memodelkan alur resep → stok → HPP, dan merancang multi-tenancy dengan global scope.",
+        "Menggunakan AI secara terarah untuk mempercepat implementasi fitur kompleks (POS, inventaris, dan HPP), lalu memverifikasi bottleneck serta keakuratan alurnya melalui profiling dan pengujian terstruktur.",
     },
   },
   {
@@ -890,7 +790,108 @@ export const RECENT_PROJECTS: Project[] = [
       sizeAfterLabel: "R8 + Vector",
       sizeRatioPercent: 38,
       learnings:
-        "Menerapkan Clean Architecture feature-first di Jetpack Compose, merancang anggaran berulang tanpa server (model series + instance, dicatat di ADR), serta men-debug masalah R8 yang hanya muncul di build release.",
+        "Menerapkan Clean Architecture feature-first di Jetpack Compose, serta men-debug masalah R8 yang hanya muncul di build release.",
+        // , merancang anggaran berulang tanpa server (model series + instance, dicatat di ADR)
+    },
+  },
+  {
+    id: 4,
+    title: "Tasky Note – Aplikasi Todo List Flutter",
+    des: "Aplikasi to-do list Flutter dengan dashboard ringkasan tugas, form tugas lengkap (tanggal, jam mulai/selesai, warna, kategori), dan halaman detail. Dibuat sebagai submission akhir kelas Flutter pemula dan portofolio awal Mobile Developer.",
+    img: "/projects/tasky-note-app/iMockup - iPhone 15 Pro Max (14).webp",
+    iconLists: [
+      "/skills/mobile/Dart.svg",
+      "/skills/mobile/Flutter.svg",
+    ],
+    link: "https://github.com/taufiqurrohman132/tasky-note-flutter",
+    sourceCode: "https://github.com/taufiqurrohman132/tasky-note-flutter",
+    platform: "mobile",
+    platformLabel: "Android / iOS / Web (Flutter, Dart)",
+    problemSolving: [
+      {
+        icon: "chart",
+        title: "Tugas Tercecer Tanpa Gambaran Jelas",
+        problem:
+          "Catatan tugas harian yang tercampur antara yang sudah dan belum selesai membuat pengguna sulit melihat beban kerja hari ini.",
+        solution:
+          "Dashboard ringkasan 4 kartu (Today, Active, End Task, All Task) yang dihitung langsung dari daftar tugas, dengan daftar tugas aktif dan selesai dipisah.",
+      },
+      {
+        icon: "clock",
+        title: "Mengelola Tugas Terlalu Banyak Langkah",
+        problem:
+          "Menandai selesai atau menghapus tugas lewat banyak ketukan terasa lambat.",
+        solution:
+          "Gestur swipe pada kartu untuk menandai selesai, dan swipe pada daftar selesai untuk menghapus. Tiap tugas punya warna dan kategori (task, event, reminder, project) agar mudah dibedakan sekilas.",
+      },
+    ],
+    role: "Mobile Developer",
+    year: "Des 2025 – Jan 2026",
+    overview:
+      "Tasky Note adalah aplikasi mobile Todo-List sederhana berbasis Flutter yang dikembangkan untuk memenuhi submission akhir kelas Membuat Aplikasi Flutter untuk Pemula (Dicoding), sekaligus sebagai portofolio awal untuk posisi Mobile Developer. Menyediakan halaman utama daftar tugas, halaman detail tugas, serta halaman tambah tugas dengan DatePicker dan TimePicker.",
+    highlights: [
+      "Halaman Utama dengan ListView.builder yang bersih, responsif, dan click handler ke halaman detail",
+      "Halaman Detail menampilkan judul, deskripsi, tanggal, waktu, status, dan warna dengan SingleChildScrollView",
+      "Halaman Add Todo dilengkapi TextField, DatePicker, TimePicker, pilihan warna & kategori, serta validasi input",
+      "Struktur proyek Flutter yang rapi dengan pemisahan widget, model data, dan halaman",
+    ],
+    screenshots: [
+      "/projects/tasky-note-app/iMockup - iPhone 15 Pro Max (14).webp",
+      "/projects/tasky-note-app/iMockup - iPhone 15 Pro Max (15).webp",
+      "/projects/tasky-note-app/iMockup - iPhone 15 Pro Max (16).webp",
+    ],
+    thumbnailPhones: [
+      "/projects/tasky-note-app/thumbnail/iMockup - iPhone 15 Pro Max (36).webp",
+      "/projects/tasky-note-app/thumbnail/iMockup - iPhone 15 Pro Max (37).webp",
+    ],
+    tags: ["flutter", "dart", "material-design", "responsive-ui", "todo-app"],
+    star: {
+      goal: "Menyediakan aplikasi pengelola daftar tugas harian yang ringan, cepat dibuka, dan mudah dipakai untuk mencatat aktivitas.",
+      technicalProblem:
+        "Menjaga state daftar tugas tetap sinkron saat pengguna menambah, mencentang selesai, atau menghapus item tanpa rebuild seluruh widget tree.",
+    },
+    architecture: {
+      codePattern:
+        "Struktur sederhana berbasis folder models / pages / widget, dengan widget dipecah per bagian (header, overview, list, form) supaya mudah dibaca.",
+      localStorage:
+        "setState dengan getter turunan (_todoNotes, _doneNotes, todayCount), dan data tugas dikirim antar halaman lewat Navigator.pop(context, Note). Data saat ini tersimpan di memori.",
+      networking:
+        "ConstrainedBox dengan lebar maksimum, grid ringkasan 2 kolom di HP dan 4 kolom di layar lebar, serta SingleChildScrollView agar aman di layar kecil.",
+      optimization:
+        "Material 3/Material widget bawaan (DatePicker, TimePicker, ChoiceChip, Dismissible), format tanggal memakai intl, dan ListView.builder dengan shrinkWrap untuk daftar.",
+      labels: ["Arsitektur Kode", "State & Data", "UI Responsif", "Komponen UI"],
+      flow: [
+        { name: "UI Layer (Pages / Widget)", sub: "HomePage · AddNotePage · NoteDetailPage · NoteItem" },
+        { name: "State Lokal", sub: "StatefulWidget + setState" },
+        { name: "Model", sub: "Note data class" },
+        { name: "List<Note> di Memori", sub: "Penyimpanan sementara" },
+      ],
+      dataSources: [
+        { name: "Navigator push/pop", sub: "Hasil dikirim balik via Navigator.pop" },
+        { name: "Memori (RAM)", sub: "Belum ada penyimpanan permanen" },
+      ],
+    },
+    biggestChallenge: {
+      problem:
+        "Tampilan harus tetap rapi di berbagai ukuran layar (HP, tablet, web). Overview card dan form mudah overflow atau terlalu melebar di layar lebar.",
+      cause:
+        "Layout awal memakai tinggi dan lebar yang kaku, dan daftar di dalam SingleChildScrollView memicu konflik scroll antar-widget.",
+      solution:
+        "Menerapkan GridView dengan jumlah kolom adaptif berdasarkan lebar layar dan tinggi kartu tetap, membatasi lebar konten dengan ConstrainedBox, serta memakai shrinkWrap + NeverScrollableScrollPhysics pada daftar bersarang.",
+    },
+    results: {
+      stabilityLabel: "Hasil",
+      stabilityTag: "3 Halaman Utama",
+      stability:
+        "Aplikasi berjalan dengan tiga halaman utama (Home, Add Task, Detail), validasi judul, dan interaksi swipe. Platform Android, iOS, dan Web sudah disiapkan oleh Flutter.",
+      scope: {
+        label: "Cakupan",
+        tag: "Fondasi UI & Navigasi",
+        note: "Proyek ini berfokus pada fondasi UI dan navigasi. Penyimpanan permanen dan state management belum diterapkan, dan itu jadi langkah pengembangan berikutnya.",
+      },
+      appSize: "",
+      learnings:
+        "Dasar Flutter (widget tree, StatefulWidget, Navigator, layout responsif), memecah UI jadi widget kecil, dan menyadari kebutuhan penyimpanan lokal serta state management untuk skala lebih besar.",
     },
   },
   // =========================================================================
