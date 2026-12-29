@@ -15,7 +15,6 @@ import {
   FaDatabase,
   FaDownload,
   FaExternalLinkAlt,
-  FaGooglePlay,
   FaLayerGroup,
   FaNetworkWired,
   FaShieldAlt,
@@ -25,6 +24,7 @@ import {
 import { RxGithubLogo } from "react-icons/rx";
 
 import { ActionButton } from "@/components/sub/action-button";
+import { GooglePlayColorIcon } from "@/components/sub/google-play-icon";
 import { ProjectCarousel } from "@/components/sub/project-carousel";
 import { DemoVideo } from "@/components/sub/demo-video";
 import { ScrollToTop } from "@/components/sub/scroll-to-top";
@@ -276,6 +276,15 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
             </div>
           )}
 
+          {project.storeUrl && (
+            <div className="mb-5 flex justify-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/45 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-200">
+                <GooglePlayColorIcon className="h-3.5 w-3.5" />
+                Published · Play Store
+              </span>
+            </div>
+          )}
+
           {extra.appIcon && (
             <div className="mb-5 flex justify-center">
               <Image
@@ -325,9 +334,10 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
           <div className="flex flex-wrap items-center justify-center gap-3">
             {project.storeUrl && (
               <ActionButton
-                title="Play Store / App Store"
+                title="Google Play"
                 href={project.storeUrl}
-                icon={<FaGooglePlay className="h-3.5 w-3.5" />}
+                variant="playstore"
+                icon={<GooglePlayColorIcon className="h-4 w-4" />}
               />
             )}
             {hasSource && (
@@ -751,9 +761,10 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             {project.storeUrl && (
               <ActionButton
-                title="Play Store / App Store"
+                title="Google Play"
                 href={project.storeUrl}
-                icon={<FaGooglePlay className="h-3.5 w-3.5" />}
+                variant="playstore"
+                icon={<GooglePlayColorIcon className="h-4 w-4" />}
               />
             )}
             {hasSource && (

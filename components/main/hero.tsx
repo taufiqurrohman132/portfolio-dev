@@ -39,23 +39,29 @@ export const Hero = () => {
 
   return (
     <div ref={sectionRef} className="relative flex flex-col h-full w-full">
-      {/* Desktop: video background | Mobile: lightweight gradient */}
+      {/* Desktop: video background (dark) | soft radial aura (light) | Mobile: lightweight gradient */}
       {!isMobile ? (
-       <video
-  ref={videoRef}
-  muted
-  loop
-  playsInline
-  preload="metadata"
-  className="absolute top-[-300px] left-0 w-full h-full object-cover -z-20 gpu-layer"
-  style={{
-    transform: "scaleY(-1)",
-  }}
->
-  <source src="/videos/blackhole.webm" type="video/webm" />
-</video>
+        <>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-20 block dark:hidden bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.16),_rgba(34,211,238,0.08)_45%,_transparent_75%)]"
+          />
+          <video
+            ref={videoRef}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="hidden dark:block absolute top-[-300px] left-0 w-full h-full object-cover -z-20 gpu-layer"
+            style={{
+              transform: "scaleY(-1)",
+            }}
+          >
+            <source src="/videos/blackhole.webm" type="video/webm" />
+          </video>
+        </>
       ) : (
-        <div className="absolute inset-0 -z-20 bg-gradient-to-b from-[#0a0a1a] via-[#030014] to-[#030014]" />
+        <div className="absolute inset-0 -z-20 bg-gradient-to-b from-purple-100/70 via-[#f8f7ff] to-[#f8f7ff] dark:from-[#0a0a1a] dark:via-[#030014] dark:to-[#030014]" />
       )}
 
       <HeroContent isMobile={isMobile} />

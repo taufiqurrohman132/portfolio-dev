@@ -11,6 +11,8 @@ type ActionButtonProps = {
   external?: boolean;
   /** Explains why the button is disabled (tooltip + screen readers). */
   disabledReason?: string;
+  /** Visual emphasis variant. */
+  variant?: "default" | "playstore";
   className?: string;
 };
 
@@ -24,14 +26,17 @@ export const ActionButton = ({
   icon,
   external = true,
   disabledReason = "Not available yet",
+  variant = "default",
   className,
 }: ActionButtonProps) => {
   const available = Boolean(href);
+  const isPlayStore = variant === "playstore";
 
   const inner = (innerClassName?: string) => (
     <span
       className={cn(
-        "relative z-10 inline-flex h-full w-full min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-slate-950 px-7 text-center text-sm font-medium backdrop-blur-3xl",
+        "relative z-10 inline-flex h-full w-full min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-7 text-center text-sm font-medium backdrop-blur-3xl",
+        isPlayStore ? "bg-black font-semibold" : "bg-slate-950",
         innerClassName
       )}
     >
@@ -68,16 +73,27 @@ export const ActionButton = ({
       target={external ? "_blank" : undefined}
       rel={external ? "noreferrer noopener" : undefined}
       className={cn(
-        "group relative isolate inline-flex h-12 w-full max-w-full overflow-hidden rounded-lg p-px text-center transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60 md:w-60",
+        "group relative isolate inline-flex h-12 w-full max-w-full overflow-hidden rounded-lg p-px text-center transition focus:outline-none focus-visible:ring-2 md:w-60",
+        isPlayStore
+          ? "shadow-[0_0_25px_rgba(16,185,129,0.28)] hover:shadow-[0_0_32px_rgba(16,185,129,0.42)] focus-visible:ring-emerald-400/70"
+          : "focus-visible:ring-purple-500/60",
         className
       )}
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-[-1000%] z-0 animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"
+        className={cn(
+          "pointer-events-none absolute inset-[-1000%] z-0 animate-[spin_2s_linear_infinite]",
+          isPlayStore
+            ? "bg-[conic-gradient(from_90deg_at_50%_50%,#34D399_0%,#06B6D4_50%,#34D399_100%)]"
+            : "bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"
+        )}
       />
       {inner(
-        "cursor-pointer text-white transition-colors duration-300 group-hover:bg-[#0a0a1f]"
+        cn(
+          "cursor-pointer text-white transition-colors duration-300",
+          isPlayStore ? "group-hover:bg-[#051410]" : "group-hover:bg-[#0a0a1f]"
+        )
       )}
     </Link>
   );

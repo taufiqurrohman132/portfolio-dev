@@ -318,7 +318,7 @@ export const About = () => {
                       <span className="text-purple-300 font-semibold">Android Developer di PT Teknologi Sunan Drajat</span>{" "}
                       (Jan–Mar 2026) serta sedang menempuh studi{" "}
                       <span className="text-purple-300 font-semibold">Teknik Informatika di Universitas Islam Lamongan</span>{" "}
-                      (IPK 3.64/4.00). Aktif mengembangkan aplikasi keuangan offline Monic (NexCash)
+                      (IPK 3.64/4.00). Aktif mengembangkan aplikasi keuangan offline Monic
                       dengan Compose, MVI, Room, dan WorkManager, serta mencari peluang sebagai{" "}
                       <span className="text-purple-300 font-semibold">Junior Android Developer</span>.
                     </span>

@@ -6,6 +6,7 @@ import { Footer } from "@/components/main/footer";
 import { Navbar } from "@/components/main/navbar";
 import { Stars } from "@/components/main/stars";
 import { siteConfig } from "@/config";
+import { ThemeProvider } from "@/context/theme-context";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
@@ -20,25 +21,32 @@ const cedarville = Cedarville_Cursive({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#030014",
+  themeColor: "#f8f7ff",
 };
 
 export const metadata: Metadata = siteConfig;
 
+const themeInitScript = `(function(){try{var t=localStorage.getItem('portfolio-theme');var d=t==='dark';document.documentElement.classList.toggle('dark',d);document.documentElement.dataset.theme=d?'dark':'light';}catch(e){}})();`;
+
 export default function RootLayout({ children }: PropsWithChildren) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
         className={cn(
-          "bg-[#030014] overflow-y-scroll overflow-x-hidden antialiased",
+          "bg-[#f8f7ff] text-slate-900 dark:bg-[#030014] dark:text-white transition-colors duration-300 overflow-y-scroll overflow-x-hidden antialiased",
           inter.className,
           cedarville.variable
         )}
       >
-        <Stars />
-        <Navbar />
-        {children}
-        <Footer />
+        <ThemeProvider>
+          <Stars />
+          <Navbar />
+          {children}
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

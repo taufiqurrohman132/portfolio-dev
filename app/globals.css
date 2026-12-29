@@ -81,7 +81,18 @@ html {
 
 /* Glass navbar tetap aktif di mobile tanpa ikut utility backdrop yang dinonaktifkan
    oleh optimasi mobile di bawah. */
-.navbar-glass {
+html:not(.dark) .navbar-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(248, 247, 255, 0.76) 100%
+  );
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+html.dark .navbar-glass {
   background: linear-gradient(
     180deg,
     rgba(15, 10, 42, 0.72) 0%,
@@ -93,7 +104,10 @@ html {
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .navbar-glass {
+  html:not(.dark) .navbar-glass {
+    background: rgba(255, 255, 255, 0.96);
+  }
+  html.dark .navbar-glass {
     background: rgba(3, 0, 20, 0.92);
   }
 }
@@ -556,4 +570,117 @@ html {
 
 .animate-pulse-slow {
   animation: pulse-slow 4s ease-in-out infinite;
+}
+
+/* ============================================
+   LIGHT THEME (DEFAULT) OVERRIDES
+   ============================================ */
+html:not(.dark) .Welcome-box {
+  background: rgba(124, 58, 237, 0.08);
+  box-shadow: inset 0 -4px 10px rgba(124, 58, 237, 0.12);
+}
+
+html:not(.dark) .Welcome-text {
+  background: linear-gradient(90deg, #6d28d9 0%, #4f46e5 50%, #0891b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Typography overrides for light mode (excluding gradient text) */
+html:not(.dark) .text-white:not(.text-transparent) {
+  color: #0f172a;
+}
+html:not(.dark) .text-gray-100,
+html:not(.dark) .text-gray-200,
+html:not(.dark) .text-zinc-200 {
+  color: #1e293b;
+}
+html:not(.dark) .text-gray-300,
+html:not(.dark) .text-zinc-300,
+html:not(.dark) .text-purple-100,
+html:not(.dark) .text-purple-200 {
+  color: #334155;
+}
+html:not(.dark) .text-gray-400,
+html:not(.dark) .text-zinc-400,
+html:not(.dark) .text-zinc-500,
+html:not(.dark) .text-\[\#BEC1DD\],
+html:not(.dark) .text-white\/60,
+html:not(.dark) .text-white\/65,
+html:not(.dark) .text-white\/70,
+html:not(.dark) .text-white\/75,
+html:not(.dark) .text-white\/80 {
+  color: #475569;
+}
+html:not(.dark) .text-white\/50,
+html:not(.dark) .text-white\/55 {
+  color: #64748b;
+}
+html:not(.dark) .text-purple-300 {
+  color: #7c3aed;
+}
+html:not(.dark) .text-cyan-300 {
+  color: #0891b2;
+}
+
+/* Preserve light text inside intentionally dark surfaces (buttons, dark pills, mockups) */
+html:not(.dark) [class*="bg-black"] .text-white,
+html:not(.dark) [class*="bg-black"].text-white,
+html:not(.dark) [class*="bg-slate-950"] .text-white,
+html:not(.dark) [class*="bg-slate-950"].text-white,
+html:not(.dark) [class*="bg-\[\#070a1c\]"] .text-white,
+html:not(.dark) [class*="bg-\[\#070a1c\]"] .text-purple-100,
+html:not(.dark) [class*="bg-black\/"] .text-purple-100,
+html:not(.dark) [class*="bg-black\/"] .text-emerald-200,
+html:not(.dark) [class*="bg-black\/"] .text-white {
+  color: #ffffff;
+}
+html:not(.dark) [class*="bg-black\/"] .text-emerald-200 {
+  color: #a7f3d0;
+}
+
+/* Card & container surfaces in light mode */
+html:not(.dark) .border-white\/10,
+html:not(.dark) .border-white\/15,
+html:not(.dark) .border-white\/\[0\.08\],
+html:not(.dark) .border-white\/\[0\.2\] {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html:not(.dark) .bg-white\/5,
+html:not(.dark) .bg-white\/\[0\.03\],
+html:not(.dark) .bg-white\/\[0\.04\],
+html:not(.dark) .bg-white\/\[0\.05\] {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+html:not(.dark) .bg-\[\#13102b\]\/80,
+html:not(.dark) .bg-\[\#0c0a1f\]\/70,
+html:not(.dark) .bg-\[\#0e0924\]\/95,
+html:not(.dark) .bg-\[\#0b071e\],
+html:not(.dark) .bg-\[\#09071a\] {
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+/* Timeline (Experience) in light mode */
+html:not(.dark) .vertical-timeline::before {
+  background: rgba(124, 58, 237, 0.25);
+}
+html:not(.dark) .vertical-timeline-element-content {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(124, 58, 237, 0.18) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06) !important;
+  color: #1e293b !important;
+}
+html:not(.dark) .vertical-timeline-element-content-arrow {
+  border-right-color: rgba(124, 58, 237, 0.25) !important;
+}
+
+/* Certificate card in light mode */
+html:not(.dark) .certificate-card {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(124, 58, 237, 0.2) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
 }

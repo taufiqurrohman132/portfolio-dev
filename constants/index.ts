@@ -420,21 +420,7 @@ export const RECENT_PROJECTS: Project[] = [
         "Paging 3 dengan RemoteMediator dan Room, Google Maps + lokasi, App Widget, kompresi gambar untuk upload, lokalisasi runtime, serta menguji Paging dengan fake PagingData.",
     },
   },
-  // {
-  //   id: 2,
-  //   title: "Fintrack - Personal Finance App",
-  //   des: "A personal finance tracking app with transaction management, categories, and analytics built using MVVM architecture.",
-  //   img: "/projects/fintrack.png",
-  //   iconLists: [
-  //     "/skills/kotlin.png",
-  //     "/skills/room.png",
-  //     "/skills/datastore.png",
-  //     "/skills/hilt.png",
-  //     "/skills/android.png"
-  //   ],
-  //   link: "https://github.com/taufiqurrohman132/finance-tracker-android",
-  //   sourceCode: "https://github.com/taufiqurrohman132/finance-tracker-android",
-  // },
+
   {
     id: 3,
     title: "Dicoding Event – Aplikasi Katalog Event",
@@ -670,7 +656,7 @@ export const RECENT_PROJECTS: Project[] = [
   },
   {
     id: 6,
-    title: "NexCash – Pelacak Keuangan Pribadi",
+    title: "Monic – Pelacak Keuangan Pribadi",
     des: "Aplikasi manajemen keuangan pribadi Android berbasis Jetpack Compose dan Material 3 untuk mencatat transaksi, anggaran berulang, multi-akun aset, kategori bertingkat, dan statistik keuangan. Seluruh data tersimpan lokal (offline-first).",
     img: "/projects/monic-app/iMockup - iPhone 15 Pro Max (11).webp",
     iconLists: [
@@ -682,7 +668,7 @@ export const RECENT_PROJECTS: Project[] = [
     ],
     link: "https://github.com/taufiqurrohman132/nexcash-tracker-android",
     sourceCode: "https://github.com/taufiqurrohman132/nexcash-tracker-android",
-    apkUrl: "https://github.com/taufiqurrohman132/nexcash-tracker-android/releases",
+    storeUrl: "https://play.google.com/store/apps/details?id=com.monic.app",
     demoVideo: "/projects/monic-app/demo/monic-demo.mp4",
     problemSolving: [
       {
@@ -715,7 +701,7 @@ export const RECENT_PROJECTS: Project[] = [
     role: "Android Developer",
     year: "Jul 2026 – Nov 2026",
     overview:
-      "NexCash adalah aplikasi manajemen keuangan pribadi offline-first untuk Android yang dibangun dengan Kotlin, Jetpack Compose, dan Material 3 menggunakan Clean Architecture + MVVM dengan struktur modul feature-first. Membantu pengguna mencatat transaksi, mengelola multi-akun aset, mengatur kategori bertingkat, memantau anggaran berulang, menjalankan transaksi berulang, serta melihat statistik keuangan lewat grafik Vico dan donut chart.",
+      "Monic adalah aplikasi manajemen keuangan pribadi offline-first untuk Android yang dibangun dengan Kotlin, Jetpack Compose, dan Material 3 menggunakan Clean Architecture + MVVM dengan struktur modul feature-first. Membantu pengguna mencatat transaksi, mengelola multi-akun aset, mengatur kategori bertingkat, memantau anggaran berulang, menjalankan transaksi berulang, serta melihat statistik keuangan lewat grafik Vico dan donut chart.",
     highlights: [
       "Clean Architecture + MVVM/MVI (StateFlow + Channel effect) dengan struktur feature-based, Hilt DI, dan Room (13 entity, migrasi manual)",
       "Dashboard ringkasan bulanan, grafik Vico, dan donut chart interaktif untuk perbandingan alokasi vs realisasi",

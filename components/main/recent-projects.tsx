@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaLocationArrow } from "react-icons/fa6";
 
+import { GooglePlayColorIcon } from "@/components/sub/google-play-icon";
 import { InDevProjectCard } from "@/components/sub/in-dev-project-card";
 import { PinContainer } from "@/components/ui/3d-pin";
 import { RECENT_PROJECTS } from "@/constants";
@@ -33,7 +34,7 @@ export const RecentProjects = () => {
 
       {/* gap-y-2 + wrapper setinggi card (calc vh + konten) supaya jarak antar card rapat & konstan di semua ukuran layar */}
       <div className=" flex flex-wrap items-center justify-center gap-x-24 gap-y-2 p-4 ">
-        {deployedProjects.map(({ id, des, iconLists, img, title, thumbnailPhones, year }) => (
+        {deployedProjects.map(({ id, des, iconLists, img, storeUrl, title, thumbnailPhones, year }) => (
             <div
               key={id}
               className="flex h-[calc(30vh_+_14rem)] w-[90vw] items-center justify-center sm:h-[calc(40vh_+_14rem)] sm:w-[570px] lg:h-[calc(40vh_+_19rem)]"
@@ -57,6 +58,13 @@ export const RecentProjects = () => {
                       sizes="(max-width: 640px) 80vw, 570px"
                       className="object-cover"
                     />
+
+                    {storeUrl && (
+                      <span className="absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/45 bg-black/75 px-3.5 py-1.5 text-xs font-semibold text-emerald-200 backdrop-blur-sm sm:text-[13px]">
+                        <GooglePlayColorIcon className="h-3.5 w-3.5" />
+                        Published · Play Store
+                      </span>
+                    )}
 
                     {year && (
                       <span className="absolute right-3 top-3 z-20 rounded-full border border-purple-400/40 bg-black/60 px-4 py-1.5 text-sm font-semibold text-purple-100 backdrop-blur-sm sm:text-[15px]">
