@@ -35,7 +35,6 @@ export const HeroContent = ({ isMobile = false }: HeroContentProps) => {
         <motion.div
           variants={slideInFromTop}
           className="Welcome-box py-[8px] px-[12px] border border-[#7042f88b] opacity-[0.9] inline-flex items-center"
-          style={{ willChange: "transform, opacity" }}
         >
           <SparklesIcon className="text-[#b49bff] mr-[10px] h-5 w-5" />
           <h1 className="Welcome-text text-[13px]">
@@ -47,7 +46,6 @@ export const HeroContent = ({ isMobile = false }: HeroContentProps) => {
         <motion.div
           variants={slideInFromLeft(delayHeading)}
           className="flex flex-col gap-3 mt-4 text-3xl md:text-5xl lg:text-6xl font-bold text-white max-w-[650px] w-auto h-auto"
-          style={{ willChange: "transform, opacity" }}
         >
           <span className="text-sm md:text-base font-normal text-gray-300">
             👋 Halo, saya Taufiqur Rohman
@@ -65,7 +63,6 @@ export const HeroContent = ({ isMobile = false }: HeroContentProps) => {
         <motion.div
           variants={slideInFromLeft(delayCta)}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mt-4 md:mt-8"
-          style={{ willChange: "transform, opacity" }}
         >
           <Link href="#projects" className="inline-block">
             <MagicButton

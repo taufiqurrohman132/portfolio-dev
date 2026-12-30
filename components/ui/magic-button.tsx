@@ -33,7 +33,7 @@ export const MagicButton = ({
       />
       <span
         className={cn(
-          "btn-luxury-sheen btn-luxury-sheen-inverted relative z-10 inline-flex h-full w-full min-w-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-black px-7 text-sm font-semibold text-white backdrop-blur-3xl transition-colors duration-300 group-hover:bg-[#071126] dark:bg-white dark:text-slate-950 dark:group-hover:bg-blue-50",
+          "btn-luxury-sheen btn-luxury-sheen-inverted relative z-10 inline-flex h-full w-full min-w-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-black px-7 text-sm font-semibold text-white transition-colors duration-300 group-hover:bg-[#071126] dark:bg-white dark:text-slate-950 dark:group-hover:bg-blue-50",
           otherClasses
         )}
       >

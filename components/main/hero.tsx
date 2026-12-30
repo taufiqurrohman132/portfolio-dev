@@ -9,10 +9,11 @@ export const Hero = () => {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
   // Pause video when offscreen to save GPU
@@ -47,7 +48,7 @@ export const Hero = () => {
           loop
           playsInline
           preload="metadata"
-          className="absolute top-[-300px] left-0 w-full h-full object-cover -z-20 gpu-layer opacity-90 [mask-image:radial-gradient(ellipse_70%_55%_at_50%_58%,_black_30%,_transparent_75%)] dark:opacity-100 dark:[mask-image:none]"
+          className="absolute top-[-300px] left-0 w-full h-full object-cover -z-20 gpu-layer opacity-80 mix-blend-multiply [filter:brightness(0.92)_contrast(1.2)_invert(1)_hue-rotate(180deg)] dark:opacity-100 dark:mix-blend-normal dark:[filter:none]"
           style={{
             transform: "scaleY(-1)",
           }}

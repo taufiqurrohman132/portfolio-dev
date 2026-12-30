@@ -35,7 +35,7 @@ export const ActionButton = ({
   const inner = (innerClassName?: string) => (
     <span
       className={cn(
-        "relative z-10 inline-flex h-full w-full min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-center text-sm font-medium backdrop-blur-3xl",
+        "relative z-10 inline-flex h-full w-full min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-center text-sm font-medium",
         available &&
           (isPlayStore
             ? "btn-luxury-sheen btn-luxury-sheen-inverted"

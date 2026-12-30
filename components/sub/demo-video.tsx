@@ -70,7 +70,7 @@ export const DemoVideo = ({ src, width = 4066, height = 2160 }: DemoVideoProps) 
         ref={videoRef}
         src={src}
         playsInline
-        preload="auto"
+        preload="metadata"
         width={width}
         height={height}
         controls

@@ -18,7 +18,9 @@ export const StarBackground = (props: PointsProps) => {
   const sphere = useMemo(() => {
     const count = getParticleCount();
     if (count === 0) return new Float32Array(0);
-    return random.inSphere(new Float32Array(count * 3), { radius: 1.2 });
+    return random.inSphere(new Float32Array(count * 3), {
+      radius: 1.2,
+    }) as Float32Array;
   }, []);
 
   // Accumulate rotation in refs to avoid state updates
@@ -41,7 +43,7 @@ export const StarBackground = (props: PointsProps) => {
       <Points
         ref={ref}
         stride={3}
-        positions={new Float32Array(sphere)}
+        positions={sphere}
         frustumCulled
         {...props}
       >
@@ -95,7 +97,7 @@ export const StarsCanvas = () => {
             typeof window !== "undefined" ? window.devicePixelRatio : 1,
             1.5 // cap DPR to 1.5 max
           )}
-          gl={{ antialias: false, alpha: false }}
+          gl={{ antialias: false, alpha: false, powerPreference: "low-power" }}
           style={{ pointerEvents: "none" }}
         >
           <Suspense fallback={null}>

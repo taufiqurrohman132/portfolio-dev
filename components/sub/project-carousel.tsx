@@ -114,7 +114,10 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
                     alt={altFor(i)}
                     fill
                     sizes="(max-width: 640px) 200px, (max-width: 768px) 245px, 275px"
-                    className="object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.65)]"
+                    className={cn(
+                      "object-contain",
+                      isCurrent && "drop-shadow-[0_20px_40px_rgba(0,0,0,0.65)]"
+                    )}
                     priority={isCurrent}
                   />
                 </div>
