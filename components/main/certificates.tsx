@@ -15,7 +15,7 @@ export const Certificates = () => {
         <motion.div variants={textVariant()}>
           <h1 className="heading text-white">
             Sertifikat{" "}
-            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-600">
+            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600 dark:from-purple-400 dark:to-blue-400">
               Profesional
             </span>
           </h1>

@@ -186,12 +186,12 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
 
       {/* Controls — touch-friendly di mobile; dot penuh tetap digunakan di desktop. */}
       {showControls && (
-        <div className="mt-5 flex w-full items-center justify-between gap-2.5 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-2 sm:mt-6 sm:w-auto sm:flex-none sm:justify-center sm:gap-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
+        <div className="mt-5 flex w-full items-center justify-between gap-2.5 sm:mt-6 sm:w-auto sm:flex-none sm:justify-center sm:gap-4">
           <button
             type="button"
             aria-label="Previous screenshot"
             onClick={() => step(-1)}
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/60 transition hover:border-purple-500/50 hover:bg-purple-500/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-purple-500/50 hover:bg-purple-500/10 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7ff] dark:border-white/10 dark:bg-white/5 dark:text-white/60 dark:hover:bg-purple-500/15 dark:hover:text-white dark:focus-visible:ring-purple-400 dark:focus-visible:ring-offset-[#030014]"
           >
             <FaArrowLeft className="h-5 w-5" />
           </button>
@@ -208,10 +208,10 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
                     aria-current={i === current}
                     onClick={() => goTo(i)}
                     className={cn(
-                      "h-2 touch-manipulation rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60",
+                      "h-2 touch-manipulation rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7ff] dark:focus-visible:ring-purple-400 dark:focus-visible:ring-offset-[#030014]",
                       i === current
                         ? "w-5 bg-gradient-to-r from-purple-500 to-blue-600"
-                        : "w-2 bg-white/20 hover:bg-white/40"
+                        : "w-2 bg-slate-300 hover:bg-slate-400 dark:bg-white/20 dark:hover:bg-white/40"
                     )}
                   />
                 ))}
@@ -224,7 +224,7 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
                 aria-valuemax={count}
                 aria-valuenow={current + 1}
                 aria-valuetext={`${current + 1} of ${count}`}
-                className="h-1.5 w-full max-w-40 overflow-hidden rounded-full bg-white/10"
+                className="h-1.5 w-full max-w-40 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10"
               >
                 <span
                   className="block h-full rounded-full bg-gradient-to-r from-purple-500 to-blue-600 transition-[width] duration-300"
@@ -235,10 +235,10 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
 
             <span
               aria-live="polite"
-              className="text-[11px] font-medium tabular-nums text-white/40"
+              className="text-[11px] font-medium tabular-nums text-slate-500 dark:text-white/40"
             >
-              <span className="text-white/80">{String(current + 1).padStart(2, "0")}</span>
-              <span className="mx-1 text-white/20">/</span>
+              <span className="text-slate-900 dark:text-white/80">{String(current + 1).padStart(2, "0")}</span>
+              <span className="mx-1 text-slate-300 dark:text-white/20">/</span>
               {String(count).padStart(2, "0")}
             </span>
           </div>
@@ -254,20 +254,20 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
                   aria-current={i === current}
                   onClick={() => goTo(i)}
                   className={cn(
-                    "h-2 touch-manipulation rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60",
+                    "h-2 touch-manipulation rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7ff] dark:focus-visible:ring-purple-400 dark:focus-visible:ring-offset-[#030014]",
                     i === current
                       ? "w-6 bg-gradient-to-r from-purple-500 to-blue-600"
-                      : "w-2 bg-white/20 hover:bg-white/40"
+                      : "w-2 bg-slate-300 hover:bg-slate-400 dark:bg-white/20 dark:hover:bg-white/40"
                   )}
                 />
               ))}
             </div>
 
-            <span className="text-[11px] font-medium tabular-nums text-white/40">
-              <span className="text-white/80">
+            <span className="text-[11px] font-medium tabular-nums text-slate-500 dark:text-white/40">
+              <span className="text-slate-900 dark:text-white/80">
                 {String(current + 1).padStart(2, "0")}
               </span>
-              <span className="mx-1 text-white/20">/</span>
+              <span className="mx-1 text-slate-300 dark:text-white/20">/</span>
               {String(count).padStart(2, "0")}
             </span>
           </div>
@@ -276,7 +276,7 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
             type="button"
             aria-label="Next screenshot"
             onClick={() => step(1)}
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/60 transition hover:border-blue-600/50 hover:bg-blue-600/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/60"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-blue-600/50 hover:bg-blue-600/10 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7ff] dark:border-white/10 dark:bg-white/5 dark:text-white/60 dark:hover:bg-blue-600/15 dark:hover:text-white dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-[#030014]"
           >
             <FaArrowRight className="h-5 w-5" />
           </button>

@@ -54,7 +54,7 @@ export const HeroContent = ({ isMobile = false }: HeroContentProps) => {
           </span>
           <span>
             Membangun{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-600">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600 dark:from-purple-400 dark:to-blue-400">
               aplikasi Android
             </span>{" "}
             skalabel dengan arsitektur modern.

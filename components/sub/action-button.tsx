@@ -67,7 +67,7 @@ export const ActionButton = ({
           aria-hidden
           className="pointer-events-none absolute inset-[-1000%] z-0 bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"
         />
-        {inner("cursor-not-allowed text-white/60")}
+        {inner("cursor-not-allowed text-slate-400 dark:text-white/60")}
         <span className="sr-only">{disabledReason}</span>
       </span>
     );

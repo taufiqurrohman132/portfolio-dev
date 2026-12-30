@@ -29,7 +29,7 @@ export const RecentProjects = () => {
     <section id="projects" className="py-20">
       <h1 className="heading text-slate-900 dark:text-white">
         Kumpulan{" "}
-        <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-600">projek pilihan</span>
+        <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600 dark:from-purple-400 dark:to-blue-400">projek pilihan</span>
       </h1>
 
       {/* gap-y-2 + wrapper setinggi card (calc vh + konten) supaya jarak antar card rapat & konstan di semua ukuran layar */}
@@ -148,7 +148,7 @@ export const RecentProjects = () => {
                   <div className="flex items-center justify-center">
                     <Link
                       href={`/projects/${id}`}
-                      className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-600 md:text-xs lg:text-xl"
+                      className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600 dark:from-purple-400 dark:to-blue-400 md:text-xs lg:text-xl"
                     >
                       Lihat Detail
                     </Link>
@@ -167,7 +167,7 @@ export const RecentProjects = () => {
           <div className="mb-10 flex flex-col items-center text-center">
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white md:text-3xl">
               Sedang dalam{" "}
-              <span className="bg-gradient-to-r from-purple-500 to-blue-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-purple-600 to-blue-600 dark:from-purple-400 dark:to-blue-400 bg-clip-text text-transparent">
                 Pengembangan
               </span>
             </h2>

@@ -106,13 +106,13 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
 
         {/* Title */}
         <div className="relative z-10">
-          <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-600 dark:from-purple-300 dark:via-white dark:to-blue-500 text-[24px] font-bold">
+          <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-600 dark:from-purple-300 dark:via-white dark:to-blue-400 text-[24px] font-bold">
             {experience.title}
           </h3>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-blue-600/10 dark:bg-white/5 border border-blue-600/25 dark:border-white/10">
               <p
-                className="text-blue-700 dark:text-blue-500/90 text-[14px] font-semibold"
+                className="text-blue-700 dark:text-blue-400 text-[14px] font-semibold"
                 style={{ margin: 0 }}
               >
                 {experience.company_name}
@@ -156,7 +156,7 @@ export const Experience = () => {
         <motion.div variants={textVariant()}>
           <h1 className="heading text-white mb-20">
             Perjalanan &amp;{" "}
-            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-600">Pengalaman Kerja</span>
+            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600 dark:from-purple-400 dark:to-blue-400">Pengalaman Kerja</span>
           </h1>
         </motion.div>
 

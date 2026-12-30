@@ -178,7 +178,7 @@ export const About = () => {
           </p>
           <h1 className="heading text-white mb-16">
             Tentang{" "}
-            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-violet-400 to-blue-500">
+            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-violet-600 to-blue-600 dark:from-purple-400 dark:via-violet-400 dark:to-blue-400">
               Saya
             </span>
           </h1>
@@ -289,7 +289,7 @@ export const About = () => {
                     variants={isMobile ? undefined : fadeIn("left", "tween", 0.4, 0.8)}
                     className="space-y-2"
                   >
-                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-violet-600 to-blue-600 dark:from-purple-400 dark:via-violet-400 dark:to-blue-500">
+                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-violet-600 to-blue-600 dark:from-purple-400 dark:via-violet-400 dark:to-blue-400">
                       Taufiqurrohman
                     </h2>
                     <div className="flex items-center justify-center lg:justify-start gap-3">

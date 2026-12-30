@@ -252,7 +252,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
         >
           <Link
             href="/#projects"
-            className="group inline-flex items-center gap-2 text-sm text-white/50 transition hover:text-white"
+            className="group -ml-2 inline-flex items-center gap-2 rounded-lg px-2 py-1 text-sm text-slate-600 transition hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7ff] dark:text-white/60 dark:hover:text-white dark:focus-visible:ring-purple-400 dark:focus-visible:ring-offset-[#030014]"
           >
             <FaArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
             Kembali ke projek
@@ -268,7 +268,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
         >
           {project.status === "in-development" && (
             <div className="mb-5 flex justify-center">
-              <span className="inline-flex items-center rounded-full border border-[#7042f88b] bg-[#7042f81a] px-4 py-1.5 text-xs font-medium text-blue-500">
+              <span className="inline-flex items-center rounded-full border border-purple-300 bg-purple-100/80 px-4 py-1.5 text-xs font-medium text-purple-800 dark:border-[#7042f88b] dark:bg-[#7042f81a] dark:text-blue-400">
                 Dalam Pengembangan
                 {typeof project.progress === "number" &&
                   ` · ${project.progress}%`}
@@ -297,11 +297,11 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
             </div>
           )}
 
-          <h1 className="text-center text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+          <h1 className="text-center text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl md:text-5xl">
             {project.title}
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-sm text-white/60 lg:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-sm text-slate-600 dark:text-white/60 lg:text-lg">
             {project.des}
           </p>
 
@@ -363,25 +363,25 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/50">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-white/55">
             {project.role && (
               <span>
-                Peran: <strong className="text-white/80">{project.role}</strong>
+                Peran: <strong className="text-slate-900 dark:text-white/85">{project.role}</strong>
               </span>
             )}
             {project.year && (
               <span>
-                Tahun: <strong className="text-white/80">{project.year}</strong>
+                Tahun: <strong className="text-slate-900 dark:text-white/85">{project.year}</strong>
               </span>
             )}
             <span>
               Platform:{" "}
-              <strong className="text-white/80">
+              <strong className="text-slate-900 dark:text-white/85">
                 {platformLabel}
               </strong>
             </span>
             {!hasSource && (
-              <span className="text-amber-300/70">· Repositori Privat</span>
+              <span className="text-amber-700 dark:text-amber-300/80">· Repositori Privat</span>
             )}
           </div>
         </section>
@@ -413,13 +413,13 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
         {project.problemSolving && project.problemSolving.length > 0 && (
           <section
             aria-label="Problem solving bisnis dan aplikasi"
-            className="js-case-section mt-24 border-t border-white/10 pt-16"
+            className="js-case-section mt-24 border-t border-slate-200/80 pt-16 dark:border-white/10"
           >
             <div className="mx-auto mb-12 max-w-3xl text-center">
-              <p className="text-sm font-medium text-blue-500">
+              <p className="text-sm font-medium text-blue-600 dark:text-blue-500">
                 Problem Solving
               </p>
-              <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
                 Masalah nyata yang diselesaikan aplikasi.
               </h2>
             </div>
@@ -434,7 +434,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                 return (
                   <article
                     key={item.title}
-                    className="js-stagger-item flex flex-col rounded-3xl border border-slate-200/90 bg-white p-7 shadow-[0_14px_36px_rgba(15,23,42,0.06)] backdrop-blur-md transition-colors hover:border-blue-500/50 dark:border-white/15 dark:bg-gradient-to-b dark:from-[#130d2e]/85 dark:via-[#0c081d]/90 dark:to-[#080514]/95 dark:shadow-[0_20px_60px_rgba(0,0,0,0.55)] dark:hover:border-[#7042f8]/50 sm:p-8"
+                    className="js-stagger-item flex flex-col rounded-3xl border border-slate-200/90 bg-white p-7 shadow-[0_14px_36px_rgba(15,23,42,0.06)] backdrop-blur-md transition-colors hover:border-blue-500/50 dark:border-white/15 dark:bg-[#0c081d] dark:bg-gradient-to-b dark:from-[#130d2e]/85 dark:via-[#0c081d]/90 dark:to-[#080514]/95 dark:shadow-[0_20px_60px_rgba(0,0,0,0.55)] dark:hover:border-[#7042f8]/50 sm:p-8"
                   >
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#ff4d6d]/35 bg-[#ff4d6d]/15 text-[#ff4d6d]">
                       <Icon className="h-5 w-5" />
@@ -470,13 +470,13 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
         {archItems.length > 0 && (
           <section
             aria-label="Pendekatan Teknis & Arsitektur"
-            className="js-case-section mt-24 border-t border-white/10 pt-16"
+            className="js-case-section mt-24 border-t border-slate-200/80 pt-16 dark:border-white/10"
           >
             <div className="mx-auto mb-12 max-w-3xl text-center">
-              <p className="text-sm font-medium text-blue-500">
+              <p className="text-sm font-medium text-blue-600 dark:text-blue-500">
                 Pendekatan Teknis &amp; Arsitektur
               </p>
-              <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
                 Dirancang modular, responsif, dan ringan di memori.
               </h2>
             </div>
@@ -499,7 +499,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                       className="js-stagger-item flex gap-5"
                     >
                       <div className="flex flex-col items-center">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#7042f88b] bg-[#7042f81a] text-sm font-semibold text-blue-500 shadow-[0_0_20px_rgba(112,66,248,0.25)]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-purple-300 bg-purple-100/80 text-sm font-semibold text-purple-700 shadow-[0_0_20px_rgba(112,66,248,0.18)] dark:border-[#7042f88b] dark:bg-[#7042f81a] dark:text-blue-400 dark:shadow-[0_0_20px_rgba(112,66,248,0.25)]">
                           {idx + 1}
                         </span>
                         {!isLast && (
@@ -511,11 +511,11 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                       </div>
 
                       <div className={isLast ? "pb-0 pt-1" : "pb-8 pt-1"}>
-                        <h3 className="flex items-center gap-2.5 text-base font-semibold text-white sm:text-lg">
-                          <span className="text-blue-500">{item.icon}</span>
+                        <h3 className="flex items-center gap-2.5 text-base font-semibold text-slate-900 dark:text-white sm:text-lg">
+                          <span className="text-blue-600 dark:text-blue-500">{item.icon}</span>
                           {item.title}
                         </h3>
-                        <p className="mt-2 text-[15px] leading-relaxed text-zinc-400">
+                        <p className="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-zinc-400">
                           {item.description}
                         </p>
                       </div>
@@ -531,18 +531,18 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
         {project.biggestChallenge && (
           <section
             aria-label="Tantangan Terbesar dan Solusi"
-            className="js-case-section mt-24 border-t border-white/10 pt-16"
+            className="js-case-section mt-24 border-t border-slate-200/80 pt-16 dark:border-white/10"
           >
             <div className="mx-auto mb-12 max-w-3xl text-center">
-              <p className="text-sm font-medium text-blue-500">
+              <p className="text-sm font-medium text-blue-600 dark:text-blue-500">
                 Tantangan Terbesar &amp; Solusi
               </p>
-              <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
                 Menelusuri akar masalah hingga solusi teknis.
               </h2>
             </div>
 
-            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_14px_36px_rgba(15,23,42,0.06)] backdrop-blur-md dark:border-white/15 dark:bg-gradient-to-b dark:from-[#130d2e]/85 dark:via-[#0c081d]/90 dark:to-[#080514]/95 dark:shadow-[0_20px_60px_rgba(0,0,0,0.55)] sm:p-8">
+            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_14px_36px_rgba(15,23,42,0.06)] backdrop-blur-md dark:border-white/15 dark:bg-[#0c081d] dark:bg-gradient-to-b dark:from-[#130d2e]/85 dark:via-[#0c081d]/90 dark:to-[#080514]/95 dark:shadow-[0_20px_60px_rgba(0,0,0,0.55)] sm:p-8">
               <div
                 className={`js-stagger-grid grid gap-6 ${
                   challenge.cause ? "lg:grid-cols-3" : "lg:grid-cols-2"
@@ -615,33 +615,33 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
         {project.results && (
           <section
             aria-label="Hasil dan pembelajaran"
-            className="js-case-section border-t border-white/10 py-16 md:py-24"
+            className="js-case-section border-t border-slate-200/80 py-16 dark:border-white/10 md:py-24"
           >
             <div className="mx-auto mb-14 max-w-3xl text-center">
-              <p className="text-sm font-medium text-blue-500">
+              <p className="text-sm font-medium text-blue-600 dark:text-blue-500">
                 Hasil &amp; Pembelajaran
               </p>
-              <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
                 Dampak performa, efisiensi, dan hal baru yang dipelajari.
               </h2>
             </div>
 
             <div className="space-y-14">
               {/* Baris Atas: Display Numbers + Visual Proportion Bar (tanpa kartu) */}
-              <div className="js-stagger-grid grid gap-12 border-t border-white/10 pt-10 md:grid-cols-2 md:gap-14">
+              <div className="js-stagger-grid grid gap-12 border-t border-slate-200/80 pt-10 dark:border-white/10 md:grid-cols-2 md:gap-14">
                 {/* Stabilitas */}
                 <div
                   className={`js-stagger-item ${
                     project.results.performance ? "md:order-2" : ""
                   }`}
                 >
-                  <p className="text-sm font-medium text-zinc-400">
+                  <p className="text-sm font-medium text-slate-500 dark:text-zinc-400">
                     {project.results.stabilityLabel ?? "Stabilitas"}
                   </p>
-                  <p className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                  <p className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
                     {project.results.stabilityTag ?? "Teruji & Stabil"}
                   </p>
-                  <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-zinc-400">
                     {project.results.stability}
                   </p>
                 </div>
@@ -649,14 +649,14 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                 {/* 01 / Performa (menggantikan slot ukuran bila tersedia) */}
                 {project.results.performance && (
                   <div className="js-stagger-item md:order-1">
-                    <p className="text-sm font-medium text-zinc-400">
+                    <p className="text-sm font-medium text-slate-500 dark:text-zinc-400">
                       Performa · {project.results.performance.label}
                     </p>
                     <div className="mt-3 flex flex-wrap items-baseline gap-3">
-                      <span className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                      <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
                         {project.results.performance.after}
                       </span>
-                      <span className="font-mono text-sm text-zinc-500 line-through">
+                      <span className="font-mono text-sm text-slate-400 line-through dark:text-zinc-500">
                         {project.results.performance.before}
                       </span>
                     </div>
@@ -670,7 +670,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                         />
                       </div>
                     </div>
-                    <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">
+                    <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-zinc-400">
                       {project.results.performance.note}
                     </p>
                   </div>
@@ -679,13 +679,13 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                 {/* 02 / Cakupan (menggantikan slot ukuran bila tersedia) */}
                 {project.results.scope && !project.results.performance && (
                   <div className="js-stagger-item">
-                    <p className="text-sm font-medium text-zinc-400">
+                    <p className="text-sm font-medium text-slate-500 dark:text-zinc-400">
                       {project.results.scope.label}
                     </p>
-                    <p className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                    <p className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
                       {project.results.scope.tag}
                     </p>
-                    <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">
+                    <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-zinc-400">
                       {project.results.scope.note}
                     </p>
                   </div>
@@ -694,15 +694,15 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                 {/* 02 / Ukuran & Efisiensi */}
                 {!project.results.performance && !project.results.scope && (
                 <div className="js-stagger-item">
-                  <p className="text-sm font-medium text-zinc-400">
+                  <p className="text-sm font-medium text-slate-500 dark:text-zinc-400">
                     Ukuran &amp; Efisiensi
                   </p>
                   <div className="mt-3 flex flex-wrap items-baseline gap-3">
-                    <span className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                    <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
                       {project.results.sizeAfterLabel ?? "Ringkas"}
                     </span>
                     {project.results.sizeBeforeLabel && (
-                      <span className="font-mono text-sm text-zinc-500 line-through">
+                      <span className="font-mono text-sm text-slate-400 line-through dark:text-zinc-500">
                         {project.results.sizeBeforeLabel}
                       </span>
                     )}
@@ -720,7 +720,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                     </div>
                   </div>
 
-                  <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-zinc-400">
                     {project.results.appSize}
                   </p>
                 </div>
@@ -739,12 +739,12 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
 
               {/* Strip info GitHub Repo (non-clickable) */}
               {hasSource && (
-                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-white/10 py-5">
-                  <span className="flex items-center gap-3 text-sm font-medium text-white">
-                    <RxGithubLogo className="h-5 w-5 text-zinc-400" />
+                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-slate-200/80 py-5 dark:border-white/10">
+                  <span className="flex items-center gap-3 text-sm font-medium text-slate-900 dark:text-white">
+                    <RxGithubLogo className="h-5 w-5 text-slate-500 dark:text-zinc-400" />
                     {hasLive && repo.fullName ? repo.fullName : "Repositori GitHub"}
                   </span>
-                  <span className="font-mono text-xs text-zinc-400">
+                  <span className="font-mono text-xs text-slate-600 dark:text-zinc-400">
                     {repoStats.join("  ·  ")}
                   </span>
                 </div>
@@ -754,8 +754,8 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
         )}
 
         {/* Closing */}
-        <section className="js-case-section border-t border-white/10 py-20 text-center md:py-32">
-          <h2 className="mx-auto max-w-4xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+        <section className="js-case-section border-t border-slate-200/80 py-20 text-center dark:border-white/10 md:py-32">
+          <h2 className="mx-auto max-w-4xl text-4xl font-bold leading-[1.05] tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-7xl">
             Mau melihat kodenya atau mencoba langsung?
           </h2>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
@@ -790,7 +790,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
             )}
           </div>
           {topics.length > 0 && (
-            <p className="mx-auto mt-8 max-w-2xl text-sm leading-relaxed text-zinc-500">
+            <p className="mx-auto mt-8 max-w-2xl text-sm leading-relaxed text-slate-500 dark:text-zinc-500">
               {topics.slice(0, 8).map((t) => `#${t}`).join("   ")}
             </p>
           )}
@@ -800,18 +800,18 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
         {(prev || next) && (
           <nav
             aria-label="Projek lainnya"
-            className="grid border-t border-white/10 sm:grid-cols-2 sm:divide-x sm:divide-white/10"
+            className="grid border-t border-slate-200/80 dark:border-white/10 sm:grid-cols-2 sm:divide-x sm:divide-slate-200/80 dark:sm:divide-white/10"
           >
             {prev ? (
               <Link
                 href={`/projects/${prev.id}`}
-                className="group py-10 sm:pr-8"
+                className="group rounded-xl py-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-purple-600 dark:focus-visible:ring-purple-400 sm:px-6 sm:pr-8"
               >
-                <span className="flex items-center gap-2 text-sm text-zinc-500">
+                <span className="flex items-center gap-2 text-sm text-slate-500 dark:text-zinc-500">
                   <FaArrowLeft className="h-3 w-3 transition-transform duration-300 group-hover:-translate-x-1" />
                   Sebelumnya
                 </span>
-                <span className="mt-2 block text-2xl font-semibold tracking-tight text-zinc-300 transition-colors group-hover:text-white sm:text-3xl">
+                <span className="mt-2 block text-2xl font-semibold tracking-tight text-slate-700 transition-colors group-hover:text-slate-950 dark:text-zinc-300 dark:group-hover:text-white sm:text-3xl">
                   {prev.title}
                 </span>
               </Link>
@@ -821,13 +821,13 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
             {next && (
               <Link
                 href={`/projects/${next.id}`}
-                className="group border-t border-white/10 py-10 sm:border-t-0 sm:pl-8 sm:text-right"
+                className="group rounded-xl border-t border-slate-200/80 py-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-purple-600 dark:border-white/10 dark:focus-visible:ring-purple-400 sm:border-t-0 sm:px-6 sm:pl-8 sm:text-right"
               >
-                <span className="flex items-center gap-2 text-sm text-zinc-500 sm:justify-end">
+                <span className="flex items-center gap-2 text-sm text-slate-500 dark:text-zinc-500 sm:justify-end">
                   Berikutnya
                   <FaArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
-                <span className="mt-2 block text-2xl font-semibold tracking-tight text-zinc-300 transition-colors group-hover:text-white sm:text-3xl">
+                <span className="mt-2 block text-2xl font-semibold tracking-tight text-slate-700 transition-colors group-hover:text-slate-950 dark:text-zinc-300 dark:group-hover:text-white sm:text-3xl">
                   {next.title}
                 </span>
               </Link>
