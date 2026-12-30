@@ -210,7 +210,7 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
                     className={cn(
                       "h-2 touch-manipulation rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60",
                       i === current
-                        ? "w-5 bg-gradient-to-r from-purple-500 to-cyan-500"
+                        ? "w-5 bg-gradient-to-r from-purple-500 to-blue-600"
                         : "w-2 bg-white/20 hover:bg-white/40"
                     )}
                   />
@@ -227,7 +227,7 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
                 className="h-1.5 w-full max-w-40 overflow-hidden rounded-full bg-white/10"
               >
                 <span
-                  className="block h-full rounded-full bg-gradient-to-r from-purple-500 to-cyan-500 transition-[width] duration-300"
+                  className="block h-full rounded-full bg-gradient-to-r from-purple-500 to-blue-600 transition-[width] duration-300"
                   style={{ width: `max(8px, ${((current + 1) / count) * 100}%)` }}
                 />
               </div>
@@ -256,7 +256,7 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
                   className={cn(
                     "h-2 touch-manipulation rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60",
                     i === current
-                      ? "w-6 bg-gradient-to-r from-purple-500 to-cyan-500"
+                      ? "w-6 bg-gradient-to-r from-purple-500 to-blue-600"
                       : "w-2 bg-white/20 hover:bg-white/40"
                   )}
                 />
@@ -276,7 +276,7 @@ export const ProjectCarousel = ({ project }: ProjectCarouselProps) => {
             type="button"
             aria-label="Next screenshot"
             onClick={() => step(1)}
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/60 transition hover:border-cyan-500/50 hover:bg-cyan-500/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/60"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/60 transition hover:border-blue-600/50 hover:bg-blue-600/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/60"
           >
             <FaArrowRight className="h-5 w-5" />
           </button>

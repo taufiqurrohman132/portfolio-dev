@@ -15,7 +15,7 @@ export const Certificates = () => {
         <motion.div variants={textVariant()}>
           <h1 className="heading text-white">
             Sertifikat{" "}
-            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
+            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-600">
               Profesional
             </span>
           </h1>
@@ -24,7 +24,7 @@ export const Certificates = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="text-center text-white/30 mt-4 text-sm max-w-lg mx-auto"
+            className="text-center text-slate-500 dark:text-white/45 mt-4 text-sm max-w-lg mx-auto"
           >
             Kredensial yang diakui industri sebagai bukti keahlian dalam
             pengembangan Android modern

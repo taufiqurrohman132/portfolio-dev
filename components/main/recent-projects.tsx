@@ -27,9 +27,9 @@ export const RecentProjects = () => {
 
   return (
     <section id="projects" className="py-20">
-      <h1 className="heading text-white">
+      <h1 className="heading text-slate-900 dark:text-white">
         Kumpulan{" "}
-        <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">projek pilihan</span>
+        <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-600">projek pilihan</span>
       </h1>
 
       {/* gap-y-2 + wrapper setinggi card (calc vh + konten) supaya jarak antar card rapat & konstan di semua ukuran layar */}
@@ -49,7 +49,7 @@ export const RecentProjects = () => {
                   className="block"
                   aria-label={`Lihat detail ${title}`}
                 >
-                  <div className="relative mb-10 flex h-[30vh] w-[80vw] items-center justify-center overflow-hidden rounded-2xl bg-[#070a1c] sm:h-[40vh] sm:w-[570px] lg:rounded-3xl">
+                  <div className="relative mb-10 flex h-[30vh] w-[80vw] items-center justify-center overflow-hidden rounded-[22px] bg-[#070a1c] sm:h-[40vh] sm:w-[570px] lg:rounded-[26px]">
                     {/* Shared project thumbnail background */}
                     <Image
                       src="/projects/background-thumbnail/Blue Background.jpg"
@@ -60,7 +60,7 @@ export const RecentProjects = () => {
                     />
 
                     {storeUrl && (
-                      <span className="absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/45 bg-black/75 px-3.5 py-1.5 text-xs font-semibold text-emerald-200 backdrop-blur-sm sm:text-[13px]">
+                      <span className="absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-blue-400/60 bg-blue-600/95 px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg shadow-blue-600/30 backdrop-blur-sm sm:text-[13px]">
                         <GooglePlayColorIcon className="h-3.5 w-3.5" />
                         Published · Play Store
                       </span>
@@ -114,11 +114,11 @@ export const RecentProjects = () => {
                   </div>
 
                   <div>
-                    <h1 className="line-clamp-1 text-base font-bold text-white md:text-xl lg:text-2xl">
+                    <h1 className="line-clamp-1 text-base font-bold text-slate-900 dark:text-white md:text-xl lg:text-2xl">
                       {title}
                     </h1>
 
-                    <p className="mt-1.5 line-clamp-2 text-sm font-light text-[#BEC1DD] lg:text-xl lg:font-normal">
+                    <p className="mt-1.5 line-clamp-2 text-sm font-light text-slate-600 dark:text-[#BEC1DD] lg:text-xl lg:font-normal">
                       {des}
                     </p>
                   </div>
@@ -129,7 +129,7 @@ export const RecentProjects = () => {
                     {iconLists.map((icon, i) => (
                       <div
                         key={icon}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.2] bg-black lg:h-10 lg:w-10"
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-purple-200/80 bg-slate-900 dark:border-white/[0.2] dark:bg-black lg:h-10 lg:w-10"
                         style={{
                           transform: `translateX(-${5 * i * 2}px)`,
                         }}
@@ -148,7 +148,7 @@ export const RecentProjects = () => {
                   <div className="flex items-center justify-center">
                     <Link
                       href={`/projects/${id}`}
-                      className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 md:text-xs lg:text-xl"
+                      className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-600 md:text-xs lg:text-xl"
                     >
                       Lihat Detail
                     </Link>
@@ -165,13 +165,13 @@ export const RecentProjects = () => {
       {inDevProjects.length > 0 && (
         <div className="mx-auto mt-20 max-w-6xl px-4 md:px-10">
           <div className="mb-10 flex flex-col items-center text-center">
-            <h2 className="text-2xl font-bold text-white md:text-3xl">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white md:text-3xl">
               Sedang dalam{" "}
-              <span className="bg-gradient-to-r from-purple-500 to-cyan-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-purple-500 to-blue-600 bg-clip-text text-transparent">
                 Pengembangan
               </span>
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-white/55">
+            <p className="mt-2 max-w-xl text-sm text-slate-600 dark:text-white/55">
               Projek yang sedang dibangun dan disempurnakan sebelum rilis.
             </p>
           </div>

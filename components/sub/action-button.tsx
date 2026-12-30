@@ -35,8 +35,14 @@ export const ActionButton = ({
   const inner = (innerClassName?: string) => (
     <span
       className={cn(
-        "relative z-10 inline-flex h-full w-full min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-7 text-center text-sm font-medium backdrop-blur-3xl",
-        isPlayStore ? "bg-black font-semibold" : "bg-slate-950",
+        "relative z-10 inline-flex h-full w-full min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-center text-sm font-medium backdrop-blur-3xl",
+        available &&
+          (isPlayStore
+            ? "btn-luxury-sheen btn-luxury-sheen-inverted"
+            : "btn-luxury-sheen btn-luxury-sheen-theme"),
+        isPlayStore
+          ? "bg-black font-semibold text-white dark:bg-white dark:text-slate-950"
+          : "bg-white font-semibold text-slate-900 dark:bg-slate-950 dark:font-medium dark:text-white",
         innerClassName
       )}
     >
@@ -52,7 +58,7 @@ export const ActionButton = ({
         role="link"
         title={disabledReason}
         className={cn(
-          "relative isolate inline-flex h-12 w-full max-w-full select-none overflow-hidden rounded-lg p-px text-center opacity-50 saturate-50 md:w-60",
+          "relative isolate inline-flex h-12 w-full max-w-full select-none overflow-hidden rounded-full p-px text-center opacity-50 saturate-50 md:w-60",
           "cursor-not-allowed",
           className
         )}
@@ -73,10 +79,10 @@ export const ActionButton = ({
       target={external ? "_blank" : undefined}
       rel={external ? "noreferrer noopener" : undefined}
       className={cn(
-        "group relative isolate inline-flex h-12 w-full max-w-full overflow-hidden rounded-lg p-px text-center transition focus:outline-none focus-visible:ring-2 md:w-60",
+        "group relative isolate inline-flex h-12 w-full max-w-full overflow-hidden rounded-full p-px text-center transition-shadow duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7ff] dark:focus-visible:ring-offset-[#030014] md:w-60",
         isPlayStore
-          ? "shadow-[0_0_25px_rgba(16,185,129,0.28)] hover:shadow-[0_0_32px_rgba(16,185,129,0.42)] focus-visible:ring-emerald-400/70"
-          : "focus-visible:ring-purple-500/60",
+          ? "shadow-[0_10px_28px_-6px_rgba(37,99,235,0.45)] hover:shadow-[0_16px_36px_-4px_rgba(37,99,235,0.65)] focus-visible:ring-blue-500/80"
+          : "shadow-[0_10px_26px_-8px_rgba(112,66,248,0.4)] hover:shadow-[0_14px_32px_-6px_rgba(37,99,235,0.5)] focus-visible:ring-purple-500/70",
         className
       )}
     >
@@ -85,14 +91,16 @@ export const ActionButton = ({
         className={cn(
           "pointer-events-none absolute inset-[-1000%] z-0 animate-[spin_2s_linear_infinite]",
           isPlayStore
-            ? "bg-[conic-gradient(from_90deg_at_50%_50%,#34D399_0%,#06B6D4_50%,#34D399_100%)]"
+            ? "bg-[conic-gradient(from_90deg_at_50%_50%,#3B82F6_0%,#2563eb_50%,#3B82F6_100%)]"
             : "bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]"
         )}
       />
       {inner(
         cn(
-          "cursor-pointer text-white transition-colors duration-300",
-          isPlayStore ? "group-hover:bg-[#051410]" : "group-hover:bg-[#0a0a1f]"
+          "cursor-pointer transition-colors duration-300",
+          isPlayStore
+            ? "group-hover:bg-[#071126] dark:group-hover:bg-blue-50"
+            : "group-hover:bg-slate-50 dark:group-hover:bg-[#0a0a1f]"
         )
       )}
     </Link>

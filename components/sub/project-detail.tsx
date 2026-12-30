@@ -87,12 +87,12 @@ const ArchitectureDiagram = ({
     customSources && customSources.length > 0 ? customSources : defaultSources;
 
   return (
-    <div className="rounded-3xl border border-[#7042f8]/35 bg-gradient-to-br from-[#1b1140]/90 via-[#0e0924]/95 to-[#061826]/90 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.6),0_0_50px_rgba(112,66,248,0.18)] backdrop-blur-md sm:p-8">
+    <div className="rounded-3xl border border-purple-200/80 bg-white/95 p-6 shadow-[0_14px_40px_rgba(15,23,42,0.08)] dark:border-[#7042f8]/35 dark:bg-gradient-to-br dark:from-[#1b1140]/90 dark:via-[#0e0924]/95 dark:to-[#061826]/90 dark:shadow-[0_24px_70px_rgba(0,0,0,0.6),0_0_50px_rgba(112,66,248,0.18)] backdrop-blur-md sm:p-8">
       <div className="mb-6 flex items-center justify-between">
-        <span className="text-xs font-medium uppercase tracking-wider text-cyan-300">
+        <span className="text-xs font-medium uppercase tracking-wider text-blue-700 dark:text-blue-500">
           Alur Data & Layer
         </span>
-        <span className="rounded-full border border-[#7042f88b] bg-[#7042f829] px-3 py-0.5 text-[11px] font-medium text-purple-200">
+        <span className="rounded-full border border-purple-300 bg-purple-100/80 px-3 py-0.5 text-[11px] font-medium text-purple-800 dark:border-[#7042f88b] dark:bg-[#7042f829] dark:text-purple-200">
           {flow && flow.length > 0 ? "Layered Architecture" : "Clean Architecture"}
         </span>
       </div>
@@ -100,13 +100,13 @@ const ArchitectureDiagram = ({
       <div className="flex flex-col items-center">
         {layers.map((layer) => (
           <div key={layer.name} className="flex w-full flex-col items-center">
-            <div className="w-full rounded-2xl border border-white/15 bg-white/[0.05] px-4 py-3 text-center transition-colors hover:border-[#7042f88b]">
-              <p className="text-sm font-semibold text-white">{layer.name}</p>
-              <p className="mt-0.5 text-xs text-zinc-400">{layer.sub}</p>
+            <div className="w-full rounded-2xl border border-slate-200 bg-slate-50/90 px-4 py-3 text-center transition-colors hover:border-purple-400 dark:border-white/15 dark:bg-white/[0.05] dark:hover:border-[#7042f88b]">
+              <p className="text-sm font-semibold text-slate-900 dark:text-white">{layer.name}</p>
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">{layer.sub}</p>
             </div>
             <div className="flex flex-col items-center py-1">
-              <div className="h-4 w-px bg-gradient-to-b from-[#7042f8] to-cyan-400" />
-              <span className="text-[10px] leading-none text-cyan-300">▼</span>
+              <div className="h-4 w-px bg-gradient-to-b from-[#7042f8] to-blue-600 dark:to-blue-500" />
+              <span className="text-[10px] leading-none text-blue-600 dark:text-blue-500">▼</span>
             </div>
           </div>
         ))}
@@ -116,12 +116,12 @@ const ArchitectureDiagram = ({
           {dataSources.map((src) => (
             <div
               key={src.name}
-              className="rounded-2xl border border-cyan-400/25 bg-cyan-500/[0.06] px-3 py-3 text-center"
+              className="rounded-2xl border border-blue-600/30 bg-blue-50/80 px-3 py-3 text-center dark:border-blue-500/25 dark:bg-blue-600/[0.06]"
             >
-              <p className="text-xs font-semibold text-cyan-200 sm:text-sm">
+              <p className="text-xs font-semibold text-blue-800 dark:text-blue-200 sm:text-sm">
                 {src.name}
               </p>
-              <p className="mt-0.5 text-[11px] text-zinc-400">{src.sub}</p>
+              <p className="mt-0.5 text-[11px] text-slate-500 dark:text-zinc-400">{src.sub}</p>
             </div>
           ))}
         </div>
@@ -268,7 +268,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
         >
           {project.status === "in-development" && (
             <div className="mb-5 flex justify-center">
-              <span className="inline-flex items-center rounded-full border border-[#7042f88b] bg-[#7042f81a] px-4 py-1.5 text-xs font-medium text-cyan-300">
+              <span className="inline-flex items-center rounded-full border border-[#7042f88b] bg-[#7042f81a] px-4 py-1.5 text-xs font-medium text-blue-500">
                 Dalam Pengembangan
                 {typeof project.progress === "number" &&
                   ` · ${project.progress}%`}
@@ -278,7 +278,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
 
           {project.storeUrl && (
             <div className="mb-5 flex justify-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/45 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-200">
+              <span className="inline-flex items-center gap-2 rounded-full border border-blue-600/40 bg-blue-600/10 px-4 py-1.5 text-xs font-semibold text-blue-700 dark:border-blue-400/50 dark:bg-blue-500/15 dark:text-blue-300">
                 <GooglePlayColorIcon className="h-3.5 w-3.5" />
                 Published · Play Store
               </span>
@@ -309,7 +309,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
             {project.iconLists.map((icon) => (
               <div
                 key={icon}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.2] bg-black lg:h-12 lg:w-12"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-purple-200/80 bg-slate-900 dark:border-white/[0.2] dark:bg-black lg:h-12 lg:w-12"
               >
                 <Image
                   src={icon}
@@ -416,7 +416,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
             className="js-case-section mt-24 border-t border-white/10 pt-16"
           >
             <div className="mx-auto mb-12 max-w-3xl text-center">
-              <p className="text-sm font-medium text-cyan-300">
+              <p className="text-sm font-medium text-blue-500">
                 Problem Solving
               </p>
               <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -434,29 +434,29 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                 return (
                   <article
                     key={item.title}
-                    className="js-stagger-item flex flex-col rounded-3xl border border-white/15 bg-gradient-to-b from-[#130d2e]/85 via-[#0c081d]/90 to-[#080514]/95 p-7 shadow-[0_20px_60px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors hover:border-[#7042f8]/50 sm:p-8"
+                    className="js-stagger-item flex flex-col rounded-3xl border border-slate-200/90 bg-white p-7 shadow-[0_14px_36px_rgba(15,23,42,0.06)] backdrop-blur-md transition-colors hover:border-blue-500/50 dark:border-white/15 dark:bg-gradient-to-b dark:from-[#130d2e]/85 dark:via-[#0c081d]/90 dark:to-[#080514]/95 dark:shadow-[0_20px_60px_rgba(0,0,0,0.55)] dark:hover:border-[#7042f8]/50 sm:p-8"
                   >
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#ff4d6d]/35 bg-[#ff4d6d]/15 text-[#ff4d6d]">
                       <Icon className="h-5 w-5" />
                     </div>
 
-                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#ff4d6d]">
+                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#e11d48] dark:text-[#ff4d6d]">
                       {item.title}
                     </h3>
                     {item.problem && (
                       <>
-                        <p className="mt-2.5 text-[15px] leading-relaxed text-zinc-300">
+                        <p className="mt-2.5 text-[15px] leading-relaxed text-slate-600 dark:text-zinc-300">
                           {item.problem}
                         </p>
 
-                        <div className="my-6 border-t border-white/15" />
+                        <div className="my-6 border-t border-slate-200 dark:border-white/15" />
                       </>
                     )}
 
-                    <p className={`text-sm font-semibold text-cyan-300 ${item.problem ? "" : "mt-4"}`}>
+                    <p className={`text-sm font-semibold text-blue-600 dark:text-blue-500 ${item.problem ? "" : "mt-4"}`}>
                       Solusi di Aplikasi
                     </p>
-                    <p className="mt-2 text-[15px] leading-relaxed text-zinc-100">
+                    <p className="mt-2 text-[15px] leading-relaxed text-slate-800 dark:text-zinc-100">
                       {item.solution}
                     </p>
                   </article>
@@ -473,7 +473,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
             className="js-case-section mt-24 border-t border-white/10 pt-16"
           >
             <div className="mx-auto mb-12 max-w-3xl text-center">
-              <p className="text-sm font-medium text-cyan-300">
+              <p className="text-sm font-medium text-blue-500">
                 Pendekatan Teknis &amp; Arsitektur
               </p>
               <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -499,20 +499,20 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                       className="js-stagger-item flex gap-5"
                     >
                       <div className="flex flex-col items-center">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#7042f88b] bg-[#7042f81a] text-sm font-semibold text-cyan-300 shadow-[0_0_20px_rgba(112,66,248,0.25)]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#7042f88b] bg-[#7042f81a] text-sm font-semibold text-blue-500 shadow-[0_0_20px_rgba(112,66,248,0.25)]">
                           {idx + 1}
                         </span>
                         {!isLast && (
                           <span
                             aria-hidden="true"
-                            className="my-2 w-0.5 flex-1 rounded-full bg-gradient-to-b from-[#7042f8] via-cyan-400/60 to-[#7042f8]/20"
+                            className="my-2 w-0.5 flex-1 rounded-full bg-gradient-to-b from-[#7042f8] via-blue-500/60 to-[#7042f8]/20"
                           />
                         )}
                       </div>
 
                       <div className={isLast ? "pb-0 pt-1" : "pb-8 pt-1"}>
                         <h3 className="flex items-center gap-2.5 text-base font-semibold text-white sm:text-lg">
-                          <span className="text-cyan-300">{item.icon}</span>
+                          <span className="text-blue-500">{item.icon}</span>
                           {item.title}
                         </h3>
                         <p className="mt-2 text-[15px] leading-relaxed text-zinc-400">
@@ -534,7 +534,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
             className="js-case-section mt-24 border-t border-white/10 pt-16"
           >
             <div className="mx-auto mb-12 max-w-3xl text-center">
-              <p className="text-sm font-medium text-cyan-300">
+              <p className="text-sm font-medium text-blue-500">
                 Tantangan Terbesar &amp; Solusi
               </p>
               <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -542,63 +542,63 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
               </h2>
             </div>
 
-            <div className="rounded-3xl border border-white/15 bg-gradient-to-b from-[#130d2e]/85 via-[#0c081d]/90 to-[#080514]/95 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-8">
+            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_14px_36px_rgba(15,23,42,0.06)] backdrop-blur-md dark:border-white/15 dark:bg-gradient-to-b dark:from-[#130d2e]/85 dark:via-[#0c081d]/90 dark:to-[#080514]/95 dark:shadow-[0_20px_60px_rgba(0,0,0,0.55)] sm:p-8">
               <div
                 className={`js-stagger-grid grid gap-6 ${
                   challenge.cause ? "lg:grid-cols-3" : "lg:grid-cols-2"
                 }`}
               >
                 {/* 01. Kendala */}
-                <div className="js-stagger-item flex flex-col rounded-2xl border border-white/15 bg-white/[0.04] p-6">
+                <div className="js-stagger-item flex flex-col rounded-2xl border border-slate-200 bg-slate-50/90 p-6 dark:border-white/15 dark:bg-white/[0.04]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-full border border-rose-400/25 bg-rose-500/15 px-3 py-1 text-xs font-semibold text-rose-300">
+                    <span className="inline-flex items-center rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-700 dark:border-rose-400/25 dark:bg-rose-500/15 dark:text-rose-300">
                       01 · Kendala
                     </span>
                     <FaArrowRight
                       aria-hidden="true"
-                      className="hidden h-3.5 w-3.5 text-white/30 lg:block"
+                      className="hidden h-3.5 w-3.5 text-slate-400 dark:text-white/30 lg:block"
                     />
                   </div>
-                  <p className="mt-4 text-[15px] leading-relaxed text-zinc-200">
+                  <p className="mt-4 text-[15px] leading-relaxed text-slate-700 dark:text-zinc-200">
                     {project.biggestChallenge.problem}
                   </p>
                 </div>
 
                 {/* 02. Penyebab (opsional) */}
                 {challenge.cause && (
-                  <div className="js-stagger-item flex flex-col rounded-2xl border border-white/15 bg-white/[0.04] p-6">
+                  <div className="js-stagger-item flex flex-col rounded-2xl border border-slate-200 bg-slate-50/90 p-6 dark:border-white/15 dark:bg-white/[0.04]">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center rounded-full border border-amber-400/25 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300">
+                      <span className="inline-flex items-center rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-700 dark:border-amber-400/25 dark:bg-amber-500/15 dark:text-amber-300">
                         02 · Penyebab
                       </span>
                       <FaArrowRight
                         aria-hidden="true"
-                        className="hidden h-3.5 w-3.5 text-white/30 lg:block"
+                        className="hidden h-3.5 w-3.5 text-slate-400 dark:text-white/30 lg:block"
                       />
                     </div>
-                    <p className="mt-4 text-[15px] leading-relaxed text-zinc-200">
+                    <p className="mt-4 text-[15px] leading-relaxed text-slate-700 dark:text-zinc-200">
                       {challenge.cause}
                     </p>
                   </div>
                 )}
 
                 {/* 03. Solusi */}
-                <div className="js-stagger-item flex flex-col rounded-2xl border border-[#7042f88b] bg-gradient-to-b from-[#7042f8]/20 to-cyan-500/[0.08] p-6 shadow-[0_0_30px_rgba(112,66,248,0.18)]">
-                  <span className="inline-flex w-fit items-center rounded-full border border-cyan-400/30 bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-300">
+                <div className="js-stagger-item flex flex-col rounded-2xl border border-blue-500/35 bg-gradient-to-b from-blue-50/90 to-purple-50/70 p-6 shadow-[0_8px_24px_rgba(37,99,235,0.08)] dark:border-[#7042f88b] dark:bg-gradient-to-b dark:from-[#7042f8]/20 dark:to-blue-600/[0.08] dark:shadow-[0_0_30px_rgba(112,66,248,0.18)]">
+                  <span className="inline-flex w-fit items-center rounded-full border border-blue-600/35 bg-blue-600/10 px-3 py-1 text-xs font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-600/15 dark:text-blue-400">
                     {challenge.cause ? "03 · Solusi" : "02 · Solusi"}
                   </span>
-                  <p className="mt-4 text-[15px] font-medium leading-relaxed text-white">
+                  <p className="mt-4 text-[15px] font-medium leading-relaxed text-slate-900 dark:text-white">
                     {project.biggestChallenge.solution}
                   </p>
                 </div>
               </div>
 
               {challenge.result && (
-                <div className="mt-6 border-t border-white/15 pt-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                <div className="mt-6 border-t border-slate-200 pt-5 dark:border-white/15">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-500">
                     Hasil
                   </p>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-zinc-200">
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700 dark:text-zinc-200">
                     {challenge.result}
                   </p>
                 </div>
@@ -618,7 +618,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
             className="js-case-section border-t border-white/10 py-16 md:py-24"
           >
             <div className="mx-auto mb-14 max-w-3xl text-center">
-              <p className="text-sm font-medium text-cyan-300">
+              <p className="text-sm font-medium text-blue-500">
                 Hasil &amp; Pembelajaran
               </p>
               <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -661,9 +661,9 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                       </span>
                     </div>
                     <div className="mt-4">
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#7042f8] to-cyan-400"
+                          className="h-full rounded-full bg-gradient-to-r from-[#7042f8] to-blue-600 dark:to-blue-500"
                           style={{
                             width: `${project.results.performance.ratioPercent}%`,
                           }}
@@ -710,9 +710,9 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
 
                   {/* Visual Proportion Bar */}
                   <div className="mt-4">
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#7042f8] to-cyan-400"
+                        className="h-full rounded-full bg-gradient-to-r from-[#7042f8] to-blue-600 dark:to-blue-500"
                         style={{
                           width: `${project.results.sizeRatioPercent ?? 45}%`,
                         }}
@@ -728,11 +728,11 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
               </div>
 
               {/* Baris Tengah: Editorial Pull-Quote untuk Pembelajaran Baru */}
-              <blockquote className="border-l-2 border-cyan-400/70 py-1 pl-6 sm:pl-8">
-                <p className="text-sm font-medium text-cyan-300">
+              <blockquote className="border-l-2 border-blue-600/70 dark:border-blue-500/70 py-1 pl-6 sm:pl-8">
+                <p className="text-sm font-medium text-blue-600 dark:text-blue-500">
                   Yang saya pelajari
                 </p>
-                <p className="mt-3 max-w-3xl text-xl font-medium leading-[1.45] tracking-tight text-white/95 sm:text-2xl">
+                <p className="mt-3 max-w-3xl text-xl font-medium leading-[1.45] tracking-tight text-slate-900 dark:text-white/95 sm:text-2xl">
                   &ldquo;{project.results.learnings}&rdquo;
                 </p>
               </blockquote>

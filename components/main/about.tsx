@@ -62,7 +62,7 @@ const StatItem = ({
 
   return (
     <div className="flex flex-col items-center md:items-start">
-      <span className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-violet-400 to-cyan-400">
+      <span className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-violet-400 to-blue-500">
         {count}
         {suffix}
       </span>
@@ -76,9 +76,9 @@ const StatItem = ({
 // Skill tag: CSS-only transitions for performance
 const SkillTag = ({ name }: { name: string }) => (
   <span
-    className="px-4 py-2 rounded-full text-sm font-medium text-gray-200 
-               bg-white/5 border border-white/10 backdrop-blur-sm
-               hover:bg-white/10 hover:border-purple-500/30 hover:text-white
+    className="px-4 py-2 rounded-full text-sm font-medium text-slate-700 dark:text-gray-200 
+               bg-purple-50/90 dark:bg-white/5 border border-purple-200/80 dark:border-white/10 backdrop-blur-sm
+               hover:bg-purple-100 dark:hover:bg-white/10 hover:border-purple-400/60 dark:hover:border-purple-500/30 hover:text-purple-900 dark:hover:text-white
                transition-colors duration-300 cursor-default"
   >
     {name}
@@ -178,7 +178,7 @@ export const About = () => {
           </p>
           <h1 className="heading text-white mb-16">
             Tentang{" "}
-            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-violet-400 to-cyan-400">
+            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-violet-400 to-blue-500">
               Saya
             </span>
           </h1>
@@ -193,19 +193,19 @@ export const About = () => {
             {/* Glassmorphism Card */}
             <div
               className="relative rounded-3xl overflow-hidden
-                         bg-[#0a0a1a]/40 backdrop-blur-md
-                         border border-white/[0.08]
-                         shadow-[0_0_40px_-15px_rgba(139,92,246,0.12)]
-                         md:hover:shadow-[0_0_60px_-12px_rgba(139,92,246,0.18)]
+                         bg-white/90 dark:bg-[#0a0a1a]/40 backdrop-blur-md
+                         border border-slate-200/80 dark:border-white/[0.08]
+                         shadow-[0_14px_40px_-15px_rgba(15,23,42,0.08)] dark:shadow-[0_0_40px_-15px_rgba(139,92,246,0.12)]
+                         md:hover:shadow-[0_20px_50px_-12px_rgba(139,92,246,0.15)] dark:md:hover:shadow-[0_0_60px_-12px_rgba(139,92,246,0.18)]
                          transition-shadow duration-500"
               style={{ transformStyle: "preserve-3d" }}
             >
               {/* Static gradient borders — no animation */}
               <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-purple-500/50 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-600/50 to-transparent" />
 
               {/* Subtle gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/[0.02] via-transparent to-cyan-500/[0.02] pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/[0.02] via-transparent to-blue-600/[0.02] pointer-events-none" />
 
               <div className="relative flex flex-col lg:flex-row items-center gap-10 lg:gap-16 p-8 md:p-12 lg:p-16">
                 {/* Photo Section */}
@@ -220,7 +220,7 @@ export const About = () => {
                         className="absolute inset-0 rounded-[2rem] p-[3px]"
                         style={{
                           background:
-                            "linear-gradient(135deg, #a855f7, #06b6d4, #8b5cf6)",
+                            "linear-gradient(135deg, #a855f7, #2563eb, #8b5cf6)",
                           WebkitMask:
                             "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
                           WebkitMaskComposite: "xor",
@@ -251,8 +251,8 @@ export const About = () => {
                       >
                         <span className="flex items-center gap-2">
                           <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
                           </span>
                           Siap Bekerja
                         </span>
@@ -272,8 +272,8 @@ export const About = () => {
                       >
                         <span className="flex items-center gap-2">
                           <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
                           </span>
                           Siap Bekerja
                         </span>
@@ -289,12 +289,12 @@ export const About = () => {
                     variants={isMobile ? undefined : fadeIn("left", "tween", 0.4, 0.8)}
                     className="space-y-2"
                   >
-                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-violet-400 to-cyan-400">
+                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-violet-600 to-blue-600 dark:from-purple-400 dark:via-violet-400 dark:to-blue-500">
                       Taufiqurrohman
                     </h2>
                     <div className="flex items-center justify-center lg:justify-start gap-3">
-                      <span className="h-[2px] w-8 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full" />
-                      <p className="text-lg md:text-xl text-purple-300 font-semibold">
+                      <span className="h-[2px] w-8 bg-gradient-to-r from-purple-500 to-blue-600 rounded-full" />
+                      <p className="text-lg md:text-xl text-purple-700 dark:text-purple-300 font-semibold">
                         Android Developer
                       </p>
                     </div>
@@ -303,7 +303,7 @@ export const About = () => {
                   {/* Description */}
                   <motion.p
                     variants={isMobile ? undefined : fadeIn("left", "tween", 0.5, 0.8)}
-                    className="text-gray-300/90 leading-[1.8] text-[15px] md:text-[17px] "
+                    className="text-slate-600 dark:text-gray-300/90 leading-[1.8] text-[15px] md:text-[17px] "
                   >
                     Saya <span className="text-purple-300 font-semibold">Taufiqur Rohman</span>, seorang{" "}
                     <span className="text-purple-300 font-semibold">Android Developer</span>{" "}
@@ -394,7 +394,7 @@ export const About = () => {
           {!isMobile && (
             <>
               <div className="absolute -top-32 -left-32 w-96 h-96 bg-purple-500/10 rounded-full blur-[40px] pointer-events-none" />
-              <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-[40px] pointer-events-none" />
+              <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-600/10 rounded-full blur-[40px] pointer-events-none" />
             </>
           )}
         </motion.div>

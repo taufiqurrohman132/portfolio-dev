@@ -38,7 +38,7 @@ type ExperienceCardProps = {
 const renderRichText = (text: string) =>
   text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
     i % 2 === 1 ? (
-      <strong key={i} className="font-bold text-white">
+      <strong key={i} className="font-bold text-slate-900 dark:text-white">
         {part}
       </strong>
     ) : (
@@ -77,7 +77,7 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
       contentStyle={{ color: "#fff", borderRadius: "26px", boxShadow: "none" }}
       contentArrowStyle={{ borderRight: "7px solid rgba(168, 85, 247, 0.3)" }}
       date={
-        <span className="inline-flex items-center px-3 py-1 rounded-full bg-purple-500/10 border border-purple-400/30 text-purple-200 text-[14px] font-medium whitespace-nowrap">
+        <span className="inline-flex items-center px-3 py-1 rounded-full bg-purple-500/10 border border-purple-400/40 dark:border-purple-400/30 text-purple-700 dark:text-purple-200 text-[14px] font-medium whitespace-nowrap">
           {experience.date}
         </span>
       }
@@ -106,13 +106,13 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
 
         {/* Title */}
         <div className="relative z-10">
-          <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-white to-cyan-300 text-[24px] font-bold">
+          <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-600 dark:from-purple-300 dark:via-white dark:to-blue-500 text-[24px] font-bold">
             {experience.title}
           </h3>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/5 border border-white/10">
+            <div className="inline-flex items-center px-3 py-1 rounded-full bg-blue-600/10 dark:bg-white/5 border border-blue-600/25 dark:border-white/10">
               <p
-                className="text-cyan-300/90 text-[14px] font-semibold"
+                className="text-blue-700 dark:text-blue-500/90 text-[14px] font-semibold"
                 style={{ margin: 0 }}
               >
                 {experience.company_name}
@@ -121,7 +121,7 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
             {/* Mobile/tablet; di desktop periode ada di samping ikon timeline */}
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-purple-500/10 border border-purple-400/30 min-[1170px]:hidden">
               <p
-                className="text-purple-200 text-[13px] font-medium"
+                className="text-purple-700 dark:text-purple-200 text-[13px] font-medium"
                 style={{ margin: 0 }}
               >
                 {experience.date}
@@ -137,7 +137,7 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
               key={`experience-point-${i}`}
               className="flex items-start gap-3 text-white/80 text-[14px] tracking-wider leading-relaxed"
             >
-              <span className="mt-1.5 min-w-[6px] h-[6px] rounded-full bg-gradient-to-r from-purple-400 to-cyan-400 flex-shrink-0" />
+              <span className="mt-1.5 min-w-[6px] h-[6px] rounded-full bg-gradient-to-r from-purple-400 to-blue-500 flex-shrink-0" />
               <span>{renderRichText(point)}</span>
             </li>
           ))}
@@ -156,7 +156,7 @@ export const Experience = () => {
         <motion.div variants={textVariant()}>
           <h1 className="heading text-white mb-20">
             Perjalanan &amp;{" "}
-            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">Pengalaman Kerja</span>
+            <span className="uppercase font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-600">Pengalaman Kerja</span>
           </h1>
         </motion.div>
 

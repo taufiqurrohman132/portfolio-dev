@@ -108,11 +108,11 @@ export const Skills = () => {
         ))} */}
       </div>
 
-      <div className="w-full h-full absolute">
-        <div className="w-full h-full z-[-10] opacity-30 absolute flex items-center justify-center bg-cover">
+      <div className="w-full h-full absolute pointer-events-none">
+        <div className="w-full h-full z-[-10] opacity-55 dark:opacity-30 absolute flex items-center justify-center bg-cover">
           <video
             ref={videoRef}
-            className="w-full h-auto gpu-layer"
+            className="w-full h-auto gpu-layer [mask-image:radial-gradient(ellipse_55%_60%_at_50%_50%,_black_30%,_transparent_72%)] dark:[mask-image:none]"
             preload="none"
             playsInline
             loop

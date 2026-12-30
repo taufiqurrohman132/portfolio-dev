@@ -52,7 +52,7 @@ export const PinContainer = ({
           style={{
             transform: transform,
           }}
-          className="absolute left-1/2 top-1/2 flex  items-start justify-start overflow-hidden  rounded-2xl  border border-white/[0.1] p-4 shadow-[0_8px_16px_rgb(0_0_0/0.4)] transition duration-700 group-hover/pin:border-white/[0.2]"
+          className="absolute left-1/2 top-1/2 flex items-start justify-start overflow-hidden rounded-[28px] border border-slate-200/90 bg-white p-4 shadow-[0_14px_38px_rgba(15,23,42,0.08)] transition duration-700 group-hover/pin:border-purple-400/60 dark:border-white/[0.1] dark:bg-[#09061a] dark:shadow-[0_8px_16px_rgb(0_0_0/0.4)] dark:group-hover/pin:border-white/[0.2]"
         >
           <div className={cn(" relative z-50 ", className)}>{children}</div>
         </div>
@@ -87,7 +87,7 @@ export const PinPerspective = ({
 
             <span
               aria-hidden
-              className="absolute -bottom-0 left-[1.125rem] h-px w-[calc(100%-2.25rem)] bg-gradient-to-r from-emerald-400/0 via-emerald-400/90 to-emerald-400/0 transition-opacity duration-500 group-hover/btn:opacity-40"
+              className="absolute -bottom-0 left-[1.125rem] h-px w-[calc(100%-2.25rem)] bg-gradient-to-r from-blue-500/0 via-blue-500/90 to-blue-500/0 transition-opacity duration-500 group-hover/btn:opacity-40"
             />
           </Link>
         </div>
@@ -101,7 +101,7 @@ export const PinPerspective = ({
         >
           {/* Optimized: Single CSS-animated pulse instead of 3 framer motion loops */}
           <div
-            className="absolute left-1/2 top-1/2 h-[11.25rem] w-[11.25rem] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-sky-500/[0.08] shadow-[0_8px_16px_rgb(0_0_0/0.4)] animate-pulse-slow"
+            className="absolute left-1/2 top-1/2 h-[11.25rem] w-[11.25rem] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-blue-600/[0.08] shadow-[0_8px_16px_rgb(0_0_0/0.4)] animate-pulse-slow"
             aria-hidden
           />
         </div>
@@ -109,19 +109,19 @@ export const PinPerspective = ({
         {/* Static divs instead of motion.div for better performance */}
         <div
           aria-hidden
-          className="absolute bottom-1/2 right-1/2 h-20 w-px translate-y-[14px] bg-gradient-to-b from-transparent to-cyan-500 blur-[2px] group-hover/pin:h-40 transition-all duration-500"
+          className="absolute bottom-1/2 right-1/2 h-20 w-px translate-y-[14px] bg-gradient-to-b from-transparent to-blue-600 blur-[2px] group-hover/pin:h-40 transition-all duration-500"
         />
         <div
           aria-hidden
-          className="absolute bottom-1/2 right-1/2 h-20 w-px translate-y-[14px] bg-gradient-to-b from-transparent to-cyan-500 group-hover/pin:h-40 transition-all duration-500"
+          className="absolute bottom-1/2 right-1/2 h-20 w-px translate-y-[14px] bg-gradient-to-b from-transparent to-blue-600 group-hover/pin:h-40 transition-all duration-500"
         />
         <div
           aria-hidden
-          className="absolute bottom-1/2 right-1/2 z-40 h-[4px] w-[4px] translate-x-[1.5px] translate-y-[14px] rounded-full bg-cyan-600 blur-[3px]"
+          className="absolute bottom-1/2 right-1/2 z-40 h-[4px] w-[4px] translate-x-[1.5px] translate-y-[14px] rounded-full bg-blue-600 blur-[3px]"
         />
         <div
           aria-hidden
-          className="absolute bottom-1/2 right-1/2 z-40 h-[2px] w-[2px] translate-x-[0.5px] translate-y-[14px] rounded-full bg-cyan-300"
+          className="absolute bottom-1/2 right-1/2 z-40 h-[2px] w-[2px] translate-x-[0.5px] translate-y-[14px] rounded-full bg-blue-500"
         />
       </div>
     </div>

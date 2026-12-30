@@ -21,7 +21,7 @@ export const MagicButton = ({
     <button
       type="button"
       className={cn(
-        "group relative isolate inline-flex h-12 w-full max-w-full overflow-hidden rounded-lg p-px text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60 md:w-60",
+        "group relative isolate inline-flex h-12 w-full max-w-full overflow-hidden rounded-full p-px text-center shadow-[0_10px_26px_-8px_rgba(112,66,248,0.45)] transition-shadow duration-300 hover:shadow-[0_14px_34px_-6px_rgba(37,99,235,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f7ff] dark:focus-visible:ring-offset-[#030014] md:w-60",
         !asChild && ""
       )}
       onClick={handleClick}
@@ -33,7 +33,7 @@ export const MagicButton = ({
       />
       <span
         className={cn(
-          "relative z-10 inline-flex h-full w-full min-w-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-slate-950 px-7 text-sm font-medium text-white backdrop-blur-3xl",
+          "btn-luxury-sheen btn-luxury-sheen-inverted relative z-10 inline-flex h-full w-full min-w-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-black px-7 text-sm font-semibold text-white backdrop-blur-3xl transition-colors duration-300 group-hover:bg-[#071126] dark:bg-white dark:text-slate-950 dark:group-hover:bg-blue-50",
           otherClasses
         )}
       >

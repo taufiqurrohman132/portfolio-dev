@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-type AccentColor = "purple" | "cyan" | "amber" | "emerald" | "none";
+type AccentColor = "purple" | "cyan" | "amber" | "blue" | "none";
 
 type SpatialGlassCardProps = {
   children: React.ReactNode;
@@ -19,9 +19,9 @@ type SpatialGlassCardProps = {
 
 const ACCENT_LINE: Record<AccentColor, string> = {
   purple: "via-purple-400/80",
-  cyan: "via-cyan-400/80",
+  cyan: "via-blue-500/80",
   amber: "via-amber-400/75",
-  emerald: "via-emerald-400/75",
+  blue: "via-blue-500/80",
   none: "via-white/20",
 };
 
@@ -66,7 +66,7 @@ export const SpatialGlassCard = ({
       const y = e.clientY - rect.top;
 
       if (spotlight && glowRef.current) {
-        glowRef.current.style.background = `radial-gradient(320px circle at ${x}px ${y}px, rgba(168, 85, 247, 0.14), rgba(34, 211, 238, 0.06) 45%, transparent 75%)`;
+        glowRef.current.style.background = `radial-gradient(320px circle at ${x}px ${y}px, rgba(168, 85, 247, 0.14), rgba(37, 99, 235, 0.06) 45%, transparent 75%)`;
       }
 
       if (tilt) {

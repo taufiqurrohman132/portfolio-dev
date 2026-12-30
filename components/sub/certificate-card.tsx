@@ -75,58 +75,58 @@ export const CertificateCard = ({ cert, index }: CertificateCardProps) => {
           <div
             className="absolute inset-[-100%] rounded-[28px]"
             style={{
-              background: "conic-gradient(from 0deg, #a855f7, #06b6d4, #a855f7, #06b6d4, #a855f7)",
+              background: "conic-gradient(from 0deg, #a855f7, #2563eb, #a855f7, #2563eb, #a855f7)",
               animation: "rotate-border 4s linear infinite",
             }}
           />
         </div>
 
-        <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#1a1635] via-[#13102b] to-[#0c0a1f] border border-white/[0.08] group-hover:border-transparent transition-all duration-500 h-full z-10">
+        <div className="relative overflow-hidden rounded-[26px] bg-white border border-slate-200/90 shadow-[0_10px_30px_rgba(15,23,42,0.06)] dark:bg-gradient-to-br dark:from-[#1a1635] dark:via-[#13102b] dark:to-[#0c0a1f] dark:border-white/[0.08] dark:shadow-none group-hover:border-transparent transition-all duration-500 h-full z-10">
           <div className="pointer-events-none absolute inset-0 rounded-[26px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" style={{ background: "radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(168, 85, 247, 0.1), transparent 50%)" }} />
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-purple-500/90 to-transparent opacity-80 z-30" />
 
           <div className="relative z-10 p-5 pb-0">
             <div className="relative w-full">
-              <div className="relative bg-gradient-to-b from-[#1e113a] to-[#16122e] rounded-lg p-2 border border-white/[0.08] group-hover:border-purple-500/30 transition-all duration-500 shadow-[0_0_20px_rgba(168,85,247,0.08)] group-hover:shadow-[0_0_30px_rgba(168,85,247,0.15)]">
-                <div className="relative h-[180px] w-full overflow-hidden rounded bg-[#0c0a1f]">
+              <div className="relative bg-purple-50/80 dark:bg-gradient-to-b dark:from-[#1e113a] dark:to-[#16122e] rounded-2xl p-2 border border-purple-200/70 dark:border-white/[0.08] group-hover:border-purple-500/30 transition-all duration-500 shadow-[0_0_20px_rgba(168,85,247,0.08)] group-hover:shadow-[0_0_30px_rgba(168,85,247,0.15)]">
+                <div className="relative h-[180px] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-[#0c0a1f]">
                   <Image src={cert.image} alt={cert.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 768px) 90vw, 300px" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c0a1f]/60 via-transparent to-[#0c0a1f]/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent dark:from-[#0c0a1f]/60 dark:via-transparent dark:to-[#0c0a1f]/20" />
                 </div>
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-purple-500/20 to-cyan-500/20 border border-purple-400/20 shadow-lg">
-                  <div className="w-1.5 h-1.5 rounded-full bg-green-400" />
-                  <span className="text-[9px] font-bold text-purple-200 uppercase tracking-widest">Terverifikasi</span>
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 dark:bg-gradient-to-r dark:from-purple-500/20 dark:to-blue-600/20 border border-purple-400/30 dark:border-purple-400/20 shadow-lg">
+                  <div className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
+                  <span className="text-[9px] font-bold text-purple-700 dark:text-purple-200 uppercase tracking-widest">Terverifikasi</span>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="absolute top-40 -right-20 w-40 h-40 rounded-full bg-purple-500/8 blur-[60px] group-hover:bg-purple-500/15 transition-all duration-500 pointer-events-none" />
-          <div className="absolute bottom-20 -left-20 w-40 h-40 rounded-full bg-cyan-500/8 blur-[60px] group-hover:bg-cyan-500/15 transition-all duration-500 pointer-events-none" />
+          <div className="absolute bottom-20 -left-20 w-40 h-40 rounded-full bg-blue-600/8 blur-[60px] group-hover:bg-blue-600/15 transition-all duration-500 pointer-events-none" />
 
           <div className="relative z-10 p-5 pt-7 flex flex-col flex-1">
             <div className="flex items-center gap-2.5 mb-3">
               <div className="relative w-7 h-7 rounded-full overflow-hidden border border-purple-500/40">
                 <Image src={cert.icon} alt={cert.issuer} fill className="object-cover" sizes="28px" />
               </div>
-              <p className="text-purple-300/90 text-sm font-bold tracking-wide">{cert.issuer}</p>
-              <span className="ml-auto text-white/20 text-[10px] font-medium">{cert.date}</span>
+              <p className="text-purple-700 dark:text-purple-300/90 text-sm font-bold tracking-wide">{cert.issuer}</p>
+              <span className="ml-auto text-slate-400 dark:text-white/20 text-[10px] font-medium">{cert.date}</span>
             </div>
 
-            <h3 className="text-white font-bold text-[15px] leading-snug mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-300 group-hover:via-white group-hover:to-cyan-300 transition-all duration-500">
+            <h3 className="text-slate-900 dark:text-white font-bold text-[15px] leading-snug mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-700 group-hover:via-indigo-600 group-hover:to-blue-600 dark:group-hover:from-purple-300 dark:group-hover:via-white dark:group-hover:to-blue-500 transition-all duration-500">
               {cert.title}
             </h3>
 
             <div className="flex items-center gap-2 mb-4">
-              <div className="h-px flex-1 bg-gradient-to-r from-purple-500/20 to-transparent" />
-              <p className="text-white/25 text-[10px] font-mono tracking-[0.2em] uppercase">ID {cert.credentialId}</p>
-              <div className="h-px flex-1 bg-gradient-to-l from-cyan-500/20 to-transparent" />
+              <div className="h-px flex-1 bg-gradient-to-r from-purple-500/25 to-transparent" />
+              <p className="text-slate-400 dark:text-white/30 text-[10px] font-mono tracking-[0.2em] uppercase">ID {cert.credentialId}</p>
+              <div className="h-px flex-1 bg-gradient-to-l from-blue-600/25 to-transparent" />
             </div>
 
             <div className="flex flex-wrap gap-2 mt-auto">
               {cert.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-[5px] rounded-lg text-[11px] font-bold bg-white/[0.02] border border-white/[0.06] text-cyan-300/60 group-hover:bg-purple-500/8 group-hover:border-purple-500/20 group-hover:text-purple-300/80 transition-colors duration-300"
+                  className="px-3 py-[5px] rounded-lg text-[11px] font-bold bg-blue-50/90 border border-blue-200/80 text-blue-700 group-hover:bg-purple-50 group-hover:border-purple-300 group-hover:text-purple-700 dark:bg-white/[0.02] dark:border-white/[0.06] dark:text-blue-500/70 dark:group-hover:bg-purple-500/8 dark:group-hover:border-purple-500/20 dark:group-hover:text-purple-300/90 transition-colors duration-300"
                 >
                   {tag}
                 </span>
@@ -134,13 +134,13 @@ export const CertificateCard = ({ cert, index }: CertificateCardProps) => {
             </div>
 
             <div className="mt-4 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-purple-400/0 group-hover:text-purple-400/80 transition-all duration-500">
+              <div className="flex items-center gap-2 text-purple-600/0 group-hover:text-purple-700 dark:text-purple-400/0 dark:group-hover:text-purple-400/80 transition-all duration-500">
                 <span className="text-xs font-bold tracking-wide uppercase">Verifikasi</span>
                 <FaExternalLinkAlt className="w-3 h-3 group-hover:translate-x-1 transition-transform duration-300" />
               </div>
               <div className="flex gap-1 opacity-0 group-hover:opacity-40 transition-opacity duration-500">
                 <div className="w-1 h-1 rounded-full bg-purple-400" />
-                <div className="w-1 h-1 rounded-full bg-cyan-400" />
+                <div className="w-1 h-1 rounded-full bg-blue-500" />
                 <div className="w-1 h-1 rounded-full bg-purple-400" />
               </div>
             </div>

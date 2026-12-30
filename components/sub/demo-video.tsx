@@ -89,7 +89,7 @@ export const DemoVideo = ({ src, width = 4066, height = 2160 }: DemoVideoProps) 
         type="button"
         onClick={toggle}
         aria-label={playing ? "Jeda video" : "Putar video"}
-        className={`absolute left-1/2 top-[45%] flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white shadow-lg backdrop-blur-sm transition-all duration-300 hover:bg-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 sm:h-28 sm:w-28 ${
+        className={`absolute left-1/2 top-[45%] flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white shadow-lg backdrop-blur-sm transition-all duration-300 hover:bg-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 sm:h-28 sm:w-28 ${
           visible ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >

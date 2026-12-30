@@ -69,8 +69,8 @@ html {
 /* Ikon repository memakai gradient purple-cyan yang konsisten tanpa warna per ikon. */
 .repository-gradient-icon {
   color: #c084fc;
-  -webkit-mask-image: linear-gradient(135deg, #c084fc 0%, #22d3ee 100%);
-  mask-image: linear-gradient(135deg, #c084fc 0%, #22d3ee 100%);
+  -webkit-mask-image: linear-gradient(135deg, #c084fc 0%, #3b82f6 100%);
+  mask-image: linear-gradient(135deg, #c084fc 0%, #3b82f6 100%);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
@@ -189,7 +189,7 @@ html.dark .navbar-glass {
 
 /* EXPERIENCE CARD CUSTOMIZATION */
 .vertical-timeline::before {
-  background: linear-gradient(to bottom, #a855f7, #06b6d4) !important;
+  background: linear-gradient(to bottom, #a855f7, #2563eb) !important;
   width: 3px;
 }
 
@@ -238,7 +238,7 @@ html.dark .navbar-glass {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, #a855f7, #06b6d4, #a855f7);
+  background: linear-gradient(90deg, #a855f7, #2563eb, #a855f7);
   background-size: 200% 100%;
   animation: shimmer 3s linear infinite;
   opacity: 0.8;
@@ -401,7 +401,7 @@ html.dark .navbar-glass {
   position: absolute;
   inset: -2px;
   border-radius: 28px;
-  background: conic-gradient(from 0deg, #a855f7, #06b6d4, #a855f7, #06b6d4, #a855f7);
+  background: conic-gradient(from 0deg, #a855f7, #2563eb, #a855f7, #2563eb, #a855f7);
   opacity: 0;
   transition: opacity 0.4s ease;
   z-index: -1;
@@ -430,7 +430,7 @@ html.dark .navbar-glass {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, #a855f7, #06b6d4, #a855f7);
+  background: linear-gradient(90deg, #a855f7, #2563eb, #a855f7);
   background-size: 200% 100%;
   animation: shimmer 3s linear infinite;
   opacity: 0.8;
@@ -514,7 +514,7 @@ html.dark .navbar-glass {
 
 .certificate-card:hover .cert-title,
 .certificate-card:focus-within .cert-title {
-  background: linear-gradient(90deg, #e9d5ff, #a5f3fc);
+  background: linear-gradient(90deg, #e9d5ff, #93c5fd);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -572,6 +572,106 @@ html.dark .navbar-glass {
   animation: pulse-slow 4s ease-in-out infinite;
 }
 
+@keyframes luxury-sheen {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateX(130%) skewX(-18deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(130%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.btn-luxury-sheen,
+.btn-luxury-sheen-light {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.btn-luxury-sheen-light {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+}
+
+.btn-luxury-sheen::after,
+.btn-luxury-sheen-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 65%;
+  height: 100%;
+  pointer-events: none;
+  transform: translateX(-130%) skewX(-18deg);
+  opacity: 0;
+}
+
+.btn-luxury-sheen::after {
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.08) 38%,
+    rgba(255, 255, 255, 0.36) 50%,
+    rgba(255, 255, 255, 0.08) 62%,
+    transparent 85%
+  );
+}
+
+.btn-luxury-sheen-light::after {
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    rgba(37, 99, 235, 0.06) 38%,
+    rgba(37, 99, 235, 0.22) 50%,
+    rgba(37, 99, 235, 0.06) 62%,
+    transparent 85%
+  );
+}
+
+.group:hover .btn-luxury-sheen::after,
+.group:focus-visible .btn-luxury-sheen::after,
+.group:focus-within .btn-luxury-sheen::after,
+.group:hover .btn-luxury-sheen-light::after,
+.group:focus-visible .btn-luxury-sheen-light::after,
+.group:focus-within .btn-luxury-sheen-light::after {
+  animation: luxury-sheen 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Dark mode inverted Play Store button (white surface) needs blue sheen */
+html.dark .btn-luxury-sheen-inverted::after {
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    rgba(37, 99, 235, 0.08) 38%,
+    rgba(37, 99, 235, 0.26) 50%,
+    rgba(37, 99, 235, 0.08) 62%,
+    transparent 85%
+  );
+}
+
+/* Light mode default button (white surface) needs blue sheen */
+html:not(.dark) .btn-luxury-sheen-theme::after {
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    rgba(37, 99, 235, 0.06) 38%,
+    rgba(37, 99, 235, 0.22) 50%,
+    rgba(37, 99, 235, 0.06) 62%,
+    transparent 85%
+  );
+}
+
 /* ============================================
    LIGHT THEME (DEFAULT) OVERRIDES
    ============================================ */
@@ -581,7 +681,7 @@ html:not(.dark) .Welcome-box {
 }
 
 html:not(.dark) .Welcome-text {
-  background: linear-gradient(90deg, #6d28d9 0%, #4f46e5 50%, #0891b2 100%);
+  background: linear-gradient(90deg, #6d28d9 0%, #4f46e5 50%, #2563eb 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -610,8 +710,12 @@ html:not(.dark) .text-white\/60,
 html:not(.dark) .text-white\/65,
 html:not(.dark) .text-white\/70,
 html:not(.dark) .text-white\/75,
-html:not(.dark) .text-white\/80 {
+html:not(.dark) .text-white\/80,
+html:not(.dark) .text-white\/95 {
   color: #475569;
+}
+html:not(.dark) .text-white\/95 {
+  color: #0f172a;
 }
 html:not(.dark) .text-white\/50,
 html:not(.dark) .text-white\/55 {
@@ -620,8 +724,8 @@ html:not(.dark) .text-white\/55 {
 html:not(.dark) .text-purple-300 {
   color: #7c3aed;
 }
-html:not(.dark) .text-cyan-300 {
-  color: #0891b2;
+html:not(.dark) .text-blue-500 {
+  color: #2563eb;
 }
 
 /* Preserve light text inside intentionally dark surfaces (buttons, dark pills, mockups) */
@@ -632,12 +736,12 @@ html:not(.dark) [class*="bg-slate-950"].text-white,
 html:not(.dark) [class*="bg-\[\#070a1c\]"] .text-white,
 html:not(.dark) [class*="bg-\[\#070a1c\]"] .text-purple-100,
 html:not(.dark) [class*="bg-black\/"] .text-purple-100,
-html:not(.dark) [class*="bg-black\/"] .text-emerald-200,
+html:not(.dark) [class*="bg-black\/"] .text-blue-200,
 html:not(.dark) [class*="bg-black\/"] .text-white {
   color: #ffffff;
 }
-html:not(.dark) [class*="bg-black\/"] .text-emerald-200 {
-  color: #a7f3d0;
+html:not(.dark) [class*="bg-black\/"] .text-blue-200 {
+  color: #bfdbfe;
 }
 
 /* Card & container surfaces in light mode */
