@@ -572,7 +572,7 @@ export const RECENT_PROJECTS: Project[] = [
           "Setiap penjualan mengurangi stok otomatis sesuai gramasi resep dan tercatat di Inventory Log. Modul Recipe Costing menghitung HPP per porsi, sehingga dashboard owner menampilkan estimasi laba dan margin. Notifikasi dikirim saat stok menyentuh batas minimum.",
       },
     ],
-    role: "Full-stack Developer",
+    role: "System Designer & Full-stack (AI-assisted)",
     year: "Mei 2026 – Jun 2026",
     overview:
       "Cafinity POS adalah platform Point of Sale (Kasir) dan Manajemen Cafe modern berbasis web yang dibangun dengan arsitektur Laravel API Backend (Sanctum + Spatie RBAC) dan React SPA Frontend (React Router DOM v7, Axios, TailwindCSS v4, Chart.js). Dirancang untuk mendigitalisasi operasional harian kafe secara menyeluruh—mulai dari kasir (Hold & Resume, checkout, cetak struk), Live Kitchen Queue real-time, manajemen inventaris & stock opname, pengadaan barang (Purchase Order) via supplier, hingga Recipe Costing (HPP) dan analisis profitabilitas pada Multi-Role Dashboard (Owner, Admin, Cashier).",
@@ -621,7 +621,7 @@ export const RECENT_PROJECTS: Project[] = [
         { name: "REST API + Sanctum Token", sub: "Autentikasi berbasis token" },
         { name: "Laravel Controllers (Api/*)", sub: "+ Spatie Permission" },
         { name: "Service / Observer / Event / Queue Job", sub: "Logika bisnis & proses latar" },
-        { name: "Eloquent + TenantScope", sub: "Global scope per tenant" },
+        { name: "Eloquent + TenantScope", sub: "Isolasi data per kafe (tenant_id)" },
       ],
       dataSources: [
         { name: "MySQL / SQLite", sub: "Database relasional" },
@@ -630,28 +630,24 @@ export const RECENT_PROJECTS: Project[] = [
     },
     biggestChallenge: {
       problem:
-        "Halaman dashboard dan laporan lambat. Pada load test k6 (20 pengguna bersamaan), P95 response time mencapai 14,78 detik dengan throughput hanya 1,23 req/s.",
+        "Saat transaksi kasir selesai, aplikasi harus membuat pesanan, mengirim tiket ke antrean dapur, dan memotong stok bahan baku sesuai resep secara bersamaan tanpa data yang tidak sinkron.",
       cause:
-        "Perhitungan HPP memuat ribuan TransactionItem ke memori PHP beserta relasinya, bahkan terhitung dua kali. Kolom filter tidak terindeks dan driver cache masih berbasis file.",
+        "Jika proses checkout, pembuatan tiket dapur, dan pemotongan stok dijalankan terpisah tanpa transaksi atomik, kegagalan di tengah proses dapat membuat stok terpotong tanpa pesanan tercatat (atau sebaliknya).",
       solution:
-        "Perhitungan HPP diganti JOIN + SUM langsung di SQL, hasil analisis margin di-cache 5 menit, indeks ditambahkan, cache dipindah ke Redis, dan audit log serta notifikasi dipindah ke queue. Hasilnya diukur ulang dengan k6.",
-      result:
-        "P95 turun dari 14,78 s menjadi 8,15 s (~45% lebih cepat) dan throughput naik ~1,9×.",
+        "Merancang relasi ERD antara menu, resep, bahan baku, dan transaksi, lalu membungkus alur checkout dalam DB::transaction agar pemotongan stok, pencatatan inventory log, dan pembuatan tiket dapur selalu konsisten.",
     },
     results: {
-      performance: {
-        label: "P95 Response Time",
-        before: "14,78 s",
-        after: "8,15 s",
-        note: "~45% lebih cepat, throughput naik ~1,9×. Optimasi lanjutan tetap berjalan (target <500 ms).",
-        ratioPercent: 55,
-      },
       stability:
-        "Sekitar 20 suite Feature test untuk API dan E2E Playwright per peran (admin, kasir, dapur, owner), ditambah dokumentasi PRD, ERD, dan flowchart.",
-      stabilityTag: "Teruji E2E",
+        "Fitur utama kasir (Hold & Resume), antrean dapur digital, manajemen resep & stok bahan baku, hingga laporan laba berjalan sesuai alur desain dan ERD.",
+      stabilityTag: "Teruji Alur Utama",
+      scope: {
+        label: "Peran & Kontribusi",
+        tag: "Desain Sistem & ERD",
+        note: "Merancang arsitektur alur bisnis, struktur tabel ERD (menu, resep, stok, transaksi), dan tampilan antarmuka; implementasi kode dikerjakan dengan bantuan AI.",
+      },
       appSize: "",
       learnings:
-        "Menggunakan AI secara terarah untuk mempercepat implementasi fitur kompleks (POS, inventaris, dan HPP), lalu memverifikasi bottleneck serta keakuratan alurnya melalui profiling dan pengujian terstruktur.",
+        "Merancang struktur ERD dan alur bisnis kafe (kasir → dapur → resep & stok) serta mengarahkan AI untuk mengimplementasikan fitur sesuai desain sistem.",
     },
   },
   {
@@ -703,7 +699,7 @@ export const RECENT_PROJECTS: Project[] = [
     overview:
       "Monic adalah aplikasi manajemen keuangan pribadi offline-first untuk Android yang dibangun dengan Kotlin, Jetpack Compose, dan Material 3 menggunakan Clean Architecture + MVVM dengan struktur modul feature-first. Membantu pengguna mencatat transaksi, mengelola multi-akun aset, mengatur kategori bertingkat, memantau anggaran berulang, menjalankan transaksi berulang, serta melihat statistik keuangan lewat grafik Vico dan donut chart.",
     highlights: [
-      "Clean Architecture + MVVM/MVI (StateFlow + Channel effect) dengan struktur feature-based, Hilt DI, dan Room (13 entity, migrasi manual)",
+      "Clean Architecture + MVVM (StateFlow) dengan struktur feature-based, Hilt DI, dan Room Database",
       "Dashboard ringkasan bulanan, grafik Vico, dan donut chart interaktif untuk perbandingan alokasi vs realisasi",
       "Manajemen multi-akun aset (tunai, tabungan, e-wallet) serta kategori & sub-kategori bertingkat dengan ikon dan warna kustom",
       "Anggaran berulang (lazy period generation) & transaksi recurring dengan WorkManager + Hilt untuk eksekusi background dan pengingat",
@@ -761,23 +757,22 @@ export const RECENT_PROJECTS: Project[] = [
     },
     biggestChallenge: {
       problem:
-        "Aplikasi berjalan normal saat debug, tetapi langsung force close saat start pada build release (Closed Test) dengan error Cannot find class ... TypeCategory.",
+        "Transaksi berulang, saldo multi-akun, dan ringkasan anggaran bulanan harus tetap konsisten dan cepat diakses secara offline tanpa bergantung pada server.",
       cause:
-        "Navigation type-safe memuat kelas argumen route lewat refleksi berdasarkan nama lengkap. R8 mengacak nama enum dan kelas @Serializable, sementara aturan ProGuard lama tidak mencakup package model domain.",
+        "Pengelolaan data di banyak layar (dashboard, anggaran, transaksi, statistik) rawan tidak sinkron jika state tidak terpusat pada satu sumber data.",
       solution:
-        "Menambahkan aturan -keep enum, -keepnames untuk kelas @Serializable, dan -keep pada package navigasi. Perbaikan diverifikasi dengan menjalankan varian release secara lokal (installRelease), lalu dicatat di CHANGELOG dan TROUBLESHOOTING.md agar tidak terulang.",
+        "Menjadikan Room Database sebagai single source of truth dengan aliran data reaktif berbasis Kotlin Flow serta menjadwalkan transaksi berulang lewat WorkManager.",
     },
     results: {
       stability:
-        "400+ unit test (use case, ViewModel, mapper, state) memakai JUnit 5, coroutines test, dan fake repository.",
-      stabilityTag: "400+ Unit Test",
+        "Fitur utama pencatatan transaksi, multi-akun, kategori, anggaran, dan transaksi berulang berjalan stabil secara lokal (offline-first).",
+      stabilityTag: "Offline-First Stabil",
       appSize:
-        "Build rilis memakai R8 shrinking + shrinkResources, aset vektor Material 3, dan 9 lokalisasi bahasa.",
-      sizeAfterLabel: "R8 + Vector",
+        "Menggunakan aset vektor Material 3 dan penyimpanan lokal Room + DataStore agar tetap ringan tanpa dependensi jaringan.",
+      sizeAfterLabel: "Material 3 + Room",
       sizeRatioPercent: 38,
       learnings:
-        "Menerapkan Clean Architecture feature-first di Jetpack Compose, serta men-debug masalah R8 yang hanya muncul di build release.",
-        // , merancang anggaran berulang tanpa server (model series + instance, dicatat di ADR)
+        "Menerapkan struktur MVVM & Clean Architecture di Jetpack Compose serta mengelola data lokal secara reaktif dengan Room dan Kotlin Flow.",
     },
   },
   {
@@ -955,7 +950,7 @@ export const RECENT_PROJECTS: Project[] = [
     progress: 35,
     currentFocus: "Membangun timeline sprint interaktif & sinkronisasi webhook GitHub",
     targetRelease: "Q2 2027",
-    role: "Full-stack Developer",
+    role: "System Designer & Full-stack (AI-assisted)",
     year: "2026 – Sekarang",
     overview:
       "Projek placeholder: DevTrack adalah ruang kerja produktivitas pribadi bagi solo developer untuk menghubungkan blok fokus harian dengan milestone repositori yang nyata dan retrospektif mingguan.",

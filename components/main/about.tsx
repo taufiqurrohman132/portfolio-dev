@@ -145,7 +145,7 @@ export const About = () => {
     "Kotlin",
     "Jetpack Compose",
     "XML / ViewBinding",
-    "MVVM & MVI",
+    "MVVM & Clean Architecture",
     "Room Database",
     "DataStore",
     "Paging 3",
@@ -290,7 +290,7 @@ export const About = () => {
                     className="space-y-2"
                   >
                     <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-violet-600 to-blue-600 dark:from-purple-400 dark:via-violet-400 dark:to-blue-400">
-                      Taufiqurrohman
+                      Taufiqur Rohman
                     </h2>
                     <div className="flex items-center justify-center lg:justify-start gap-3">
                       <span className="h-[2px] w-8 bg-gradient-to-r from-purple-500 to-blue-600 rounded-full" />
@@ -308,7 +308,7 @@ export const About = () => {
                     Saya <span className="text-purple-300 font-semibold">Taufiqur Rohman</span>, seorang{" "}
                     <span className="text-purple-300 font-semibold">Android Developer</span>{" "}
                     (Kotlin, Jetpack Compose) yang berfokus membangun aplikasi Android dengan arsitektur
-                    modern seperti MVVM, Clean Architecture, dan MVI. Saya merupakan{" "}
+                    modern seperti MVVM dan Clean Architecture. Saya merupakan{" "}
                     <span className="text-purple-300 font-semibold">awardee beasiswa IDCamp (Indosat × Dicoding) level Mahir</span>,
                     di mana saya membangun aplikasi Social Story offline-first menggunakan Paging 3,
                     RemoteMediator, Room, CameraX, dan Google Maps SDK.
@@ -319,7 +319,7 @@ export const About = () => {
                       (Jan–Mar 2026) serta sedang menempuh studi{" "}
                       <span className="text-purple-300 font-semibold">Teknik Informatika di Universitas Islam Lamongan</span>{" "}
                       (IPK 3.64/4.00). Aktif mengembangkan aplikasi keuangan offline Monic
-                      dengan Compose, MVI, Room, dan WorkManager, serta mencari peluang sebagai{" "}
+                      dengan Compose, MVVM, Room, dan WorkManager, serta mencari peluang sebagai{" "}
                       <span className="text-purple-300 font-semibold">Junior Android Developer</span>.
                     </span>
                   </motion.p>

@@ -477,7 +477,7 @@ export const ProjectDetail = ({ project, repo }: ProjectDetailProps) => {
                 Pendekatan Teknis &amp; Arsitektur
               </p>
               <h2 className="mt-2 text-3xl font-bold leading-[1.1] tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
-                Dirancang modular, responsif, dan ringan di memori.
+                Pendekatan teknis dan arsitektur aplikasi.
               </h2>
             </div>
 
